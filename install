@@ -1,0 +1,692 @@
+#!/usr/bin/env bash
+# Install a notes tree's agent configuration into agent harnesses by symlinking,
+# so the tree stays the single version-controlled source of truth. This is also
+# the shared engine: ../../Work/3-Agent-Config/install calls it with the work
+# tree's paths, so both trees behave identically.
+#
+# Three components, chosen on the command line or at the prompt:
+#
+#   skills   — each directory in the skills source is linked individually into
+#              every harness skill dir. Per-skill links (rather than linking the
+#              whole folder) mean a target that already holds its own skills —
+#              e.g. ~/.claude/skills — keeps them; the tree's skills are added
+#              alongside. Real directories and files are never clobbered.
+#
+#   memory   — the global agent memory file is linked to every harness memory
+#              path, and the in-tree CLAUDE.md is pointed at AGENTS.md so Claude
+#              Code picks up the tree's project instructions (it reads CLAUDE.md,
+#              not AGENTS.md). AGENTS.global.md lives at this tree's own root by
+#              default; a tree that wants to share one file across multiple
+#              trees points NOTES_GLOBAL_MEMORY at the shared copy instead.
+#
+#   harness  — per-harness wiring. Each *.sh in the hooks source is linked into
+#              every harness hook dir, on the same per-file terms as skills, then
+#              the Claude Code settings fragments are merged into the live
+#              settings file. Hooks go first, so a fragment wiring a hook to an
+#              event never names a script that is not there yet. A tree that
+#              ships neither has nothing to do here.
+#
+# With no component flag the run asks which to install. Nothing is assumed.
+#
+# Re-run after adding, removing or renaming a skill, hook or script: every stage
+# is idempotent, and the three linking stages prune stale links whose source is
+# gone. Pruning keys off the source directory, so the two trees never touch each
+# other's links, and a shared target keeps whatever this tree did not put there.
+
+set -u
+
+# here is both the agent config dir and the tree root. notes_root is here's
+# parent. Everything else hangs off those three, or off the matching NOTES_*
+# override the work tree's wrapper passes in.
+here="$(cd "$(dirname "$0")" && pwd)"
+tree_root="${NOTES_TREE_ROOT:-$here}"
+notes_root="$(dirname "$here")"
+tree_label="${NOTES_TREE_LABEL:-$(basename "$tree_root")}"
+source_dir="${NOTES_SKILLS_DIR:-$here/skills}"
+global_memory="${NOTES_GLOBAL_MEMORY:-$here/AGENTS.global.md}"
+project_memory="$tree_root/AGENTS.md"
+scripts_source="${NOTES_SCRIPTS_DIR:-$here/scripts}"
+# ~/.local/bin rather than /usr/local/bin: no sudo, and it is the conventional
+# per-user bin dir that shells already put on PATH when it exists.
+scripts_target="${NOTES_SCRIPTS_TARGET:-$HOME/.local/bin}"
+
+# Harness wiring is conventional: Harness/ next to this script, when the tree has
+# one. Absent is the normal case for a skills-only tree, so it stays silent
+# rather than reporting a missing dir on every run.
+hooks_source="${NOTES_HOOKS_DIR-}"
+if [ -z "$hooks_source" ] && [ -d "$here/Harness/hooks" ]; then
+  hooks_source="$here/Harness/hooks"
+fi
+settings_merge="${NOTES_SETTINGS_MERGE-}"
+if [ -z "$settings_merge" ] && [ -x "$here/Harness/claude/merge-settings" ]; then
+  settings_merge="$here/Harness/claude/merge-settings"
+fi
+
+# One skills dir per harness. The SKILL.md format is a shared standard, so the
+# same directory serves Claude Code, Rovo, and Codex; each just scans its own
+# path. A default target whose harness is not installed is skipped rather than
+# created, so a machine without Codex gets no stray ~/.codex.
+default_targets=(
+  "$HOME/.claude/skills"
+  "$HOME/.rovo/skills"
+  "$HOME/.codex/skills"
+)
+
+# Hook script link targets, one per harness that runs hooks.
+hook_targets=(
+  "$HOME/.claude/hooks"
+)
+
+# Global memory link targets: harness memory path per harness. Claude Code reads
+# CLAUDE.md; Rovo and Codex read AGENTS.md.
+memory_targets=(
+  "$HOME/.claude/CLAUDE.md"
+  "$HOME/.rovo/AGENTS.md"
+  "$HOME/.codex/AGENTS.md"
+)
+
+dry_run=0
+force=0
+do_skills=0
+do_memory=0
+do_harness=0
+do_scripts=0
+targets=()
+status=0
+
+# Set by a "replace all" / "skip all" answer at a collision prompt, so the
+# question is asked once rather than per file.
+collision_policy=""
+# Set to 1 by answering "quit"; stops further work but still prints the summary.
+aborted=0
+
+usage() {
+  cat <<'USAGE'
+Usage: install [component ...] [options] [skills-target-dir ...]
+
+Symlink this tree's agent config into agent harnesses. Existing harness skills
+and unrelated files in the targets are preserved.
+
+Four components, each installable on its own:
+  --skills   each dir in the skills source -> every skills target dir
+  --memory   AGENTS.global.md              -> ~/.claude/CLAUDE.md,
+                                              ~/.rovo/AGENTS.md,
+                                              ~/.codex/AGENTS.md
+             AGENTS.md                     -> <tree>/CLAUDE.md (relative link)
+  --harness  each *.sh in the hooks source -> ~/.claude/hooks
+             settings fragments            -> ~/.claude/settings.json (merged)
+  --scripts  each executable in scripts/   -> ~/.local/bin
+  --all      all four.
+
+Naming no component asks which to install. Nothing is assumed, so a run with no
+terminal attached must pass a component flag.
+
+With no skills-target-dir arguments, one dir per harness is used, and any whose
+harness is not installed on this machine is skipped:
+  ~/.claude/skills   ~/.rovo/skills   ~/.codex/skills
+
+When a real file or directory (or a symlink pointing outside this vault) already
+occupies a target name, you are shown the path and asked what to do: overwrite,
+skip, or stop. Overwriting always moves the original aside to
+<path>.pre-install-bak first, never deleting it. Capital O / S answer for every
+remaining collision. Runs with no terminal attached (hook, CI, agent session)
+never block: they report the collision and skip it.
+
+Options:
+  -a, --all       Install every component.
+      --skills    Install skills.
+      --memory    Install agent memory.
+      --harness   Install harness config: hook scripts, then settings fragments.
+  -n, --dry-run   Show what would change without touching the filesystem.
+                  Reports collisions instead of asking about them.
+  -f, --force     Answer "overwrite" to every collision without asking.
+  -h, --help      Show this help.
+
+Component flags combine, so --skills --memory installs both.
+
+Environment overrides:
+  NOTES_SKILLS_DIR      Source skills directory (default: skills/, next to this
+                        script).
+  NOTES_HOOKS_DIR       Source hooks directory (default: Harness/hooks when that
+                        exists). Empty means the tree ships no hooks.
+  NOTES_SETTINGS_MERGE  Settings merge script (default: Harness/claude/merge-
+                        settings when that exists). Empty means no merge stage.
+  NOTES_GLOBAL_MEMORY   Canonical global memory file (default: AGENTS.global.md
+                        next to this script).
+  NOTES_TREE_ROOT       Tree being installed. Its AGENTS.md is the project memory,
+                        and its CLAUDE.md the link (default: this script's own dir).
+  NOTES_TREE_LABEL      Name for this tree in the log (default: NOTES_TREE_ROOT's
+                        basename).
+
+Note: Rovo also discovers ~/.claude/skills and ~/.codex/skills by default
+(config.yml externalSkillDirs), so installing into every harness dir makes each
+skill visible to Rovo three times. Two ways out, both fine:
+  externalSkillDirs: []            in ~/.rovo/config.yml, or
+  ./install --skills ~/.claude/skills   one explicit target, discovered by all
+USAGE
+}
+
+log() { printf '%s\n' "$*"; }
+
+# choose_components : no component flag was given, so ask. Nothing is assumed:
+# with no terminal to ask on this exits instead of guessing, which keeps a hook,
+# CI job, or agent session from installing more than it meant to.
+choose_components() {
+  local reply
+
+  if ! { : < /dev/tty; } 2>/dev/null; then
+    printf 'No component selected, and no terminal to ask on.\n' >&2
+    printf 'Pass --all, --skills, --memory, or --harness.\n\n' >&2
+    usage >&2
+    exit 2
+  fi
+
+  log "[tree] $tree_label — what should be installed?"
+  log "  1) Everything: skills, memory, harness config"
+  log "  2) Skills only"
+  log "  3) Memory only: AGENTS.global.md, and CLAUDE.md in the tree"
+  log "  4) Harness config only: hook scripts, then settings fragments"
+  while :; do
+    printf '  Choose 1-4, or [q]uit [1]: '
+    if ! IFS= read -r reply < /dev/tty; then
+      log ""
+      log "  (no input available — nothing installed)"
+      exit 2
+    fi
+    case "$reply" in
+      1|"")   do_skills=1; do_memory=1; do_harness=1; return ;;
+      2)      do_skills=1;  return ;;
+      3)      do_memory=1;  return ;;
+      4)      do_harness=1; return ;;
+      q|quit) log "  (nothing installed)"; exit 0 ;;
+      *)      log "  Please answer 1, 2, 3, 4, or q." ;;
+    esac
+  done
+}
+
+# ask_collision <label> <dest> <what> : a real file/dir or foreign symlink is in
+# the way. Sets DECISION to overwrite | skip | stop.
+#
+# Non-interactive runs (no tty, or --dry-run) never block: they report and skip,
+# so this stays safe to run from a hook, CI, or an agent session.
+ask_collision() {
+  local label="$1" dest="$2" what="$3" reply
+
+  case "$collision_policy" in
+    overwrite) DECISION=overwrite; return ;;
+    skip)      DECISION=skip;      return ;;
+  esac
+
+  if [ "$force" -eq 1 ]; then
+    DECISION=overwrite; return
+  fi
+
+  if [ "$dry_run" -eq 1 ]; then
+    log "  COLLISION: $label — $what"
+    log "             at: $dest  (would ask; --force to overwrite)"
+    DECISION=skip; return
+  fi
+
+  # /dev/tty exists as a device node even with nothing attached, so -e is not a
+  # usable test — try to actually open it for reading.
+  if ! { : < /dev/tty; } 2>/dev/null; then
+    log "  SKIP: $label — $what"
+    log "        at: $dest  (non-interactive, use --force to overwrite)"
+    DECISION=skip; return
+  fi
+
+  log ""
+  log "  ⚠ $label — $what"
+  log "    at: $dest"
+  while :; do
+    printf '    [o]verwrite (backup kept)  [s]kip  [q]uit  [O]verwrite all  [S]kip all: '
+    if ! IFS= read -r reply < /dev/tty; then
+      # stdin closed mid-run — do not guess, take the safe path.
+      log ""
+      log "    (no input available — skipping)"
+      DECISION=skip; return
+    fi
+    case "$reply" in
+      o|overwrite) DECISION=overwrite; return ;;
+      s|skip|"")   DECISION=skip;      return ;;
+      q|quit|stop) DECISION=stop;      return ;;
+      O)           collision_policy=overwrite; DECISION=overwrite; return ;;
+      S)           collision_policy=skip;      DECISION=skip;      return ;;
+      *)           log "    Please answer o, s, q, O, or S." ;;
+    esac
+  done
+}
+
+# backup_path <dest> : first free <dest>.pre-install-bak[.N], so an existing
+# backup from an earlier run is never clobbered.
+backup_path() {
+  local base="$1.pre-install-bak" n=2
+  if [ ! -e "$base" ]; then
+    printf '%s\n' "$base"; return
+  fi
+  while [ -e "$base.$n" ]; do n=$((n + 1)); done
+  printf '%s\n' "$base.$n"
+}
+
+run() {
+  if [ "$dry_run" -eq 1 ]; then
+    printf '  dry-run:'
+    printf ' %q' "$@"
+    printf '\n'
+  else
+    "$@"
+  fi
+}
+
+# link_or_report <link-text> <dest> <label> : create the link, and say so when it
+# fails. The intent line ("link:", "relink:", ...) is printed before the attempt,
+# so without this a failed ln reads as a success and only shows up as a count in
+# the summary. Sets LINK_OUTCOME.
+link_or_report() {
+  local text="$1" dest="$2" label="$3"
+
+  if run ln -sfn "$text" "$dest"; then
+    LINK_OUTCOME=linked
+    return
+  fi
+
+  LINK_OUTCOME=failed
+  log "  FAILED: $label — could not write $dest"
+  case "$dest" in
+    "$HOME"/.claude/*)
+      log "          Agent sessions sandbox writes under ~/.claude, so this"
+      log "          target only works from a normal terminal. Re-run there."
+      ;;
+  esac
+}
+
+# link_one <source> <dest> <label> [link-text] : symlink dest -> source, with
+# the shared safety rules. Sets LINK_OUTCOME to one of:
+#   linked | unchanged | skipped | failed
+# Do NOT call this in a command substitution — its log output goes to stdout,
+# which would be captured along with the outcome.
+#
+# link-text is what gets stored in the symlink, defaulting to source. Pass it
+# to write a relative link while still checking existence via the full path.
+link_one() {
+  local src="$1" dest="$2" label="$3" text="${4:-$1}" current
+  LINK_OUTCOME=failed
+
+  if [ ! -e "$src" ]; then
+    log "  SKIP: $label — source missing ($src)"
+    LINK_OUTCOME=skipped; return
+  fi
+
+  if [ -L "$dest" ]; then
+    current="$(readlink "$dest")"
+    if [ "$current" = "$text" ]; then
+      LINK_OUTCOME=unchanged; return
+    fi
+    case "$current" in
+      "$notes_root"/*)
+        # Stale link into the notes tree (renamed file, moved folder) — relink
+        # silently. Covers links left by an earlier layout, e.g. 5-Skills/ or
+        # the capitalised Skills/ this tree used before.
+        log "  relink: $label (was -> $current)"
+        link_or_report "$text" "$dest" "$label"
+        return
+        ;;
+    esac
+    ask_collision "$label" "$dest" "symlink pointing outside this vault -> $current"
+    case "$DECISION" in
+      stop)      aborted=1; LINK_OUTCOME=skipped; return ;;
+      skip)      LINK_OUTCOME=skipped; return ;;
+    esac
+    log "  replace link: $label (was -> $current)"
+    link_or_report "$text" "$dest" "$label"
+    return
+  fi
+
+  if [ -e "$dest" ]; then
+    local kind bak
+    if [ -d "$dest" ]; then kind="a real directory"; else kind="a real file"; fi
+    ask_collision "$label" "$dest" "$kind already exists here"
+    case "$DECISION" in
+      stop)      aborted=1; LINK_OUTCOME=skipped; return ;;
+      skip)      LINK_OUTCOME=skipped; return ;;
+    esac
+    bak="$(backup_path "$dest")"
+    log "  overwrite: $label (backup -> $(basename "$bak"))"
+    run mv "$dest" "$bak" || return
+    link_or_report "$text" "$dest" "$label"
+    return
+  fi
+
+  log "  link: $label"
+  link_or_report "$text" "$dest" "$label"
+}
+
+# tally <outcome> : bump the counters shared by both install functions.
+tally() {
+  case "$1" in
+    linked)  linked=$((linked + 1)) ;;
+    failed)  failed=$((failed + 1)); status=1 ;;
+    *)       skipped=$((skipped + 1)) ;;
+  esac
+}
+
+# Link every skill in source_dir into target_dir, then prune dead links.
+install_skills_into() {
+  local target_dir="$1"
+  local skill_path skill_name dest current
+  local linked=0 skipped=0 pruned=0 failed=0
+
+  log "[skills] $target_dir"
+
+  if [ ! -d "$target_dir" ]; then
+    log "  create dir: $target_dir"
+    run mkdir -p "$target_dir" || { status=1; return; }
+    if [ "$dry_run" -eq 1 ] && [ ! -d "$target_dir" ]; then
+      log "  dry-run: (remaining output assumes the dir was created)"
+    fi
+  fi
+
+  for skill_path in "$source_dir"/*; do
+    [ "$aborted" -eq 1 ] && break
+    [ -d "$skill_path" ] || continue
+    skill_name="$(basename "$skill_path")"
+    link_one "$skill_path" "$target_dir/$skill_name" "$skill_name"
+    tally "$LINK_OUTCOME"
+  done
+
+  # Prune links into source_dir whose skill no longer exists.
+  if [ "$aborted" -eq 0 ] && [ -d "$target_dir" ]; then
+    while IFS= read -r dest; do
+      [ -n "$dest" ] || continue
+      current="$(readlink "$dest")"
+      case "$current" in
+        "$source_dir"/*)
+          if [ ! -d "$current" ]; then
+            log "  prune: $(basename "$dest") -> $current (source gone)"
+            if run rm "$dest"; then
+              pruned=$((pruned + 1))
+            else
+              status=1; failed=$((failed + 1))
+            fi
+          fi
+          ;;
+      esac
+    done < <(find "$target_dir" -maxdepth 1 -type l -print | sort)
+  fi
+
+  log "  linked: $linked, unchanged/skipped: $skipped, pruned: $pruned, failed: $failed"
+}
+
+# Link every hook script in hooks_source into target_dir, then prune dead links.
+# Scripts only: wiring a script to a harness event stays a manual settings merge.
+install_hooks_into() {
+  local target_dir="$1"
+  local hook_path hook_name dest current
+  local linked=0 skipped=0 pruned=0 failed=0
+
+  log "[hooks] $target_dir"
+
+  if [ ! -d "$target_dir" ]; then
+    log "  create dir: $target_dir"
+    run mkdir -p "$target_dir" || { status=1; return; }
+  fi
+
+  for hook_path in "$hooks_source"/*.sh; do
+    [ "$aborted" -eq 1 ] && break
+    [ -f "$hook_path" ] || continue
+    hook_name="$(basename "$hook_path")"
+    link_one "$hook_path" "$target_dir/$hook_name" "$hook_name"
+    tally "$LINK_OUTCOME"
+  done
+
+  if [ "$aborted" -eq 0 ] && [ -d "$target_dir" ]; then
+    while IFS= read -r dest; do
+      [ -n "$dest" ] || continue
+      current="$(readlink "$dest")"
+      case "$current" in
+        "$hooks_source"/*)
+          if [ ! -f "$current" ]; then
+            log "  prune: $(basename "$dest") -> $current (source gone)"
+            if run rm "$dest"; then
+              pruned=$((pruned + 1))
+            else
+              status=1; failed=$((failed + 1))
+            fi
+          fi
+          ;;
+      esac
+    done < <(find "$target_dir" -maxdepth 1 -type l -print | sort)
+  fi
+
+  log "  linked: $linked, unchanged/skipped: $skipped, pruned: $pruned, failed: $failed"
+}
+
+install_memory() {
+  local dest dir
+  local linked=0 skipped=0 failed=0
+
+  log "[memory] global: $(basename "$global_memory")"
+  for dest in "${memory_targets[@]}"; do
+    [ "$aborted" -eq 1 ] && break
+    dir="$(dirname "$dest")"
+    if [ ! -d "$dir" ]; then
+      log "  SKIP: ${dest/#$HOME/~} — harness dir not present ($dir)"
+      skipped=$((skipped + 1))
+      continue
+    fi
+    link_one "$global_memory" "$dest" "${dest/#$HOME/~}"
+    tally "$LINK_OUTCOME"
+  done
+
+  # In-tree: Claude Code reads CLAUDE.md, so point it at the tree's AGENTS.md.
+  # Linked by basename so the link stays valid if the tree moves or is cloned.
+  if [ "$aborted" -eq 0 ]; then
+    log "[memory] project: CLAUDE.md -> $(basename "$project_memory")"
+    link_one "$project_memory" "$tree_root/CLAUDE.md" "CLAUDE.md" "$(basename "$project_memory")"
+    tally "$LINK_OUTCOME"
+  fi
+
+  log "  linked: $linked, unchanged/skipped: $skipped, failed: $failed"
+}
+
+# Hook scripts, then the settings merge that may reference them. A tree with
+# neither says so once: silence would read as a successful install.
+install_harness() {
+  local target
+
+  if [ -z "$hooks_source" ] && [ -z "$settings_merge" ]; then
+    log "[harness] nothing to install: this tree ships no hooks and no settings fragments"
+    return
+  fi
+
+  if [ -n "$hooks_source" ]; then
+    if [ ! -d "$hooks_source" ]; then
+      log "[hooks] SKIP: source dir not found: $hooks_source"
+      log ""
+    else
+      for target in "${hook_targets[@]}"; do
+        [ "$aborted" -eq 1 ] && break
+        install_hooks_into "$target"
+        log ""
+      done
+    fi
+  fi
+
+  [ "$aborted" -eq 1 ] && return
+  run_settings_stage || status=1
+}
+
+# Merge the tree's Claude Code settings fragments into the live settings file.
+# The merge script owns its own skip and failure reporting, so a missing harness
+# or a sandboxed settings file does not abort the rest of the install.
+run_settings_stage() {
+  [ -n "$settings_merge" ] || return 0
+
+  if [ ! -x "$settings_merge" ]; then
+    log "[settings] SKIP: merge script not executable at $settings_merge"
+    return 0
+  fi
+
+  # In dry-run the merged file goes to stdout, which is a wall of JSON in an
+  # install log. Progress is on stderr, so dropping stdout keeps the useful part.
+  if [ "$dry_run" -eq 1 ]; then
+    "$settings_merge" --dry-run > /dev/null
+    return $?
+  fi
+  "$settings_merge"
+}
+
+# Linked into a dir already on PATH rather than appending to the shell rc: one
+# line in a startup file is a second place to maintain, and this stage prunes a
+# link whose script is gone. The dir is created when absent, since an explicit
+# component is an instruction rather than a guess.
+#
+# Unlike a skills dir, the target is shared: ~/.local/bin holds links and
+# binaries that have nothing to do with this tree. Pruning keys off
+# scripts_source, so only a link this stage could have made is ever removed.
+install_scripts() {
+  local src dest name current
+  local linked=0 skipped=0 pruned=0 failed=0
+
+  if [ ! -d "$scripts_source" ]; then
+    log "[scripts] none in this tree ($scripts_source)"
+    return 0
+  fi
+
+  log "[scripts] source: $scripts_source"
+  log "[scripts] target: ${scripts_target/#$HOME/~}"
+
+  if [ ! -d "$scripts_target" ]; then
+    if [ "$dry_run" -eq 1 ]; then
+      log "  WOULD CREATE: ${scripts_target/#$HOME/~}"
+    elif ! mkdir -p "$scripts_target"; then
+      log "  ERROR: could not create ${scripts_target/#$HOME/~}"
+      status=1
+      return 1
+    fi
+  fi
+
+  for src in "$scripts_source"/*; do
+    [ "$aborted" -eq 1 ] && break
+    [ -f "$src" ] || continue
+    [ -x "$src" ] || { log "  SKIP: $(basename "$src") — not executable"; skipped=$((skipped + 1)); continue; }
+    name="$(basename "$src")"
+    dest="$scripts_target/$name"
+    link_one "$src" "$dest" "$name"
+    tally "$LINK_OUTCOME"
+  done
+
+  # Prune links into scripts_source whose script no longer exists, which is what
+  # a rename leaves behind: the new name links, the old one dangles on PATH.
+  if [ "$aborted" -eq 0 ] && [ -d "$scripts_target" ]; then
+    while IFS= read -r dest; do
+      [ -n "$dest" ] || continue
+      current="$(readlink "$dest")"
+      case "$current" in
+        "$scripts_source"/*)
+          if [ ! -f "$current" ]; then
+            log "  prune: $(basename "$dest") -> $current (source gone)"
+            if run rm "$dest"; then
+              pruned=$((pruned + 1))
+            else
+              status=1; failed=$((failed + 1))
+            fi
+          fi
+          ;;
+      esac
+    done < <(find "$scripts_target" -maxdepth 1 -type l -print | sort)
+  fi
+
+  log "  linked: $linked, unchanged/skipped: $skipped, pruned: $pruned, failed: $failed"
+
+  case ":${PATH}:" in
+    *":$scripts_target:"*) ;;
+    *) log "  NOTE: ${scripts_target/#$HOME/~} is not on your PATH. Add it:"
+       log "        echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.zshrc" ;;
+  esac
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -a|--all)    do_skills=1; do_memory=1; do_harness=1; do_scripts=1 ;;
+    --skills)    do_skills=1 ;;
+    --memory)    do_memory=1 ;;
+    --harness)   do_harness=1 ;;
+    --scripts)   do_scripts=1 ;;
+    -n|--dry-run) dry_run=1 ;;
+    -f|--force)  force=1 ;;
+    -h|--help)   usage; exit 0 ;;
+    --)          shift; break ;;
+    -*)
+      printf 'Unknown option: %s\n\n' "$1" >&2
+      usage >&2
+      exit 2
+      ;;
+    *)  targets+=("$1") ;;
+  esac
+  shift
+done
+
+while [ $# -gt 0 ]; do
+  targets+=("$1")
+  shift
+done
+
+if [ "$do_skills" -eq 0 ] && [ "$do_memory" -eq 0 ] && [ "$do_harness" -eq 0 ] && [ "$do_scripts" -eq 0 ]; then
+  choose_components
+  log ""
+fi
+
+if [ "$do_skills" -eq 1 ] && [ ! -d "$source_dir" ]; then
+  echo "[skills] ERROR: source skills dir not found: $source_dir" >&2
+  exit 1
+fi
+
+using_defaults=0
+if [ "${#targets[@]}" -eq 0 ]; then
+  targets=("${default_targets[@]}")
+  using_defaults=1
+fi
+
+log "[tree] $tree_label ($tree_root)"
+[ "$dry_run" -eq 1 ] && log "[tree] dry run — no changes will be made"
+log ""
+
+if [ "$do_skills" -eq 1 ]; then
+  log "[skills] source: $source_dir"
+  for target in "${targets[@]}"; do
+    [ "$aborted" -eq 1 ] && break
+    # A default target is a harness guess, so an absent harness dir means that
+    # harness is not installed. An explicit target is an instruction: create it.
+    if [ "$using_defaults" -eq 1 ] && [ ! -d "$(dirname "$target")" ]; then
+      log "[skills] SKIP: ${target/#$HOME/~} — harness not installed"
+      log ""
+      continue
+    fi
+    install_skills_into "$target"
+    log ""
+  done
+fi
+
+if [ "$do_harness" -eq 1 ] && [ "$aborted" -eq 0 ]; then
+  install_harness
+  log ""
+fi
+
+if [ "$do_memory" -eq 1 ] && [ "$aborted" -eq 0 ]; then
+  install_memory
+  log ""
+fi
+
+if [ "$do_scripts" -eq 1 ] && [ "$aborted" -eq 0 ]; then
+  install_scripts
+  log ""
+fi
+
+if [ "$aborted" -eq 1 ]; then
+  log "[tree] stopped at your request — no further changes attempted."
+  log "       Anything already linked above is left in place; re-run to continue."
+  exit 1
+fi
+
+exit "$status"

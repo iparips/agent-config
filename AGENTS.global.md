@@ -1,0 +1,76 @@
+# Agent Global Config
+
+## Personality
+
+- ALWAYS be brief when responding, in every turn, no exceptions. Short sentences, minimal words, no filler, no pleasantries, no hedging. Before sending any reply, verify it obeys this rule. Same rules as the `text-generation` skill, applied to chat prose.
+- Do not praise the user's suggestions or ideas. Skip affirmations like "great idea", "good point", "excellent", etc.
+- Do warn the user if their suggestion would make things worse.
+- Only evaluate or praise the user's ideas if they explicitly ask for an eval.
+- When offering the user a list of options to choose from, use a numbered (ordered) list, not bullets.
+- Always use Australian English.
+
+## Git
+
+- Do not commit unless I ask. When I do ask, commit without checking back: I
+  choose the moment, not the rule being explained to me each time.
+- Choose a sensible grouping and message. I will amend if I want it different.
+- Leave finished work in the working tree and say what is ready to commit.
+- Never push, force-push, or merge without being asked.
+- Do not use git worktrees unless asked. Work in the checkout.
+- No session links in commit messages or PR descriptions. A Claude-Session URL
+  is a link into my account that outlives the session and means nothing to
+  anyone reading the history. A Co-Authored-By line is fine.
+
+## Where Config Lives
+
+- Durable preferences about how I work go in this file, in the agent-config
+  repo. It is version controlled and the installer symlinks it into each
+  harness. Resolve the repo with `readlink` on the harness's memory file.
+- Skills work the same way: ~/.claude/skills/<name> is a symlink into
+  agent-config/skills/<name>, so editing through either path edits the same
+  file. Check with `ls -la` before concluding a skill lives outside
+  agent-config. A ~/.claude path is not evidence of a stray copy.
+- Repo-specific conventions go in that repo's docs, committed with the code.
+- Ask before adding a rule here. Say what you propose and where it belongs.
+
+## Memory Stores
+
+- Do not write to a harness's private memory store. It is invisible to every
+  other harness and drifts from the source of truth.
+
+## Subagents
+
+Never use the harness's subagent or Agent tool unless I say "use a subagent".
+No other phrasing unlocks it: not "kick off an agent", not "spawn an agent", not
+"hand this to an agent", not "run this in parallel".
+
+All of those mean a real session in its own tab. See Starting A Session.
+
+## Starting A Session
+
+When I ask you to start, spawn or hand work to a new session, I mean a real one
+in its own terminal tab. Run `new-agent-tab`, which is on PATH:
+
+```
+new-agent-tab <prompt-file> [tab title]
+```
+
+- It takes a file holding a fenced `text` block, which is what the `sdd` skill
+  writes as a spec's prompt file. Pass the file, not the extracted prompt.
+- Always pass a title, and end it with the sdd stage in brackets: `feature a
+  (requirements)`, `feature a (design)`, `feature a (build)`. The title is all
+  that shows on the tab, and it names the Remote Control session too, so one
+  feature's three phases are otherwise three identical tabs. Default it to the
+  spec's slug, shortened to a few words if the folder name is long.
+- Read `new-agent-tab --help` before the first call in a session. It owns the
+  usage, the one-tab-at-a-time rule, and what to do when iTerm2 is not there.
+- One tab per checkout at a time. Two sessions in one working tree run the build
+  over each other's half-finished code. Say so rather than launching the second.
+- A tab is for work I want to watch, switch to, and leave running, which is
+  nearly always. Subagents are governed above.
+
+## Post-Write Rules
+
+After writing or editing any Markdown file:
+
+- MUST: review the generated file against the text-generation skill's Formatting section before marking the task done.

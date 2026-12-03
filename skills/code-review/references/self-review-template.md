@@ -1,0 +1,64 @@
+# Self-Review Template
+
+Shape of the self-review artefact: one file, findings only. The reader is the author, who has the requirements and design docs sitting in the same folder. Do not explain the change back to them.
+
+## File shape
+
+```markdown
+# Self-review: ISSUE-KEY short title
+
+Verdict: ready to push | fix before pushing | blocked, plus one clause of why.
+
+## Findings
+
+### 1. One-line claim
+
+- Where: path/to/File.java:120
+- Problem: one or two sentences.
+- Fix: one sentence.
+
+## Checks
+
+| Check | Result |
+|-------|--------|
+
+## Open questions
+
+- One line each, only where a finding has no fix yet.
+
+## Pre-existing
+
+- One line each. Named, not fixed.
+```
+
+## Test coverage
+
+The findings file is not the place for coverage. Write a second artefact beside it, `<next-prefix>-test-coverage.md`, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
+
+The prefix belongs to the file only. When it splits, the folder is `test-coverage/` with no number, and the prefix moves to the files inside it. Carrying the number onto the folder is the mistake this sentence exists to stop.
+
+Two deltas for the self-review case:
+
+- Load mermaid before the flowchart, as the external workflow does.
+- Coverage is judged against the design doc's test plan as well as the branches in the code. A scenario the design promised and no test covers is a gap even when every branch is green.
+
+## Checks
+
+Run every row. Each one is diff-driven and mechanical, which is why it catches what the author's own eye slides over.
+
+| Check              | What it compares                                                              |
+|--------------------|-------------------------------------------------------------------------------|
+| Design delta       | Each decision in the design doc against the code that implements it           |
+| Unrequested edits  | Every changed line against what the design actually needs                     |
+| New branch tests   | Each new branch against the test files in the same diff, per the coverage artefact |
+| Leftovers          | TODOs, debug logging, local-only paths, story numbers in comments             |
+
+## Rules
+
+- Findings only. No narrative walkthrough, no sequence diagrams, no call graph, no spec-compliance section. The design doc in the same folder is the spec, so a summary of it is duplication.
+- Do not fetch the issue from the tracker. If the design doc and the issue disagree, that is itself a finding.
+- Order findings worst first, and number them so they can be quoted in a reply.
+- Every finding names a file, a line, and a fix. One without a fix is an open question and belongs in that section instead.
+- Record every check in the table, including passes and non-applicable rows. A silently skipped check reads as a pass.
+- Never raise a finding against a line the change did not touch. Pre-existing defects go in the Pre-existing section, named and left alone.
+- If the findings list is empty, say so in one line and keep the checks table. An empty table is the only real failure state.

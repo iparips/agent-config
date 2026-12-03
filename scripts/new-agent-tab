@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""new-agent-tab — open a terminal tab running an agent on a prompt file.
+
+Takes a file whose pasteable block is fenced as ```text, extracts that block,
+and starts a fresh top-level agent session on it, in a new tab, in the repo the
+file lives in. A spec folder's prompt file, written by the sdd skill, is what
+this was built for and still the usual input, but any file with such a block
+works.
+
+A top-level session rather than a subagent, deliberately: it is visible in the
+terminal, switchable, and has its own permission prompts and task list. A
+harness's subagent tool makes none of those, so the tab is driven instead.
+
+Run it from a shell or from inside an agent session; both reach the same place,
+because the tab comes from AppleScript rather than from the harness.
+
+USAGE
+  new-agent-tab <prompt-file> [tab title]
+  new-agent-tab --print <prompt-file>   write the prompt to stdout, open nothing
+  new-agent-tab --help
+
+EXAMPLES
+  new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt.md
+  new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt-2.md "notes"
+  new-agent-tab --print docs/spec/2026-09-17-a-feature/0-prompt.md | pbcopy
+
+The title defaults to the containing folder's name. The repo is found from the
+prompt file's own location, so this works from any directory. NEW_AGENT_TAB_CMD
+overrides the command run in the tab, which is claude by default.
+
+REMOTE CONTROL
+Tabs start with --remote-control, named after the tab title, so the session
+reaches the mobile app and other sessions can message it. Remote Control is a
+launch flag: a tab started without it cannot be adopted later, which is why it
+is the default rather than something to remember.
+
+It makes a session reachable, not watchable. Instructions can be sent to it
+from the phone; the transcript still lives in the terminal.
+
+Set NEW_AGENT_TAB_REMOTE=0 to keep a tab local to this machine.
+
+ONE TAB AT A TIME, USUALLY
+Two sessions in one checkout share a working tree: both run the build, both see
+each other's half-finished code in the test suite. Launch the next when the last
+has committed, unless the two genuinely touch nothing in common.
+
+REQUIREMENTS
+macOS with iTerm2, which is driven through AppleScript. On another terminal use
+--print and paste. Adding a terminal means adding a branch to open_tab.
+"""
+
+import os
+import shlex
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+AGENT = os.environ.get("NEW_AGENT_TAB_CMD", "claude")
+
+# Remote Control is what puts a session in the mobile app and lets another
+# session message it. It is a launch flag, so a tab started without it cannot
+# be adopted later: the choice is made here or not at all.
+#
+# Set NEW_AGENT_TAB_REMOTE=0 for a tab that should stay local to this machine.
+REMOTE = os.environ.get("NEW_AGENT_TAB_REMOTE", "1") != "0"
+
+
+# The prompt goes in as a CLI argument, which is what makes Claude Code render
+# its Chat/Diff/Code Review tab bar. Typing it in afterwards would avoid that,
+# and was tried: it needs a fixed delay to guess when the session is ready, and
+# anything that appears first swallows the prompt. A trust dialog on a new
+# directory is enough to do it. The bar is the cheaper cost.
+#
+# The prompt reaches the tab through a file rather than interpolated into the
+# AppleScript, because a prompt holds quotes, backticks and newlines and
+# AppleScript escaping mangles all three. The tab removes it once read.
+#
+# The tab inherits the environment of the session that ran this, so a run
+# launched from inside an agent session would carry CLAUDE_CODE_CHILD_SESSION
+# and write no transcript. Clearing it here fixed only this tab, and the marker
+# leaked on through anything the tab later spawned, so .zshrc now unsets it for
+# every interactive shell and the tab needs nothing.
+OPEN_TAB = """
+on run argv
+  set repoPath to item 1 of argv
+  set promptPath to item 2 of argv
+  set tabTitle to item 3 of argv
+  set agentCmd to item 4 of argv
+  tell application "iTerm2"
+    activate
+    tell current window
+      create tab with default profile
+      tell current session
+        set name to tabTitle
+        write text "cd " & quoted form of repoPath
+        write text agentCmd & " \\"$(cat " & quoted form of promptPath & ")\\"; rm -f " & quoted form of promptPath
+      end tell
+    end tell
+  end tell
+end run
+"""
+
+
+def die(message: str, code: int = 1) -> None:
+    print(message, file=sys.stderr)
+    sys.exit(code)
+
+
+def parse_args(argv: list[str]) -> tuple[Path, str | None, bool]:
+    prompt_file, title, print_only = None, None, False
+    for arg in argv:
+        if arg in ("-h", "--help"):
+            print(__doc__.rstrip())
+            sys.exit(0)
+        elif arg in ("-p", "--print"):
+            print_only = True
+        elif arg.startswith("-"):
+            die(f"unknown option: {arg}\n\n{__doc__.rstrip()}", 2)
+        elif prompt_file is None:
+            prompt_file = Path(arg)
+        else:
+            title = arg
+    if prompt_file is None:
+        die(__doc__.rstrip(), 2)
+    return prompt_file, title, print_only
+
+
+# The first ```text fence. Everything outside it is for a human reader: the
+# prompt files carry a preamble saying what the block is for, which would read
+# as instructions if it were sent.
+def fenced_prompt(prompt_file: Path) -> str:
+    lines, inside = [], False
+    for line in prompt_file.read_text().splitlines():
+        if line.rstrip() == "```text":
+            inside = True
+        elif inside and line.startswith("```"):
+            break
+        elif inside:
+            lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def repo_of(prompt_dir: Path) -> Path:
+    found = subprocess.run(
+        ["git", "-C", str(prompt_dir), "rev-parse", "--show-toplevel"],
+        capture_output=True,
+        text=True,
+    )
+    if found.returncode != 0:
+        die(f"not in a git repo: {prompt_dir}")
+    return Path(found.stdout.strip())
+
+
+def open_tab(repo: Path, prompt: str, title: str) -> None:
+    handle, path = tempfile.mkstemp(prefix="new-agent-tab.")
+    with os.fdopen(handle, "w") as written:
+        written.write(prompt + "\n")
+    # Named after the tab, so the session reads the same on the phone as it
+    # does here. Quoted because a title may hold spaces.
+    command = AGENT
+    if REMOTE:
+        command += f" --remote-control={shlex.quote(title)}"
+    driven = subprocess.run(
+        ["osascript", "-", str(repo), path, title, command],
+        input=OPEN_TAB,
+        capture_output=True,
+        text=True,
+    )
+    if driven.returncode != 0:
+        os.unlink(path)
+        die("could not drive iTerm2. Use --print and paste instead.")
+
+
+def main() -> None:
+    prompt_file, title, print_only = parse_args(sys.argv[1:])
+    if not prompt_file.is_file():
+        die(f"no such file: {prompt_file}")
+
+    prompt_file = prompt_file.resolve()
+    prompt_dir = prompt_file.parent
+    prompt = fenced_prompt(prompt_file)
+    if not prompt:
+        die(f"no ```text block in {prompt_file}")
+
+    if print_only:
+        print(prompt)
+        return
+
+    repo = repo_of(prompt_dir)
+    open_tab(repo, prompt, title or prompt_dir.name)
+    print(f"opened a tab: {title or prompt_dir.name}")
+    print(f"  repo:   {repo}")
+    print(f"  prompt: {prompt_file}")
+
+
+if __name__ == "__main__":
+    main()
