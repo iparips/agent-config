@@ -36,7 +36,7 @@ describe('functionName', () => {
 
 ## Builders
 
-Place builders in src/test-support/. Use them in Arrange only; the expected value in an assertion is a plain object.
+Place builders in the test utilities folder the repo's docs name. Use them in Arrange only; the expected value in an assertion is a plain object.
 
 ```typescript
 describe('MyComponent', () => {
