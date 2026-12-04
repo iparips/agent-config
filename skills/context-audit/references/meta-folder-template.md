@@ -26,7 +26,7 @@ Colour key, by category. Pick the palette from the mermaid skill's rules; the ma
 |--------------------|---------------------------------------------------------------------|
 | prompt             | the user's own messages. The only nodes with no upstream source      |
 | skill              | instruction files loaded by the harness or a skill trigger           |
-| reference document | notes-vault documents                                               |
+| reference document | notes and docs read as reference                                    |
 | code               | source files, prefixed with the repo name                           |
 | system of record   | live state no document can be trusted for: tickets, git, artefacts   |
 | navigation         | file listings, path searches, directory globs                        |

@@ -27,12 +27,7 @@ Strict subset: only what an agent would not pick by default. Every rule holds in
 
 Triggers: renaming a class, method, field, or file.
 
-A rename is not finished when the code compiles. Sweep, then grep the old name across the repo and expect zero hits:
-
-- Call sites, imports, the file's own name and its test file's name.
-- Locals, parameters and private helpers derived from the old name or typed as the old class.
-- Comments, doc strings, test describe blocks, and markdown under docs, which the compiler never checks.
-- Method names: a NoteLocator whose method is open() reads as a leftover from the previous name.
+A rename is finished when a repo-wide grep for the old name returns zero hits, including derived locals and helpers, comments, test names and docs.
 
 ### Injecting a Collaborator With a Shorter Lifetime
 
@@ -60,8 +55,7 @@ A limit with no checkpoint does not bite. Before reporting done:
 1. List every file, function and package over the size limits, and propose the split.
 2. Read each new or renamed class name as a reader who has not opened the file. Does it say it acts, or that it holds?
 3. Check each constructor parameter is used by more than one method. One that is not marks a class to extract.
-4. Grep for the old name after any rename.
-5. Apply the deletion test to every comment you wrote, and count the ones over two lines.
+4. Apply the deletion test to every comment you wrote, and count the ones over two lines.
 
 ## Rules
 
@@ -158,7 +152,7 @@ The name alone should answer "does this do something, or is this some data". Jud
 - A why comment states a verified fact. A guard built on an unverified claim about the platform is a hypothesis to probe first, and showing the fact usually beats refusing the action.
 - No comment that restates the name, signature, or the line below it. No ceremonial doc comments that echo parameter names. No story numbers.
 - Name each state of a union and each factory well enough to need no comment. The reason the union exists earns one line; the individual states do not.
-- Comments, identifiers and string literals must not reference anything a contributor cloning the repo could not open: local vault paths, home directories, design-doc filenames. Issue keys, repo-relative paths and wiki URLs are fine.
+- Comments, identifiers and string literals must not reference anything a contributor cloning the repo could not open: home directories, design-doc filenames. Issue keys, repo-relative paths and wiki URLs are fine.
 
 ### Existing files
 

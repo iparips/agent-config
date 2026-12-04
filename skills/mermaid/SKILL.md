@@ -28,8 +28,6 @@ sequenceDiagram
 
 ## Safe defaults
 
-Four habits avoid almost every parse error, so the pitfalls reference stays a debugging tool.
-
 - Any flowchart label with punctuation goes in a quoted rectangle: `Foo["label, with punctuation"]`.
 - `alt` / `else` / `loop` / `opt` labels are a plain quoted string. Keep predicates out of the label and put them in a `Note over`.
 - Participant aliases are unquoted, carry no parens, slashes, or commas, and are never a sequence keyword such as `Details`, `Links` or `Box`.
@@ -63,7 +61,7 @@ Target: Mermaid editor, Obsidian, markdown preview.
 
 ### Arrow Semantics Legend
 
-Always add a one-line legend directly beneath the diagram stating what the arrows mean. Arrow direction is ambiguous without it: the same arrow can mean a uses-relationship or data flow, and readers guess wrong.
+Always add a one-line legend directly beneath the diagram stating what the arrows mean. The same arrow can mean a uses-relationship or data flow.
 
 - Pick one meaning per diagram. Do not mix uses-arrows and data-flow arrows in the same diagram.
 - Uses-relationship: arrow points from client to supplier (the caller to the thing it calls or reads). Legend: `Arrows: uses-relationship (client to supplier).`
@@ -72,10 +70,8 @@ Always add a one-line legend directly beneath the diagram stating what the arrow
 
 ## Modelling Rules
 
-What the diagram claims, as opposed to whether it parses. These decide correctness.
-
 - Solid arrows point from client to supplier. The initiator is the tail; the thing called or read from is the head. This holds even when data flows the other way. A consumer reading from a queue is the client, so draw `Consumer->>Queue: read` and return the payload on a dashed reply, never `Queue->>Consumer`. Use dashed arrows only for returns, never to dodge the direction rule.
-- Participants are concrete classes or services, never method names. A method belongs to a class: make the class the participant and the method the message. Read the source to name the real owning type.
+- Participants are concrete classes or services, never method names. A method belongs to a class: make the class the participant and the method the message.
 - Solid-arrow labels are the method name being called, not a prose description. `Svc->>Repo: getAllEntity`, not `Svc->>Repo: fetch the scoped ids`. Dashed-return labels are the returned type or value. Explanation goes in a `Note` or in prose under the diagram.
 - A subclass and its base class are one object, not two participants. Two participants with arrows both ways reads as a cyclic dependency but is a self-call across the inheritance boundary. Collapse them, label the participant `SubClass extends BaseClass`, and show inherited-method or template-method callbacks as a `Note over`. Only true cross-object calls get arrows.
 - Use `Note over` for invariants, batching choices, and collect-do-not-throw semantics that arrows cannot convey. One line each.
@@ -83,10 +79,6 @@ What the diagram claims, as opposed to whether it parses. These decide correctne
 ## Theme & Contrast
 
 ### Canonical recipe - use this for sequence diagrams by default
-
-Set no theme and no background rect. Let the host style everything.
-
-A theme fights the host's own styling, and a wrapper rect adds a level of indentation to every line of the diagram body. Neither buys anything: the hosts render fine unstyled.
 
 ```
 \`\`\`mermaid
@@ -107,9 +99,9 @@ sequenceDiagram
 \`\`\`
 ```
 
-Phases are delimited by `Note over A,B: PHASE X` lines alone. Do not reach for a rect to group them.
+Phases are delimited by `Note over A,B: PHASE X` lines alone.
 
-Collaborator-dependency flowcharts take no theme either. Leave the theme unset and let the host style the nodes.
+Collaborator-dependency flowcharts follow the same recipe:
 
 ```mermaid
 flowchart LR

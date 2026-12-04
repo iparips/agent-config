@@ -9,13 +9,7 @@ JUnit, Mockito and AssertJ mechanics for the rules in SKILL.md. Read for any *Te
 
 ## Builders
 
-Build complex test data through a builder method. A field the assertion depends on belongs at the call site, even when it never varies across tests, because the reader has to see where the asserted value came from. Only the fields the assertion ignores stay as defaults inside the builder.
-
-Both failures cost the reader the same thing. A test that spells out fields nobody asserts on buries its own input. A test that hides a field it then asserts on reads as an unexplained coincidence.
-
-When every field matters to the assertion, the builder is defaulting nothing and only aliases the constructor. Build the object inline in each test and delete the builder.
-
-This applies to editing an existing builder too. When a new case needs one more field to vary, add a defaulted parameter rather than a second inline bean or a copy of the builder.
+The rules are in SKILL.md. The example shows them in Kotlin.
 
 ```kotlin
 // BAD: the one relevant field is lost in the boilerplate, and the next case copies all of it
@@ -40,8 +34,6 @@ val item = physicalItem(sku = "10001")
 ```
 
 Name the parameter at the call site when the value alone does not say which field it is. `physicalItem("10001")` reads as an unlabelled string; `physicalItem(sku = "10001")` reads as the case.
-
-Had that test asserted on the product name as well, `productName` would have to move to the call site too, defaulted or not.
 
 ## setUp placement
 
@@ -78,10 +70,8 @@ class WhenCacheIsDisabled {
 
 ## Mocking and verification
 
-- Mock services, stores and managers. Use real instances for records and value objects.
-- Stub loosely, verify strictly. `any()` is fine in a stub, never in a `verify`.
-- Verify interactions before asserting results.
-- Use `ArgumentCaptor` for complex arguments rather than skipping the verification because the argument is awkward.
+- Use `any()` only in a stub, never in a `verify`.
+- Use `ArgumentCaptor` for an awkward argument.
 
 ## Assertions
 

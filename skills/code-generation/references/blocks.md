@@ -9,7 +9,7 @@ Write the business rule as one English sentence before writing the class. Then
 the blocks are its grammar:
 
 > A guarded call declares the skills covering its utterance, every name is one
-> the vault defines, and every name is one this session has read.
+> the skills root defines, and every name is one this session has read.
 
 | Block        | Part of speech     | What it is                                          | Example                 |
 | ------------ | ------------------ | --------------------------------------------------- | ----------------------- |
@@ -40,20 +40,9 @@ holds what the other needs is a split with no seam.
 
 ## Outcome
 
-The union shape SKILL.md mandates for a call with several non-trivial results.
-Two conventions matter as much as the shape:
+Examples of the union shape SKILL.md mandates. TargetResolution has TargetResolved, NoNoteBound and ResolutionFailed. ResolutionFailed.hasFailed earns its place because callers then read path and reason without a cast.
 
-- Name the union for the call, ending Outcome or Resolution, and each state as
-  the fact it asserts. TargetResolution has TargetResolved, NoNoteBound and
-  ResolutionFailed; SkillDeclarationOutcome has SkillsDeclarationSatisfied,
-  SkillsNotDeclared, SkillsNotDefinedByVault and SkillsNotReadThisSession.
-- Add the narrowing predicate only where a caller reaches a state's own fields
-  through it. ResolutionFailed.hasFailed earns its place because callers then
-  read path and reason without a cast. A predicate no production caller uses is
-  the shape copied without its reason.
-
-Each state writes its own message, so the wording comes from the name rather
-than from a flag read back out.
+Each state writes its own message, so the wording comes from the name rather than from a flag read back out.
 
 ## Passing data rather than collaborators
 

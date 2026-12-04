@@ -19,14 +19,7 @@ Could a reader hold two instances with equal fields and swap them? If yes, the p
 
 ## Methods
 
-A method name is read on its own, in a stack trace or a call-site list, with no
-argument beside it. Three tests, in order:
-
-1. Does it start with a verb? A noun or a participle reads as a field.
-2. Does it say get for a fetch and build for a construction? Reserve build for a
-   value that did not exist before the call; get covers fetching and deriving.
-3. Does the name finish its own sentence? If the argument completes it, the name
-   is half-written.
+SKILL.md holds the three tests: starts with a verb, get versus build, finishes its own sentence.
 
 | Was                | Now                                     | Which test it failed |
 | ------------------ | --------------------------------------- | -------------------- |
@@ -39,9 +32,7 @@ argument beside it. Three tests, in order:
 
 ### The family exception
 
-A method joining an existing family takes that family's shape, even where these
-tests would name it differently. The local convention is what the next reader
-has in front of them.
+The SKILL.md rule, worked:
 
 - declaresArgument(key) stays, because stringsArgument and booleanArgument set
   the shape and the key completes the phrase at every call site.
@@ -65,7 +56,7 @@ Static factories are the largest such family; see below.
 
 | Was              | Now                               | What the new name says        |
 | ---------------- | --------------------------------- | ----------------------------- |
-| SeenPaths        | PathsReturnedByVaultRepository    | Consulted, and by whom filled |
+| SeenPaths        | PathsReturnedBySearchRepository   | Consulted, and by whom filled |
 | ChosenNotes      | NotesChosenByUserRepository       | Consulted, and by whom filled |
 | TurnCancellation | TurnCancellationController        | A switch, not a record        |
 | IterationBudget  | IterationCounter                  | Spent, not held               |

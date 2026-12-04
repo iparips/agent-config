@@ -39,7 +39,7 @@ behaviour asserted. Under each, a fenced `gherkin` block.
 ````markdown
 ## Setup
 
-- A vault with at least one markdown note
+- A folder with at least one markdown note
 - A configured API key
 
 ### An empty tab unbinds the session

@@ -16,7 +16,7 @@ description: >
 
 # Spec Driven Development (SDD)
 
-Each artefact has a format file under references/. Every artefact lives under <work_dir>/ in the repo being worked in, sliced by the lifecycle stages and categories that repo declares. The layout rules are in Rules; [references/artifacts-directory.md](references/artifacts-directory.md) works one categorised tree as an example.
+Each artefact has a format file under references/. Every artefact lives under <work_dir>/ in the repo being worked in, sliced by the lifecycle stages and categories that repo declares. The layout rules are in Rules; [references/artifacts-directory.md](references/artifacts-directory.md) shows an example tree.
 
 ## Glossary
 
@@ -55,8 +55,8 @@ When a workflow needs the active story directory and the user gave no explicit p
 
 ## Rules
 
-- Spec layout: one folder per feature under the resolved spec root, which is `<work_dir>` plus a stage folder and a category folder where those rows are set. Inside: 1-index.md linking each file with a one-line description, 2-requirements.md, 3-decisions.md, 4-acceptance-criteria.md, 5-design-*.md, 6-unit-tests.md where the design's plan is broken out, 7-tasks-*.md, 0-prompt-design.md where a fresh agent will design it, and 0-prompt.md where a fresh agent will build it. Both prompts sort at zero because both get pasted whole rather than read in sequence; the design one is spent when the design lands and is kept as the record of what that phase was asked for. Acceptance criteria sort above design because they verify the requirements; the design's unit tests sort below it because they verify the design. One feature per spec; a feature that grows sub-features splits into numbered folders, each with its own 1-index.md.
-- Which stage a new spec goes into: the first stage in `sdd.work_lifecycle_stages`, since the row lists them in order. Moving a spec between stages is the user's call, never a side effect of writing to it.
+- Spec layout: one folder per feature under the resolved spec root, which is `<work_dir>` plus a stage folder and a category folder where those rows are set. Inside: 1-index.md linking each file with a one-line description, 2-requirements.md, 3-decisions.md, 4-acceptance-criteria.md, 5-design-*.md, 6-unit-tests.md where the design's plan is broken out, 7-tasks-*.md, 0-prompt-design.md where a fresh agent will design it, and 0-prompt.md where a fresh agent will build it. Acceptance criteria sort above design because they verify the requirements; the design's unit tests sort below it because they verify the design. One feature per spec; a feature that grows sub-features splits into numbered folders, each with its own 1-index.md.
+- Which stage new work goes into: a new spec goes into the second stage in `sdd.work_lifecycle_stages` (`2-active` in the example tree), since a request to spec something is for now. A new idea, which the user names as one for the future, goes into the first stage (`1-upcoming`). Where the row lists a single stage, use it. Moving a spec between stages is the user's call, never a side effect of writing to it.
 - Naming a spec folder: date-prefix it, `YYYY-MM-DD-<slug>`, with the date work started. A second spec begun the same day takes a letter, `2026-09-17a-`, `2026-09-17b-`; a lone spec for a date takes none. The name is then the same in every lifecycle stage, so moving a spec between stages is a move and never a rename.
 - Never number a spec folder. A number has to say something a date does not, and the only candidate is shipping order, which is not known when the folder is made and changes when work ships out of the order it started. Numbering therefore means renaming, and a renamed folder breaks every link and citation pointing at it.
 - Cite a spec by name, not by number. "archived spec 22" identifies nothing to a reader and goes stale on a rename; the slug says what the spec was about and survives.
@@ -72,9 +72,9 @@ When a workflow needs the active story directory and the user gave no explicit p
 
 Triggers: "draft requirements", "write requirements", "refine requirements", "tidy up the requirements", "fetch requirements", "spec this feature", an issue URL, or an issue key.
 
-An existing requirements file is the source. Ilya often pastes issue text into it himself, so read the tracker only on an explicit fetch, or when there is no file and no pasted content. When a file exists but looks thin, say what appears missing and ask before fetching.
+An existing requirements file is the source. The user often pastes issue text into it, so read the tracker only on an explicit fetch, or when there is no file and no pasted content. When a file exists but looks thin, say what appears missing and ask before fetching.
 
-1. Pick the location: a feature folder under the resolved spec root, per Rules. Where `sdd.work_categories` is set, pick the category too, per the selection guidance in [references/artifacts-directory.md](references/artifacts-directory.md), and ask when the choice is ambiguous.
+1. Pick the location: a feature folder under the resolved spec root, per Rules. Where `sdd.work_categories` is set, pick the category too, per [references/artifacts-directory.md](references/artifacts-directory.md).
 2. Only on an explicit fetch: run the `fetch` command from `issues.fetch_command` with the issue key substituted, directly, without loading a routing skill.
 3. Write or reshape the requirements file to [references/requirements-file-format.md](references/requirements-file-format.md). Add nothing the story does not carry. Acceptance criteria the story carries go to `4-acceptance-criteria.md`, written after the decisions.
 4. Write the open decisions and the assumptions into `3-decisions.md` under its Requirements section, per [references/decisions-file-format.md](references/decisions-file-format.md). Mark a decision blocking only where a wrong guess means rework.

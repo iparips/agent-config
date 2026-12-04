@@ -52,10 +52,10 @@ Triggers: "refresh the audit", "re-run the context audit", "update the context b
 
 ## Rules
 
-1. Measure, do not recall. When a transcript is available, hand estimates are not acceptable: they undercount shell output badly, and they flatter the auditor. State it when a transcript was unavailable.
+1. Measure, do not recall. When a transcript is available, hand estimates are not acceptable: they undercount shell output badly. State it when a transcript was unavailable.
 2. Run the audit at the end of the phase, before the session compacts. Compaction drops the tool results the script reads from, and it cannot be recovered.
 3. Report every blind spot the script prints, as a gap rather than an omission: skill bodies measured on disk, attachment records, sub-agent reads, unattributed results, compaction, and single-session coverage when the phase spanned more.
-4. Include the cost of the audit itself in the budget. It is not free, and a phase that only reached a handful of sources does not earn it.
+4. Include the cost of the audit itself in the budget.
 5. Recommendations must name a cost removed or an error prevented. Drop any that cannot.
 6. Rate impact against the artefact that shipped, not against how interesting the read was. A source that confirmed something already known rates no impact even when it was worth checking.
-7. Load the text-generation skill before writing the files, and the mermaid skill before drawing the graph. Mermaid mindmaps cannot carry class-based colour or cross-branch edges, so the discovery graph is a flowchart.
+7. Load the text-generation skill before writing the files, and the mermaid skill before drawing the graph. The discovery graph is a flowchart.

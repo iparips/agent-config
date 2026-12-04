@@ -20,13 +20,9 @@ If `question` or `output_path` are missing, stop and ask before proceeding.
 
 ## Rules
 
-1. Read the template first. Plan the investigation around the evidence each section requires.
-2. After reading the template and before gathering evidence, decide whether the template fits. If a different shape would serve the question materially better (e.g. a perf question that needs a Hot Paths section the template lacks; a "who owns X" question where most sections would be empty), say so to the user with a one-line proposal for the better shape and wait for direction. Adapt the template only with the user's explicit ok. Do not flag minor awkwardness; only flag genuine shape misfit.
-3. Trace as deep as the question requires, not a fixed number of levels. The Call Chain section is the floor, not the ceiling.
-4. Be explicit about confidence. The template's split between Code-confirmed and Assumed is mandatory; never collapse one into the other.
-5. Load the text-generation skill before writing the report. Load the mermaid skill before drawing any diagram.
-6. Do not invent an output path. Use the one provided.
-7. Do not modify production or test code.
+1. After reading the template and before gathering evidence, decide whether the template fits. If a different shape would serve the question materially better (e.g. a perf question that needs a Hot Paths section the template lacks; a "who owns X" question where most sections would be empty), say so to the user with a one-line proposal for the better shape and wait for direction. Adapt the template only with the user's explicit ok. Do not flag minor awkwardness; only flag genuine shape misfit.
+2. Be explicit about confidence. The template's split between Code-confirmed and Assumed is mandatory; never collapse one into the other.
+3. Load the text-generation skill before writing the report. Load the mermaid skill before drawing any diagram.
 
 ## Output
 

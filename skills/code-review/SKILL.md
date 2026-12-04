@@ -39,11 +39,11 @@ Triggers: "review a PR", "review this branch", "review this commit", "review thi
 
 1. Read [report-template.md](references/report-template.md) first. It defines the folder shape and what evidence each section needs. Plan the review around it.
 2. Assess fit before gathering evidence. If the change shape does not match the template (e.g. a greenfield feature with no old path to diff), flag the misfit to the user in one line with a proposed adjustment, then await direction. Minor awkwardness is not a misfit.
-3. Decide whether the change is a refactor (behaviour-preserving restructure) or not. This decision drives which sections you write: functional-equivalence and pros-and-cons are refactor-only. Omit them for a feature, bug fix, or behaviour change, and renumber the remaining top-level files so there are no gaps.
-4. Load text-generation before writing any file. Load mermaid before drawing any diagram (the class and sequence diagrams in the diagrams folder, and the affected-class diagram in 3-tests.md). Both are pre-write rulebooks.
-5. Gather evidence: the commit diff, the old and new call paths, the changed test files, and the issue/story for spec compliance. Trace the old path from the parent commit, not from memory.
-6. Generate the d3 collaborator call-graph as `<report_dir>/diagrams/call-graph.html`, following [call-graph-template.md](references/call-graph-template.md). One file, new graph on top expanded, old graph below collapsed, each in its own collapsible section. Populate the new graph from HEAD and the old graph from the parent commit.
-7. Write the files per the template. Spec compliance is file 2 and tests is file 3, a single flat file. The diagrams folder is unnumbered; files inside it keep number prefixes. Skip the refactor-only sections when step 3 said this is not a refactor, and renumber so there are no gaps.
+3. Decide whether the change is a refactor (behaviour-preserving restructure). The template's folder shape says which sections that drops.
+4. Load text-generation before writing any file, and mermaid before drawing any diagram.
+5. Gather evidence: the commit diff, the old and new call paths, the changed test files, and the issue/story for spec compliance.
+6. Generate the d3 collaborator call-graph as `<report_dir>/diagrams/call-graph.html`, following [call-graph-template.md](references/call-graph-template.md).
+7. Write the files per the template.
 
 ### Self-Review My Own Branch
 
@@ -59,7 +59,6 @@ Triggers: "self-review", "review my own branch", "review my own changes", "revie
 ## Rules
 
 - In Produce a Review, report_dir is mandatory. Stop and ask if it has not been provided. Self-Review ignores it and writes to the change folder instead.
-- The old path must be traced from the parent commit's actual source, not reconstructed from the diff alone.
-- In Produce a Review, spec compliance is its own section (file 2, first after the index) and is mandatory: fetch the issue, list acceptance criteria, state pass or fail. If the issue cannot be fetched, say so and mark spec compliance unverified rather than skipping it. Self-Review has no such section, because the local design doc is the spec.
-- Fetch the issue with `issues.fetch_command`. Self-Review does not fetch the issue at all.
+- Trace the old path from the parent commit's source and the new one from HEAD, reading method bodies rather than the diff alone. Every diagram and the call graph show every collaborator on the path, not only the ones the change touched.
+- Produce a Review fetches the issue with `issues.fetch_command` for spec compliance. Self-Review never fetches it, because the local design doc is the spec.
 - Produce a Review is a walkthrough and does not produce line-level rule violations. Self-Review is the opposite: findings only, no narrative. For a rule-by-rule check in either, load the code-generation and code-unit-tests skills.

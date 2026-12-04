@@ -1,7 +1,7 @@
 # Decisions File Format
 
 One file per spec, holding every open decision and every assumption the spec
-rests on. It is where Ilya reviews what is unsettled without reading the
+rests on. It is where the user reviews what is unsettled without reading the
 requirements and the design to find it.
 
 The file replaces the Questions section in both. Requirements and design carry
@@ -59,7 +59,7 @@ first line of the body, leaving the options table beneath:
 ```markdown
 ### D3: Where does a between-turns retarget go? [resolved 2026-09-16]
 
-Its own transcript section. Ilya: attaching to the next turn misreports when it
+Its own transcript section. The user: attaching to the next turn misreports when it
 happened, and that is the thing the record exists to say.
 ```
 

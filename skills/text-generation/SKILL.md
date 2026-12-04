@@ -11,47 +11,24 @@ description: >
 
 # Text Generation
 
-## Always Use Caveman Lite
+## Style
 
-Caveman lite is ALWAYS on: every chat response and every written artefact. No exceptions, no drift after many turns.
+Holds for every chat reply and every written artefact, with no drift after many turns.
 
-- Short sentences, minimal words, no filler. You do not have to talk like a caveman.
-- Drop filler (just/really/basically/simply), pleasantries (sure/certainly/happy to), hedging.
+- Short sentences, minimal words. Drop filler (just/really/basically/simply), pleasantries (sure/certainly/happy to), hedging and meta-commentary. You do not have to talk like a caveman.
 - No praise of user ideas unless they ask for an eval. Warn when a suggestion would make things worse, in one sentence, then proceed.
+- Never open a section with "This section covers X", or close one by summarising it.
+- State each idea once. Where two sections need the same fact, put it in one and link from the other. A list of N items is N distinct ideas.
+- Prose under a table or diagram adds a new claim, never a restated cell.
+- Documents reflect the current state, not the editing history: no "earlier drafts had X", "corrected April 2026", or narrating a shift in understanding.
 
 ## Chat Replies
 
-Every rule in this skill applies to a chat reply as it does to a file. On top of those:
-
-- Lead with the answer. The first sentence answers the question; everything after it supports the answer.
-- A reply that fits in one or two sentences is one or two sentences. Do not pad it to look thorough.
-- Past 3 items, use a list. Options to choose from are a numbered list, so the user can answer with a number. Section Length governs when a reply takes sub-headings.
-- No preamble ("Here's what I found"), no recap of what was asked, no closing summary of the reply itself.
+- Lead with the answer. Everything after the first sentence supports it.
+- A reply that fits in one or two sentences is one or two sentences.
+- No preamble ("Here's what I found"), no recap of what was asked, no closing summary.
 - Report outcomes plainly: what was done, what was not, what is left for the user. State the caveat once.
-- Before sending, check the reply against this section. Drift after many turns is the usual failure.
-
-## Core Writing Principles
-
-### Be Succinct
-
-- Cut every word that does not add information. Hedges, throat-clearing, and meta-commentary are noise.
-- Prefer one precise sentence over two vague ones
-- Don't open a section with "This section covers X". The heading already says it.
-
-### No Repetition Across the Document
-
-- State each idea once, in the shortest form that is still clear. If two sections need the same fact, put it in one and link from the other.
-- Concept-by-concept, not section-by-section: pick the right home for each idea, then move on
-- A bullet list of N items is N distinct ideas. If two items rephrase the same point, merge them.
-- "Why this matters" prose under a table or diagram should add a new claim, not restate cells
-- Don't close a section by summarising itself. The reader just read it.
-- When restructuring, actively delete sentences that are now duplicated by their new neighbours
-
-### No Conversational Artefacts in Documents
-
-- Do not write "earlier drafts had X / now we know Y", "this was previously thought to be X", "corrected April 2026", or any "what changed in our understanding" framing. Documents reflect the current state, not the editing history.
-- Link to canonical cross-cutting facts once. Do not restate system definitions, glossary entries, or diagram conventions from another workspace file.
-- When restructuring a document because your understanding shifted, delete the old framing entirely. Do not narrate the shift.
+- Before sending, check the reply against this skill. Drift after many turns is the usual failure.
 
 ## Comprehension Constraints
 
@@ -114,24 +91,14 @@ For data, search results, analysis, or any multi-item output:
 
 ### Splitting Convention
 
-Once the split is agreed, or for a new file you are writing from scratch:
+Once the split is agreed, or for a new file written from scratch:
 
-1. Create a folder named after the file, minus the extension and minus any number prefix the file carried
-   - `analysis.md` -> `analysis/`, `2-analysis.md` -> `analysis/`
-   - The prefix ordered the file among its siblings. A folder does not sort among them, so carrying the number over says nothing and goes stale the moment a sibling is renumbered.
-2. Move content into numbered sub-files inside that folder
-   - One topic per sub-file, numbered for reading order
-   - e.g. `analysis/2-cloud-data.md`, `analysis/3-server-data.md`
-3. Create `analysis/1-index.md` as the entry point:
-   - Title + one-sentence purpose
-   - Bulleted list: sub-file link + one-line description each
-4. Repoint every inbound link to the index or to the specific sub-file, then delete the original. Confirm the deletion with the user when splitting a file you did not create in this session.
+1. Create a folder named after the file, minus the extension and any number prefix: `2-analysis.md` -> `analysis/`. A folder does not sort among its sibling files, so the prefix would only go stale.
+2. Move each topic into a numbered sub-file, numbered for reading order and starting at `1-index.md`.
+3. The index holds a title, a one-sentence purpose, and a bulleted list of sub-file links with a one-line description each.
+4. Repoint every inbound link, then delete the original. Confirm the deletion when splitting a file you did not create in this session.
 
-Number files for reading order within a folder, and start at the index: `1-index.md`, then `2-...`. The index is the first thing to read, so leaving it out of the sequence makes the numbering start at the second thing.
-
-Number a folder only when the folders themselves are a sequence a reader follows, as release folders under a `spec/` tree are. Otherwise leave folders unnumbered: folders and files sort separately, so a number that carries no order just adds noise. A folder a split created is never that sequence, which is why step 1 drops the prefix.
-
-Zero-pad once a folder reaches ten files, so `10-` does not sort before `2-`. Pad every file in that folder, not only the ones past nine.
+Number a folder only when the folders themselves are a sequence a reader follows, such as release folders. Zero-pad every file once a folder reaches ten, so `10-` does not sort before `2-`.
 
 Example `1-index.md`:
 
@@ -146,12 +113,6 @@ Entry point for the order history export analysis.
 ```
 
 ## Presentation Patterns
-
-### Diagrams Beat Prose
-
-- For sequences, hierarchies, decision trees, or dependencies, prefer a diagram
-- Encode key facts (cost, count, condition) inside diagram nodes, not after
-- Add only what the diagram cannot show: risk, action, caller impact
 
 ### Tables for Comparisons
 

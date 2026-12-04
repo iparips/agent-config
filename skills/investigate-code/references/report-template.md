@@ -1,7 +1,5 @@
 # Investigation report template
 
-Use this as the shape of the deliverable. Each section calls out the evidence it needs; gather that evidence as you investigate so the report writes itself.
-
 ```
 # Investigation: <Topic>
 
@@ -58,9 +56,8 @@ classDiagram
 
 ### Ownership
 
-- Team: <name>
-- Chat channel: <#channel-name> (source: service catalogue / wiki / not found)
-- Source: <CODEOWNERS, service catalogue entry, or wiki page URL>
+- Owner: <team or person>
+- Source: <CODEOWNERS, repo docs, or not found>
 
 If multiple teams are involved, include a diagram showing components and ownership boundaries:
 
@@ -95,7 +92,7 @@ Assumed (inferred, not directly verified):
 External systems requiring further investigation. Distinguish the two cases below; do not merge them.
 
 Repo located - needs local access:
-- <system name>: <repo URL> (owner: <team>, <#chat-channel>)
+- <system name>: <repo URL> (owner: <team>)
   - What to ask: <specific question to answer once you have local access>
 
 Repo not located - needs manual discovery:
@@ -107,10 +104,3 @@ Repo not located - needs manual discovery:
 - <file paths read>
 - <relevant issue or ticket URL>
 ```
-
-## Conventions worth keeping
-
-- Code-confirmed vs Assumed: mandatory split. Without it, a careful trace and a hand-wave look the same in the report.
-- Class diagrams: one per type handoff in the call chain. The sequence diagram shows the calls; the class diagrams show what each call carries.
-- Next Steps split: repo-located vs repo-not-located. They are different actions for the reader.
-- Ownership source: always cite where the team/channel info came from (service catalogue, CODEOWNERS, wiki page URL). Without a source, the next reader cannot refresh it.

@@ -1,8 +1,6 @@
 # Code Review Report Template
 
-The review is a folder of files. 1-index.md is the entry point; each numbered top-level file is one concern. Multi-part sections live in unnumbered sub-folders. Keep every file under 120 lines; split further with its own index if a file grows past that.
-
-Plan the review around the evidence each section needs. Read the diff, then trace the old and new call paths before writing.
+The review is a folder of files. 1-index.md is the entry point; each numbered top-level file is one concern.
 
 ## Folder Shape
 
@@ -22,8 +20,6 @@ Plan the review around the evidence each section needs. Read the diff, then trac
     call-graph.html           interactive d3 collaborator graph, new on top, old collapsed below
 ```
 
-Test coverage is a single flat top-level file, 3-tests.md, placed immediately after spec compliance. It is not a folder. If it would exceed 120 lines, split it into a test-coverage/ folder with a 1-index.md and numbered sub-files, but the flat single file is the default.
-
 Folders are unnumbered because IDEs sort folders and files separately; numbering them looks wrong. Files inside a folder keep number prefixes for reading order. Top-level numbered files run 1..N with no gaps. Spec compliance is always file 2 and tests is always file 3; logging and open-questions are always present as the last two files. If the change is a refactor (behaviour-preserving restructure), include functional-equivalence and pros-and-cons between tests and logging; if it is not, omit them and renumber the remaining top-level files so there are no gaps. Note any dropped section in the index contents list.
 
 ## 1-index.md
@@ -40,12 +36,11 @@ Folders are unnumbered because IDEs sort folders and files separately; numbering
 Does the change deliver everything the issue/story requires, and nothing it excludes? This is the first section after the index because a review that skips it can pass a well-built change that does the wrong thing.
 
 - Fetch the issue/story. List every in-scope requirement and every stated exclusion.
-- State the overall result first (PASS, PASS WITH COMMENTS, or NEEDS CHANGES) in one line under the summary, before the tables. Scan-first: the reader sees the verdict before the evidence.
-- Requirements Check table: one row per in-scope requirement. Columns: #, Requirement, Status (Met / Partial / Missing), Evidence (the class or method that implements it, field names, log levels, sinks), Action. Correct means it matches the spec exactly.
+- State the overall result first (PASS, PASS WITH COMMENTS, or NEEDS CHANGES) in one line under the summary, before the tables.
+- Requirements Check table: one row per in-scope requirement. Columns: #, Requirement, Status (Met / Partial / Missing), Evidence (the class or method that implements it, field names, log levels, sinks), Action.
 - Open Correctness Findings table: one row per bug or concern found. Columns: #, Finding, Severity (Blocking / Low / etc.), What happens, Fix. Omit the table if there are no findings.
 - Flag any out-of-scope addition the spec excludes under an "Out Of Scope Additions" list after the tables.
 - If the issue cannot be fetched, say so and mark spec compliance unverified. Do not skip the section.
-- Follow the text-generation skill's table rules: no backticks inside cells, pad cells so columns align in edit mode.
 
 ## diagrams/ (folder)
 
@@ -53,15 +48,11 @@ An unnumbered folder holding the class diagrams, the sequence diagrams, and the 
 
 diagrams/2-class-diagrams.md
 - Two mermaid collaborator flowcharts: "Old Structure" and "New Structure". One box per affected class, each with a one-line responsibility. Arrows point from a class to the collaborators it calls. Bracketed system suffix on every box.
-- Boxes are concrete classes read from source, never method names. Read the class definition and its collaborators before drawing; include every injected collaborator on the path (repositories, factories, helpers), not only the ones the change touched.
 - Show the same affected set in both so the split is visible: old boxes collapse into fewer classes, new boxes fan out.
 
 diagrams/3-sequence-diagrams.md
 - Pick the single call path that exercises the most collaborators. Trace that path across both old and new.
 - One combined mermaid sequenceDiagram, not two. Bracketed system suffix on every participant.
-- Read the actual source of every method on the path before drawing. Open the method bodies (parent commit for old, HEAD for new); do not infer participants or calls from the diff alone. The diff shows what changed, not the full call path. Every collaborator the method actually invokes (repositories, factories, helpers) must appear, not just the ones the change touched.
-- The mermaid skill owns every syntax and styling rule: theme, participants, arrow labels, solid versus dotted, branch-label characters. Load it and follow it; do not restate its rules here.
-- If you cannot name the concrete participant type from the code, keep reading until you can. Never guess or use a method name as a stand-in.
 - Put the shared prefix and suffix (the steps common to both paths) outside any branch, so they appear once.
 - Where the paths diverge, use an alt block, and label each branch by the condition that selects it.
 - Short "What The Diagram Shows" list: the deltas a reader should notice between the branches.
@@ -69,10 +60,9 @@ diagrams/3-sequence-diagrams.md
 diagrams/call-graph.html
 - An interactive d3 force-directed graph. One self-contained HTML file. See [call-graph-template.md](call-graph-template.md) for the exact shape and controls.
 - Scope the graph to the collaborators relevant to the review question, not the whole codebase.
-- Two graphs in one file: new code on top and expanded, old code below and collapsed, each in its own collapsible section (details/summary).
 - Nodes are methods and injected collaborators; edges are calls, labelled with the branch condition where it matters.
 - Colour nodes by zone (entry, per-path zones, shared, utility, external) with a legend.
-- Build the node and link data from the actual source: the parent commit for the old graph, HEAD for the new graph. Read the method bodies to find every call; do not derive the graph from the diff. Set the cls field on every node to the concrete owning class read from source.
+- Set the cls field on every node to the concrete owning class.
 
 ## 4-functional-equivalence.md (refactor only)
 
@@ -94,7 +84,7 @@ Include only when the change is a refactor. A refactor has an old shape and a ne
 
 ## 3-tests.md
 
-A single flat file, immediately after spec compliance. Groups tests by the production method under test, not by test class. Not a folder.
+A single flat file by default. Groups tests by the production method under test, not by test class.
 
 - One-line overall coverage verdict under the file's lead.
 - Starts with an "Affected Classes And Changed Members" mermaid collaborator flowchart. One box per affected production class, labelled with the new or changed member(s) it gains and a NEW class marker where the whole class is new. Arrows point from a class to the collaborators it calls.
@@ -104,7 +94,7 @@ A single flat file, immediately after spec compliance. Groups tests by the produ
 - Pseudocode is the logic the tests assert against, read from source, not copied Java. Keep it to the branches and calls that matter.
 - Prefix each pseudocode branch line with a coverage marker after the indentation, before the statement: [y] covered directly, [n] not covered, [i] indirect or incidental. The method-signature line takes no marker. Put the marker after the leading whitespace so nesting still reads. State the legend once under the file's lead.
 - The [n] and [i] markers must line up with the Gaps callouts. Every [n] branch is a gap; do not mark a branch [y] when only a sibling branch on the same line is tested (e.g. empty tested but the boundary is not).
-- Only if the file would exceed 120 lines, split into a test-coverage/ folder with 1-index.md (verdict, links, gaps summary) plus numbered sub-files (2-tests.md by method, optional 3-tests-by-class.md). The flat single file is the default.
+- Only past 120 lines, split into a test-coverage/ folder: 1-index.md (verdict, links, gaps summary), 2-tests.md by method, optional 3-tests-by-class.md.
 
 ## 6-logging.md
 
