@@ -64,5 +64,4 @@ trigger conditions.
 
 Only cross-repo skills live here. A skill tied to one repo lives in that repo,
 under `.agents/skills/`, and resolves its variables from that repo's own memory
-file. The notes vault owns `journal`, `todo`, `reference`, and `shopping-list`
-on those terms.
+file.
