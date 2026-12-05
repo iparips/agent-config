@@ -104,16 +104,33 @@ Triggers: "draft design", "write the design", "design doc".
 3. Follow [references/design-conventions.md](references/design-conventions.md), which mandates one combined behaviour sequence diagram carrying today's and the proposed behaviour.
 4. Add the design's open decisions and assumptions to `3-decisions.md` under its Design section. A design that tables options without choosing one has an open decision, and a fresh session cannot start on it.
 5. Revisit `4-acceptance-criteria.md`, per [references/acceptance-criteria-format.md](references/acceptance-criteria-format.md). A check the design's unit-test plan now covers comes out, since the file holds only what a person must run by hand.
+6. Review the spec against Readiness For Build, below. Fix what you can; report what needs the user and stop before step 7 where anything blocking survives.
+7. Write `0-prompt.md`, per Write Implementation Prompt. The design phase ends with the build handed over, for the same reason the requirements phase ends with the design handed over: the session that knows which code claims are shaky is this one.
+
+#### Readiness For Build
+
+A fresh build session gets the spec files and nothing else. Run this before writing the handover.
+
+- Every decision in `3-decisions.md` is resolved or named non-blocking. A decision the design closed carries its answer, not only its options table.
+- Every assumption you could check against the code has been checked, and the checked ones are gone from the file. What remains is either uncheckable before the build or a claim the prompt names to verify.
+- New interfaces cover every type, method and constructor parameter the change adds, and say where each existing construction site gets the new argument. A construction site nobody named is where the build stalls.
+- The unit-test plan has a heading for every production method the design changes, and names the test file each lands in.
+- The build order is stated, in a tasks file or in the prompt, with each commit green on its own.
+- Every doc the change makes stale, such as an architecture page, carries its replacement text in the design.
+- The index lists every file in the folder, and each spent handover says it is spent.
+- Every file sits within the text-generation skill's length limit.
+
+Say plainly which of these the spec meets and which it does not.
 
 ### Write Implementation Prompt
 
 Triggers: "write a prompt for the fresh agent", "prompt for a clean session", "hand this spec to an agent", or finishing a spec that another session will build.
 
-This hands over the build. Handing over the design is step 7 of Write Requirements, which writes a different file to a different format; a request arriving while the spec has no design doc is usually that one.
+This hands over the build, and is the last step of Write Design. Handing over the design is step 7 of Write Requirements, which writes a different file to a different format; a request arriving while the spec has no design doc is usually that one.
 
 Write `0-prompt.md` in the spec folder, per [references/implementation-prompt-format.md](references/implementation-prompt-format.md).
 
-1. Read the tasks file for the build order, since the reading order is derived from it: what to read up front, and what to defer to the commit that needs it.
+1. Read the tasks file for the build order, since the reading order is derived from it: what to read up front, and what to defer to the commit that needs it. A change too small for a tasks file states its commits in the prompt.
 2. Re-check the spec's claims about code before naming which to verify. A claim you can confirm now is not worth the agent's time; one that rests on a signature or a construction site is.
 3. Cut anything the spec already says. The format file owns that test.
 
