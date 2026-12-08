@@ -5,7 +5,7 @@ against the requirements once the decisions are settled, then revisited when the
 design's unit-test plan says what the suite already covers.
 
 It is the only home for acceptance criteria. Requirements carry no Test
-Scenarios section, and the tasks file carries no Verifying section: both move
+Scenarios section, and the build order carries no Verifying section: both move
 here, so there is one answer to "how do I know it works" rather than three.
 
 ## Location

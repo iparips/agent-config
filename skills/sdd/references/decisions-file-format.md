@@ -42,6 +42,8 @@ session is idle has no turn to belong to.
 | A transcript section of its own  | A new section kind, outside the per-turn structure |
 
 Blocks the transcript half of the build. The panel step does not depend on it.
+
+Recommend its own section: the record should say when a retarget happened.
 ```
 
 State is one of:
@@ -52,6 +54,8 @@ State is one of:
 
 Mark blocking only where a wrong guess means rework. A decision a builder can
 defer is open, not blocking.
+
+Close every open decision with a one-line recommendation. An open decision the user leaves unanswered resolves to it, with "Taken by default" in place of who made it.
 
 A resolved decision stays in the file. Add the answer and who made it as the
 first line of the body, leaving the options table beneath:

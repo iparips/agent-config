@@ -16,7 +16,7 @@ Same shape as the test-coverage artefact the code-review skill specs, minus the 
 - Under each method, in order: a pseudocode block, then a test outline.
 
 Pseudocode is the logic the tests assert against, taken from the design, not copied
-Java. Keep it to the branches and calls that matter.
+code. Keep it to the branches and calls that matter.
 
 ## Test Outline
 
@@ -47,9 +47,8 @@ price calculator fails
 Inline under the design doc's `## Unit tests` heading is the default.
 
 When the test plan would push the design doc past 120 lines, write it to
-`<next-prefix>-unit-tests.md` in the story directory instead, leaving one pointer
-line under the design doc's heading. Do this while authoring the design; it
-needs no ask. Numbering follows [../artifacts-directory.md](../artifacts-directory.md).
+`6-unit-tests.md` in the spec folder instead, leaving one pointer line under the
+design doc's heading. Do this while authoring the design; it needs no ask.
 
 Once broken out, it stays broken out. Do not fold it back when the design shrinks.
 

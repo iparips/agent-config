@@ -28,9 +28,10 @@ Inside the fence, in this order:
    the agent's to close in the design.
 3. The change in a sentence or two, so the agent starts oriented rather than
    inferring it from the requirements.
-4. To load this skill and follow references/design/design-format.md, plus the repo's own
-   conventions by file. Name the sections that have no content in this repo, so
-   the agent drops them rather than inventing content to fill them.
+4. To load this skill and run its Write Design workflow, which also ends the
+   stage with its review and the build handover, plus the repo's own conventions
+   by file. Name the design-format.md sections that have no content in this
+   repo, so the agent drops them rather than inventing content to fill them.
 5. The claims about code worth verifying before trusting, with the date they
    were read.
 6. The decision with teeth: the open one whose answer shapes the design most,

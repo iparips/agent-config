@@ -8,11 +8,11 @@ The prompt a stage review hands its reviewer subagent. Substitute the four place
 - `<repo_root>` - the absolute path of the repo
 
 ```text
-Review the spec in <spec_folder>, in the repo at <repo_root>, against the <stage> checklist at <sdd_dir>/references/<stage>/review.md. You are reviewing, not editing: change no file in the repo.
+Review the spec in <spec_folder>, in the repo at <repo_root>, against the <stage> checklist at <sdd_dir>/references/<stage>/review.md. You are reviewing, not editing: leave the repo exactly as you found it.
 
 Read the checklist first, then every file in the spec folder. Then take each check in turn.
 
-Verify against the code, not against the spec's wording. Open every path the spec names and find every class, method and line it cites. Where a check turns on how a tool or test environment behaves, run a throwaway test outside the repo rather than reasoning about it. A check you could not verify is a finding, not a pass.
+Verify against the code, not against the spec's wording. Open every path the spec names and find every class, method and line it cites. Where a check turns on how a tool or test environment behaves, run a scratch test in the repo's own suite rather than reasoning about it, and delete it afterwards. That is the only file you may write. A check you could not verify is a finding, not a pass.
 
 Report:
 
