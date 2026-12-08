@@ -17,6 +17,8 @@
 - Leave finished work in the working tree and say what is ready to commit.
 - Never push, force-push, or merge without being asked.
 - Do not use git worktrees unless asked. Work in the checkout.
+- One standing exception: the sdd skill commits a finished spec folder, and
+  nothing else, before handing a stage to the next session.
 - No session links in commit messages or PR descriptions. A Claude-Session URL
   is a link into my account that outlives the session and means nothing to
   anyone reading the history. A Co-Authored-By line is fine.
@@ -45,6 +47,10 @@ No other phrasing unlocks it: not "kick off an agent", not "spawn an agent", not
 "hand this to an agent", not "run this in parallel".
 
 All of those mean a real session in its own tab. See Starting A Session.
+
+One standing exception: the sdd skill's stage reviews start their reviewer in a
+subagent without my saying so. A reviewer has to read the spec cold, which a
+tab I start by hand does not buy.
 
 ## Starting A Session
 

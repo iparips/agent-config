@@ -9,7 +9,7 @@ Sections, in order, after the frontmatter block mandated in `../SKILL.md` § Rul
 - References: the context map, three sub-sections (see below)
 
 Open decisions and assumptions go in `3-decisions.md`, and acceptance criteria
-in `4-acceptance-criteria.md`. See [decisions-file-format.md](decisions-file-format.md) and
+in `4-acceptance-criteria.md`. See [../decisions-file-format.md](../decisions-file-format.md) and
 [acceptance-criteria-format.md](acceptance-criteria-format.md).
 
 Out of Scope and Prerequisites and blockers are optional and default to omitted;

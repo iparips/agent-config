@@ -16,7 +16,7 @@ reader compares the design against when it went somewhere unexpected.
 ## Required Structure
 
 A short preamble outside the block, then the pasteable text in a `text` fence,
-exactly as [implementation-prompt-format.md](implementation-prompt-format.md)
+exactly as [../design/implementation-prompt-format.md](../design/implementation-prompt-format.md)
 lays out and for the same reasons.
 
 Inside the fence, in this order:
@@ -28,7 +28,7 @@ Inside the fence, in this order:
    the agent's to close in the design.
 3. The change in a sentence or two, so the agent starts oriented rather than
    inferring it from the requirements.
-4. To load this skill and follow design-conventions.md, plus the repo's own
+4. To load this skill and follow references/design/design-format.md, plus the repo's own
    conventions by file. Name the sections that have no content in this repo, so
    the agent drops them rather than inventing content to fill them.
 5. The claims about code worth verifying before trusting, with the date they
@@ -48,7 +48,7 @@ and keep only what no artefact in the folder is the home for.
   file marks a decision open, but not whose turn it is.
 - Which spec claims about code to verify rather than trust, and when they were
   read.
-- Which sections of design-conventions.md do not apply in this repo. No other
+- Which sections of design-format.md do not apply in this repo. No other
   artefact has a home for that fact.
 - That a wrong spec is to be fixed, not designed around.
 

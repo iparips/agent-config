@@ -29,6 +29,7 @@ Inside the fence, in this order:
 4. The claims about code worth verifying before trusting.
 5. The end-to-end check the unit suite cannot make, where the feature has one.
 6. The instruction to report and fix a wrong spec rather than work around it.
+7. The instruction to run the code-review skill's Self-Review once the last commit is green, and report its findings before stopping. The build session may never load this skill, so the prompt is where its stage review is named.
 
 ## It Points, It Does Not Restate
 
@@ -46,7 +47,7 @@ The same holds for repo conventions. Name the file that owns them.
 
 ## What Only the Prompt Can Say
 
-Four things survive the cut, because no artefact in the folder is their home:
+Five things survive the cut, because no artefact in the folder is their home:
 
 - Reading order, including what to defer until the commit that needs it.
 - Which claims about the code to verify rather than trust. A spec written over
@@ -55,6 +56,8 @@ Four things survive the cut, because no artefact in the folder is their home:
 - That a wrong spec is to be fixed, not worked around. Without it the agent
   silently builds around the error, and the spec stays wrong for the next
   reader.
+- That the build ends with a self-review. The build's stage review lives in
+  the code-review skill, which nothing in the folder names.
 
 ## Length
 

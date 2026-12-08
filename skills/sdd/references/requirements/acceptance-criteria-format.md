@@ -13,7 +13,7 @@ here, so there is one answer to "how do I know it works" rather than three.
 `4-acceptance-criteria.md` in the spec folder: after the decisions it rests on, and before the
 design. These checks verify the requirements, so they belong beside them; the
 design carries its own unit-test plan, per
-[unit-tests-format.md](unit-tests-format.md).
+[../design/unit-tests-format.md](../design/unit-tests-format.md).
 
 ## What Belongs Here
 
