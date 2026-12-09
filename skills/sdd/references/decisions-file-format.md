@@ -33,8 +33,21 @@ per decision, numbered and carrying its state:
 ```markdown
 ### D3: Where does a between-turns retarget go? [open, blocking]
 
-A recorded step is created before a provider call, so a retarget while the
-session is idle has no turn to belong to.
+The transcript records each turn as a list of steps. Retargeting is when the
+user switches the turn to a different note. A step is created just before the
+model is called, so a retarget while no turn is running has no step to go in.
+
+Scenario: the user opens Groceries while idle, then says "add milk". The panel
+calls TranscriptRecorder.recordRetarget, then starts the turn.
+
+- Attach to the next turn: the recorder holds the retarget until "add milk"
+  starts, and the transcript shows it as that turn's first step.
+- Own section: the recorder writes a "Retargeted to Groceries" line straight
+  away, above the "add milk" turn.
+
+Impact on the consumer: a user reading the transcript to find out why milk
+landed in Groceries. Attached, the switch looks as if "add milk" caused it.
+In its own section, the user sees they switched before speaking.
 
 | Option                           | Cost                                       |
 | -------------------------------- | ------------------------------------------ |
@@ -69,6 +82,26 @@ happened, and that is the thing the record exists to say.
 
 The record of why survives into the archived spec, which is the point. Order
 the file open first, blocking above non-blocking, resolved last.
+
+### Writing For A Cold Reader
+
+Write each decision for a reader who knows the product but not the code: the
+user reviewing it a week later, or a fresh session. They should be able to
+choose without opening the requirements, the design or the source.
+
+- Open with the situation in plain terms. Define each term the spec coined, and
+  each name from the code, the first time it appears in the decision.
+- Give one concrete scenario: a client calls a supplier, and the supplier
+  behaves differently depending on the answer. Name both, give a realistic
+  input, and say what happens under each option. The scenario is what lets the
+  reader feel the difference.
+- Name one particular consumer of the supplier's result, such as a user, the
+  model, or a calling class, and say what that consumer sees or does
+  differently under each option. A difference in internals with no consumer
+  who notices it is not yet a decision worth asking.
+- Keep the table's Cost column to what the reader would notice or pay for.
+- Never point at another decision as the explanation. "When the model sends it
+  is D5" leaves the reader to look it up; say what D5 settles in a clause.
 
 ## An Assumption
 
