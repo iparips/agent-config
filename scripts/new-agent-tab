@@ -27,8 +27,9 @@ EXAMPLES
 Always pass a title, opening with the sdd stage: "Design - a feature". iTerm2
 appends the program's name in brackets, so the stage leads. The title is all a tab shows and it names the Remote Control
 session, so one feature's stages are otherwise identical tabs. The title is
-required, and the session keeps it: Claude Code is told not to retitle the tab
-with its own summary. The repo is found from the
+required, and the session keeps it. Claude Code is told not to retitle the tab
+with its own summary, and a detached watcher writes the title back over the
+"Chat" Claude Code sets once at startup. The repo is found from the
 prompt file's own location, so this works from any directory. NEW_AGENT_TAB_CMD
 overrides the command run in the tab, which is claude by default.
 
@@ -58,6 +59,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 AGENT = os.environ.get("NEW_AGENT_TAB_CMD", "claude")
@@ -99,16 +101,97 @@ on run argv
         set name to tabTitle
         write text "cd " & quoted form of repoPath
         write text agentCmd & " \\"$(cat " & quoted form of promptPath & ")\\"; rm -f " & quoted form of promptPath
+        return (tty of it) & linefeed & (id of it)
       end tell
     end tell
   end tell
 end run
 """
 
+# Null once the tab is closed, so the watcher stops rather than writing to a
+# terminal device another tab may reuse.
+SESSION_NAME = """
+on run argv
+  tell application "iTerm2"
+    repeat with w in windows
+      repeat with t in tabs of w
+        repeat with s in sessions of t
+          if id of s is item 1 of argv then return name of s
+        end repeat
+      end repeat
+    end repeat
+  end tell
+  return ""
+end run
+"""
+
+# Claude Code writes "Chat" as the title once it starts, even with
+# CLAUDE_CODE_DISABLE_TERMINAL_TITLE set, and the shell writes the folder before
+# that. A session cannot set its own title: its sandbox denies writing to its
+# terminal device. So a watcher outside it writes the title back until it holds.
+HOLD_FOR_SECONDS = 5
+GIVE_UP_AFTER_SECONDS = 120
+
 
 def die(message: str, code: int = 1) -> None:
     print(message, file=sys.stderr)
     sys.exit(code)
+
+
+def hold_title(tty: str, session_id: str, title: str) -> None:
+    deadline = time.time() + GIVE_UP_AFTER_SECONDS
+    held_since = None
+    while time.time() < deadline:
+        time.sleep(0.5)
+        if not agent_runs_on(tty):
+            continue
+        name = session_name(session_id)
+        if not name:
+            return
+        if not name.startswith(title):
+            held_since = None
+            write_title(tty, title)
+        elif held_since is None:
+            held_since = time.time()
+        elif time.time() - held_since > HOLD_FOR_SECONDS:
+            return
+
+
+def agent_runs_on(tty: str) -> bool:
+    listed = subprocess.run(
+        ["ps", "-t", tty.removeprefix("/dev/"), "-o", "comm="],
+        capture_output=True,
+        text=True,
+    )
+    agent = os.path.basename(shlex.split(AGENT)[0])
+    return agent in (os.path.basename(line.strip()) for line in listed.stdout.splitlines())
+
+
+def session_name(session_id: str) -> str:
+    found = subprocess.run(
+        ["osascript", "-", session_id], input=SESSION_NAME, capture_output=True, text=True
+    )
+    return found.stdout.strip()
+
+
+# OSC 1 names the tab and OSC 2 the window, which is what iTerm2 shows.
+def write_title(tty: str, title: str) -> None:
+    try:
+        with open(tty, "w") as terminal:
+            terminal.write(f"\033]1;{title}\007\033]2;{title}\007")
+    except OSError:
+        pass
+
+
+# Detached, so the caller gets its answer while the watcher waits for the agent.
+def start_title_watcher(tty: str, session_id: str, title: str) -> None:
+    subprocess.Popen(
+        [sys.executable, __file__, "--hold-title", tty, session_id, title],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+    )
 
 
 def parse_args(argv: list[str]) -> tuple[Path, str | None, bool]:
@@ -176,9 +259,15 @@ def open_tab(repo: Path, prompt: str, title: str) -> None:
     if driven.returncode != 0:
         os.unlink(path)
         die("could not drive iTerm2. Use --print and paste instead.")
+    tty, _, session_id = driven.stdout.strip().partition("\n")
+    if tty and session_id:
+        start_title_watcher(tty, session_id, title)
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["--hold-title"]:
+        hold_title(*sys.argv[2:5])
+        return
     prompt_file, title, print_only = parse_args(sys.argv[1:])
     if not prompt_file.is_file():
         die(f"no such file: {prompt_file}")
