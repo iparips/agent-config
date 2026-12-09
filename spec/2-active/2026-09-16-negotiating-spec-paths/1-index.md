@@ -14,7 +14,7 @@ directory is an absolute path outside whatever repo is in front of it.
 - [4-acceptance-criteria.md](4-acceptance-criteria.md) - five checks, each a task given to a fresh session
 - [5-design.md](5-design.md) - what the preflight, the Rules line and the categorised tree become
 - [6-tasks.md](6-tasks.md) - three commits, the first two landing together
-- [0-prompt.md](0-prompt.md) - the block to hand a fresh session that will build it
+- [0-prompt-build.md](0-prompt-build.md) - the block to hand a fresh session that will build it
 
 Ready for a fresh session. The work directory becomes a path inside the repo and
 stays mandatory, so the notes vault is a repo like any other; an absent
