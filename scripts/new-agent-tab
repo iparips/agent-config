@@ -21,8 +21,8 @@ USAGE
 
 EXAMPLES
   new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt-design.md "Design - a feature"
-  new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt.md "Build - a feature"
-  new-agent-tab --print docs/spec/2026-09-17-a-feature/0-prompt.md | pbcopy
+  new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt-build.md "Build - a feature"
+  new-agent-tab --print docs/spec/2026-09-17-a-feature/0-prompt-build.md | pbcopy
 
 Always pass a title, opening with the sdd stage: "Design - a feature". iTerm2
 appends the program's name in brackets, so the stage leads. The title is all a tab shows and it names the Remote Control

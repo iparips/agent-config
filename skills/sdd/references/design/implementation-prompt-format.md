@@ -1,6 +1,6 @@
 # Implementation Prompt Format
 
-The block handed to a fresh agent that will build the feature. It is `0-prompt.md`
+The block handed to a fresh agent that will build the feature. It is `0-prompt-build.md`
 in the spec folder, indexed at zero so it sorts ahead of the index describing
 everything else.
 

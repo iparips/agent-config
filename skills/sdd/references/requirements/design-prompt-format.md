@@ -1,7 +1,7 @@
 # Design Prompt Format
 
 The block handed to a fresh agent that will write the design. It is
-`0-prompt-design.md` in the spec folder, beside `0-prompt.md`, which hands over
+`0-prompt-design.md` in the spec folder, beside `0-prompt-build.md`, which hands over
 the build. Both sort at zero, ahead of the index.
 
 Two prompts because they are two handovers. The design prompt goes out when the

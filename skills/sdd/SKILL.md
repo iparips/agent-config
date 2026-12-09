@@ -25,7 +25,7 @@ Each artefact has a format file under references/. Every artefact lives under <w
 - Decisions file - `3-decisions.md` in the spec folder: every open decision and every assumption, for both requirements and design. Replaces the Questions section in each.
 - Acceptance criteria file - `4-acceptance-criteria.md` in the spec folder: the key checks a person runs by hand, and the only home for acceptance criteria.
 - Design prompt - `0-prompt-design.md` in the spec folder: the block handing a complex feature's design to a fresh session.
-- Implementation prompt - `0-prompt.md` in the spec folder: the block handing a complex feature's build to a fresh session.
+- Implementation prompt - `0-prompt-build.md` in the spec folder: the block handing a complex feature's build to a fresh session.
 - Tracker - whatever issue system the story lives in; this skill never names one. The read command comes from `issues.fetch_command`, the issue key from the user or the branch name.
 - Stage - requirements, design or build. Each ends with a stage review, and on a complex feature with a handover to the next stage's session.
 - Simple feature - one whose stages run in a single session, pausing only for the user's decisions. All of these hold: no blocking decision is open, the change stays inside one package, no interface between packages changes, and nothing rests on an external API or platform behaviour the code does not already exercise. Anything else, or any doubt, is complex.
@@ -99,7 +99,7 @@ Read first: [design-format.md](references/design/design-format.md), [unit-tests-
 4. Revisit `4-acceptance-criteria.md`, per [acceptance-criteria-format.md](references/requirements/acceptance-criteria-format.md). A check the design's unit-test plan now covers comes out, since the file holds only what a person must run by hand.
 5. Run Review A Stage for design.
 6. Size a simple feature again, since the design now shows which packages and interfaces change. A complex one stays complex.
-7. Simple: build it in this session, following the design's build order, then run Review A Stage for the build. Complex: hand over per Rules, writing `0-prompt.md` per Write Implementation Prompt.
+7. Simple: build it in this session, following the design's build order, then run Review A Stage for the build. Complex: hand over per Rules, writing `0-prompt-build.md` per Write Implementation Prompt.
 
 ### Review A Stage
 
@@ -120,7 +120,7 @@ Triggers: "write a prompt for the fresh agent", "prompt for a clean session", "h
 
 A request arriving while the spec has no design doc is usually for the design prompt instead, which Write Requirements step 8 owns.
 
-Write `0-prompt.md` in the spec folder, per [implementation-prompt-format.md](references/design/implementation-prompt-format.md).
+Write `0-prompt-build.md` in the spec folder, per [implementation-prompt-format.md](references/design/implementation-prompt-format.md).
 
 1. Derive the reading order from the design's build order: what to read up front, and what to defer to the commit that needs it.
 2. Re-check the spec's claims about code before naming which to verify. A claim you can confirm now is not worth the agent's time; one that rests on a signature or a construction site is.
