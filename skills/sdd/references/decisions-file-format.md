@@ -33,26 +33,21 @@ per decision, numbered and carrying its state:
 ```markdown
 ### D3: Where does a between-turns retarget go? [open, blocking]
 
-The transcript records each turn as a list of steps. Retargeting is when the
-user switches the turn to a different note. A step is created just before the
-model is called, so a retarget while no turn is running has no step to go in.
+A retarget, the user switching the turn to another note, can happen while no
+turn is running, and the transcript has no step to put it in.
 
-Scenario: the user opens Groceries while idle, then says "add milk". The panel
-calls TranscriptRecorder.recordRetarget, then starts the turn.
+Scenario: the user opens Groceries while idle, then says "add milk". Someone
+reading the transcript later wants to know why milk landed in Groceries.
 
-- Attach to the next turn: the recorder holds the retarget until "add milk"
-  starts, and the transcript shows it as that turn's first step.
-- Own section: the recorder writes a "Retargeted to Groceries" line straight
-  away, above the "add milk" turn.
+- Attach to the next turn: the switch shows as the first step of "add milk",
+  so it looks as if the instruction caused it.
+- Own section: a "Retargeted to Groceries" line sits above the "add milk" turn,
+  so the reader sees the switch came first.
 
-Impact on the consumer: a user reading the transcript to find out why milk
-landed in Groceries. Attached, the switch looks as if "add milk" caused it.
-In its own section, the user sees they switched before speaking.
-
-| Option                           | Cost                                       |
-| -------------------------------- | ------------------------------------------ |
-| Attach to the turn that follows  | Reads as part of a turn it preceded        |
-| A transcript section of its own  | A new section kind, outside the per-turn structure |
+| Option                          | Cost                                               |
+| ------------------------------- | -------------------------------------------------- |
+| Attach to the turn that follows | Reads as part of a turn it preceded                |
+| A transcript section of its own | A new section kind, outside the per-turn structure |
 
 Blocks the transcript half of the build. The panel step does not depend on it.
 
@@ -89,17 +84,25 @@ Write each decision for a reader who knows the product but not the code: the
 user reviewing it a week later, or a fresh session. They should be able to
 choose without opening the requirements, the design or the source.
 
-- Open with the situation in plain terms. Define each term the spec coined, and
-  each name from the code, the first time it appears in the decision.
-- Give one concrete scenario: a client calls a supplier, and the supplier
-  behaves differently depending on the answer. Name both, give a realistic
-  input, and say what happens under each option. The scenario is what lets the
-  reader feel the difference.
-- Name one particular consumer of the supplier's result, such as a user, the
-  model, or a calling class, and say what that consumer sees or does
-  differently under each option. A difference in internals with no consumer
-  who notices it is not yet a decision worth asking.
-- Keep the table's Cost column to what the reader would notice or pay for.
+Four parts, in this order, each said once:
+
+1. The question, as the h3 title.
+2. The briefest explanation: one or two sentences on why the question arises,
+   defining each term the spec coined and each name from the code as it
+   first appears.
+3. One scenario, or two where the options diverge in different cases: a
+   realistic input in one lead-in line, naming the consumer who sees the
+   result, such as a user, the model or a calling class. Then one bullet per
+   option saying what that consumer sees.
+4. The options table, with what each costs the reader.
+
+- The scenario carries the detail. Anything the explanation would repeat from
+  it comes out of the explanation.
+- A difference no consumer notices is not yet a decision worth asking.
+- Keep the table's Cost column to what the reader would notice or pay for, and
+  never restate a scenario bullet in it.
+- Hold every bullet to one or two sentences. A bullet that needs a third is two
+  bullets, or carries detail the decision does not need.
 - Never point at another decision as the explanation. "When the model sends it
   is D5" leaves the reader to look it up; say what D5 settles in a clause.
 
