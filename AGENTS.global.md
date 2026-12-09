@@ -58,13 +58,14 @@ When I ask you to start, spawn or hand work to a new session, I mean a real one
 in its own terminal tab. Run `new-agent-tab`, which is on PATH:
 
 ```
-new-agent-tab <prompt-file> [tab title]
+new-agent-tab <prompt-file> <tab title>
 ```
 
 - It takes a file holding a fenced `text` block, which is what the `sdd` skill
   writes as a spec's prompt file. Pass the file, not the extracted prompt.
-- Always pass a title, and end it with the sdd stage in brackets: `feature a
-  (requirements)`, `feature a (design)`, `feature a (build)`. The title is all
+- Always pass a title, opening with the sdd stage: `Requirements - feature a`,
+  `Design - feature a`, `Build - feature a`. iTerm2 appends `(claude)`, so the
+  stage leads and the program closes the title. The title is all
   that shows on the tab, and it names the Remote Control session too, so one
   feature's three phases are otherwise three identical tabs. Default it to the
   spec's slug, shortened to a few words if the folder name is long.

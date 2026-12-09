@@ -15,16 +15,20 @@ Run it from a shell or from inside an agent session; both reach the same place,
 because the tab comes from AppleScript rather than from the harness.
 
 USAGE
-  new-agent-tab <prompt-file> [tab title]
+  new-agent-tab <prompt-file> <tab title>
   new-agent-tab --print <prompt-file>   write the prompt to stdout, open nothing
   new-agent-tab --help
 
 EXAMPLES
-  new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt.md
-  new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt-2.md "notes"
+  new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt-design.md "Design - a feature"
+  new-agent-tab docs/spec/2-active/2026-09-17-a-feature/0-prompt.md "Build - a feature"
   new-agent-tab --print docs/spec/2026-09-17-a-feature/0-prompt.md | pbcopy
 
-The title defaults to the containing folder's name. The repo is found from the
+Always pass a title, opening with the sdd stage: "Design - a feature". iTerm2
+appends the program's name in brackets, so the stage leads. The title is all a tab shows and it names the Remote Control
+session, so one feature's stages are otherwise identical tabs. The title is
+required, and the session keeps it: Claude Code is told not to retitle the tab
+with its own summary. The repo is found from the
 prompt file's own location, so this works from any directory. NEW_AGENT_TAB_CMD
 overrides the command run in the tab, which is claude by default.
 
@@ -121,7 +125,7 @@ def parse_args(argv: list[str]) -> tuple[Path, str | None, bool]:
             prompt_file = Path(arg)
         else:
             title = arg
-    if prompt_file is None:
+    if prompt_file is None or (title is None and not print_only):
         die(__doc__.rstrip(), 2)
     return prompt_file, title, print_only
 
@@ -159,6 +163,8 @@ def open_tab(repo: Path, prompt: str, title: str) -> None:
     # Named after the tab, so the session reads the same on the phone as it
     # does here. Quoted because a title may hold spaces.
     command = AGENT
+    # Claude Code otherwise retitles the tab with its own summary of the session.
+    command = f"CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1 {command}"
     if REMOTE:
         command += f" --remote-control={shlex.quote(title)}"
     driven = subprocess.run(
@@ -188,8 +194,8 @@ def main() -> None:
         return
 
     repo = repo_of(prompt_dir)
-    open_tab(repo, prompt, title or prompt_dir.name)
-    print(f"opened a tab: {title or prompt_dir.name}")
+    open_tab(repo, prompt, title)
+    print(f"opened a tab: {title}")
     print(f"  repo:   {repo}")
     print(f"  prompt: {prompt_file}")
 
