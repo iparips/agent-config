@@ -14,6 +14,19 @@ Three rules carry most of the weight, detailed in the sections below: no theme a
 
 Syntax-level failures live in [references/parser-pitfalls.md](references/parser-pitfalls.md). Load it when a diagram will not parse or render, or before using punctuation the safe defaults below do not cover. Do not load it for a routine diagram.
 
+## Verify
+
+After writing or editing a diagram, render the file it lives in with `mmdc`, the Mermaid CLI, which is installed globally:
+
+```bash
+cd <scratchpad> && mmdc -i <absolute path to note.md> -o out.md
+```
+
+- It renders every `mermaid` block in the note. It prints a ✅ per diagram, or the parse error and its line.
+- Run it from a scratch directory, because it writes the SVGs and a copy of the note beside `-o`. Never point `-o` into a repo or a vault.
+- A diagram is not done until it renders. On a parse error, load the parser-pitfalls reference before fixing it.
+- If `mmdc` is missing, say so and give `npm i -g @mermaid-js/mermaid-cli`. Never skip the check silently.
+
 Sequence example:
 
 ```mermaid
