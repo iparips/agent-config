@@ -6,7 +6,7 @@ Read by the reviewer the stage review in SKILL.md starts in a subagent.
 
 ## Checks
 
-- Every blocking decision in `3-decisions.md` is resolved. An open non-blocking decision is fine, since the design closes it; a blocking one means the design guesses, which is the rework the marker exists to prevent.
+- Every blocking decision in `3-decisions.md` is resolved. An open non-blocking decision is fine, since the design closes it; a blocking one means the design guesses, which is the rework the marker exists to prevent. Each resolved one is marked `[resolved YYYY-MM-DD]`, never a bare `[resolved]`.
 - Each scenario carries a concrete Given, When and Then. A scenario that names no observable outcome cannot be designed against or tested.
 - In Scope names what changes, not only what the change achieves. A design session should not have to infer which behaviour is in play.
 - Out of Scope carries the things a reasonable designer would otherwise pull in. An unstated exclusion gets designed.

@@ -58,7 +58,7 @@ State is one of:
 
 - `[open, blocking]` - work cannot start, or starts in the wrong direction
 - `[open]` - wants an answer, but the build proceeds without it
-- `[resolved YYYY-MM-DD]` - answered, with the answer in the body
+- `[resolved YYYY-MM-DD]` - answered, with the answer in the body. The date is the day it was answered, and is never left off: a bare `[resolved]` says nothing of when, and a date written only in the body is missed by a reader scanning the headings
 
 Mark blocking only where a wrong guess means rework. A decision a builder can
 defer is open, not blocking.

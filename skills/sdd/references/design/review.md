@@ -6,7 +6,7 @@ Read by the reviewer the stage review in SKILL.md starts in a subagent.
 
 ## Checks
 
-- Every decision in `3-decisions.md` is resolved or named non-blocking. A decision the design closed carries its answer, not only its options table.
+- Every decision in `3-decisions.md` is resolved or named non-blocking. A decision the design closed carries its answer, not only its options table. Each resolved one is marked `[resolved YYYY-MM-DD]`, never a bare `[resolved]`.
 - Every assumption checkable against the code has been checked, and the checked ones are gone from the file. What remains cannot be checked before the build.
 - New interfaces cover every type, method and constructor parameter the change adds, and say where each existing construction site gets the new argument. A construction site nobody named is where the build stalls.
 - The unit-test plan has a heading for every production method the design changes, including an existing method that only gains a parameter, and names the test file each lands in. Check it method by method against the New interfaces section, or its file where that is broken out, not by reading the plan for gaps.
