@@ -17,7 +17,7 @@ Stage folders are numbered because they are a sequence a spec moves through. Spe
 
 ## Numbering
 
-`../SKILL.md` § Rules owns the files a spec folder holds and the prefix each one takes. Sub-topics of one file use a sub-directory with an index: `5-design/1-index.md`, `5-design/2-attempted-solutions.md`. Monitoring notes get their own file rather than bloating the design doc.
+`../SKILL.md` § Rules owns the files a spec folder holds and the prefix each one takes. Sub-topics of one file use a sub-directory named for the file without its prefix, per the text-generation skill's Splitting Convention: `design/1-index.md`, `design/2-attempted-solutions.md`. Monitoring notes get their own file rather than bloating the design doc.
 
 ## Categories
 
