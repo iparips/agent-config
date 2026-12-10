@@ -23,6 +23,7 @@ Each artefact has a format file under references/. Every artefact lives under <w
 
 - Context map - the References section of a requirements file: a link list (not a diagram) of the documents needed to work the story, each with a one-line "open when..." brief, grouped under Task, Project, Architecture.
 - Decisions file - `3-decisions.md` in the spec folder: every open decision and every assumption, for both requirements and design. Replaces the Questions section in each.
+- Review notes - `9-reviews.md` in the spec folder, split by stage into `9-reviews-requirements.md`, `9-reviews-design.md` and `9-reviews-build.md` once it outgrows one file: what each stage review found and the outcome of each finding. The spec's `1-index.md` mirrors it as a status table, so which stages were reviewed shows without opening it.
 - Acceptance criteria file - `4-acceptance-criteria.md` in the spec folder: the key checks a person runs by hand, and the only home for acceptance criteria.
 - Design prompt - `0-prompt-design.md` in the spec folder: the block handing a complex feature's design to a fresh session.
 - Implementation prompt - `0-prompt-build.md` in the spec folder: the block handing a complex feature's build to a fresh session.
@@ -59,7 +60,7 @@ When a workflow needs the spec folder being worked on and the user gave no path:
 
 ## Rules
 
-- Spec layout: one folder per feature under the spec root. Inside: 1-index.md linking each file with a one-line description, 2-requirements.md, 3-decisions.md, 4-acceptance-criteria.md, 5-design.md or a design/ folder, 6-unit-tests.md and 7-tasks.md where the design breaks those out, 8-pr-description.md, and the two 0-prompt files on a complex feature. Acceptance criteria sort above design because they verify the requirements; the design's unit tests sort below it because they verify the design. One feature per spec; a feature that grows sub-features splits into numbered folders, each with its own 1-index.md.
+- Spec layout: one folder per feature under the spec root. Inside: 1-index.md linking each file with a one-line description and carrying the review status table, 2-requirements.md, 3-decisions.md, 4-acceptance-criteria.md, 5-design.md or a design/ folder, 6-unit-tests.md and 7-tasks.md where the design breaks those out, 8-pr-description.md, 9-reviews.md once a stage has been reviewed (or its three per-stage files once split), and the two 0-prompt files on a complex feature. Acceptance criteria sort above design because they verify the requirements; the design's unit tests sort below it because they verify the design. One feature per spec; a feature that grows sub-features splits into numbered folders, each with its own 1-index.md.
 - Which stage new work goes into: a new spec goes into the second stage in `sdd.work_lifecycle_stages` (`2-active` in the example tree), since a request to spec something is for now. The first stage (`1-upcoming`) is the ideas stage, and the user may call it "ideas" rather than by its folder name. A new idea, which the user names as one for the future, goes there, and so does a spec the user parks, however far its documents got. Where the row lists a single stage, use it. Moving a spec between stages is the user's call, never a side effect of writing to it.
 - Naming a spec folder: `YYYY-MM-DD-<slug>`, dated from when work started. A second spec begun the same day takes a letter, `2026-09-17a-`, `2026-09-17b-`; a lone one takes none. Never number one: shipping order is unknown when the folder is made, so a number means a later rename, and a rename breaks every link and citation. Cite a spec by its name for the same reason.
 - Verify every prerequisite in the repo, never from a tracker, status column, or proposal doc. Done means merged with the consuming version published: check branch state and the pinned dependency version.
@@ -110,9 +111,10 @@ The author does not run the checklist themselves. Their context is full of the w
 1. For a build, run the code-review skill's Self-Review workflow instead of steps 2 to 4.
 2. For requirements or design, start a reviewer in a subagent with [references/review-prompt.md](references/review-prompt.md), its placeholders filled and nothing else added.
 3. Verify each finding against the files before acting on it, since a reviewer's mistakes come back as confident as its findings. Fix the real ones.
-4. Run the reviewer again only where a fix changed the spec's shape, and stop after two rounds.
-5. Report the verdict, what the review found, and what you fixed or rejected. Do not end a stage without this report.
-6. Where the verdict is still not ready, the stage stops at the report: no next stage and no handover until the user settles what is left.
+4. One round is the review. Do not run the reviewer again unless the user asks. Where a fix changed the spec's shape enough to want a second read, recommend one in the report and say why.
+5. Record the review in the review notes and the status table in `1-index.md`, per [review-notes-format.md](references/review-notes-format.md). For a build, the self-review's findings and checks go in the review notes, not a file of their own. Every finding ends fixed, rejected or parked; none is left open.
+6. Report the verdict, what the review found, and what you fixed or rejected. Do not end a stage without this report.
+7. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
 
 ### Write Implementation Prompt
 

@@ -1,39 +1,31 @@
 # Self-Review Template
 
-Shape of the self-review artefact: one file, findings only. The reader is the author, who has the requirements and design docs sitting in the same folder. Do not explain the change back to them.
+Shape of the self-review artefact: findings only. The reader is the author, who has the requirements and design docs sitting in the same folder. Do not explain the change back to them.
 
-## File shape
+The findings land in the spec's review notes, in the Build Review section the sdd skill's review notes format defines. That format owns the section's heading, verdict line and the shape of each finding. The sections below give its body: the checks table, open questions and pre-existing defects.
+
+## Section shape
+
+After the findings, in the Build Review section:
 
 ```markdown
-# Self-review: ISSUE-KEY short title
-
-Verdict: ready to push | fix before pushing | blocked, plus one clause of why.
-
-## Findings
-
-### 1. One-line claim
-
-- Where: path/to/File.java:120
-- Problem: one or two sentences.
-- Fix: one sentence.
-
-## Checks
+### Checks
 
 | Check | Result |
 |-------|--------|
 
-## Open questions
+### Open questions
 
 - One line each, only where a finding has no fix yet.
 
-## Pre-existing
+### Pre-existing
 
 - One line each. Named, not fixed.
 ```
 
 ## Test coverage
 
-The findings file is not the place for coverage. Write a second artefact beside it, `<next-prefix>-test-coverage.md`, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
+The review notes are not the place for coverage. Write it as a file of its own in the change folder, `<next-prefix>-test-coverage.md`, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
 
 The prefix belongs to the file only. When it splits, the folder is `test-coverage/` with no number, and the prefix moves to the files inside it. Carrying the number onto the folder is the mistake this sentence exists to stop.
 

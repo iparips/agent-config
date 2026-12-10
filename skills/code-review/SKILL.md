@@ -8,15 +8,15 @@ description: >
   call-graph (old code vs new). MUST load before reading any code when the user asks to "review a PR", "review this
   branch", "review this commit", "review this refactor", "walk me through this change", "create
   a review", or "is this behaviour-preserving".
-  Also carries a lighter self-review workflow for the user's own branch: one findings-only file written
-  into the change folder, checked against the local design doc rather than the tracker. Load it when the
+  Also carries a lighter self-review workflow for the user's own branch: findings only, written
+  into the change folder's review notes, checked against the local design doc rather than the tracker. Load it when the
   user asks to "self-review", "review my own branch", "review my own changes", "review this before I
   push", "check my branch before I raise the PR", or "pre-push review".
 ---
 
 # Code Review
 
-Review a branch or commit. Two workflows, picked by whose branch it is: a walkthrough of someone else's, written as a folder of markdown, or a self-review of your own, written as one findings file in the change folder.
+Review a branch or commit. Two workflows, picked by whose branch it is: a walkthrough of someone else's, written as a folder of markdown, or a self-review of your own, written into the change folder's review notes.
 
 ## Preflight: Resolve work_dir
 
@@ -50,7 +50,7 @@ Triggers: "review a PR", "review this branch", "review this commit", "review thi
 Triggers: "self-review", "review my own branch", "review my own changes", "review this before I push", "check my branch before I raise the PR", "pre-push review".
 
 1. Read [self-review-template.md](references/self-review-template.md) first. It defines the file shape and the checks to run.
-2. Resolve the change folder: the spec folder for this branch's work, under the spec root the `sdd` skill resolves. Write one file there, taking the next free numeric prefix. Never create a Reviews category for your own branch.
+2. Resolve the change folder: the spec folder for this branch's work, under the spec root the `sdd` skill resolves. Write the findings into its review notes, in the Build Review section the sdd skill's review notes format defines, rather than a file of their own. Never create a Reviews category for your own branch.
 3. Treat the requirements and design docs in that folder as the spec. Read them before the code.
 4. Load text-generation before writing any file, and mermaid before the coverage flowchart.
 5. Run every check in the template and record each result, passes included.
