@@ -1,15 +1,14 @@
 # Implementation Prompt Format
 
-The block handed to a fresh agent that will build the feature. It is `0-prompt-build.md`
-in the spec folder, indexed at zero so it sorts ahead of the index describing
-everything else.
+The block handed to a fresh agent that will build the feature. It is
+`3-build/prompt.md` in the spec folder.
 
 A file rather than a section of the index, for two reasons: it gets pasted
 whole, so it needs an unambiguous boundary; and the index tells a reader what
 the folder holds, where this tells an agent what to do. One file, two audiences,
 serves neither.
 
-Write it only once `3-decisions.md` carries no blocking decision. A fresh
+Write it only once neither decisions file carries a blocking decision. A fresh
 session that hits an unmade choice either stops to ask or guesses, and a guess
 is the rework the marker exists to prevent. Non-blocking decisions are fine to
 hand over: name them in the fence so the agent knows they are deliberate.

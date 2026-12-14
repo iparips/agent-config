@@ -1,28 +1,26 @@
 # Decisions File Format
 
-One file per spec, holding every open decision and every assumption the spec
-rests on. It is where the user reviews what is unsettled without reading the
-requirements and the design to find it.
+One file per stage, holding every open decision and every assumption that
+stage rests on. It is where the user reviews what is unsettled without reading
+the requirements or the design to find it.
 
 The file replaces the Questions section in both. Requirements and design carry
-no Questions heading of their own; they link here. One home means a resolved
-decision cannot go stale in a second copy.
+no Questions heading of their own; they link to their stage's file. One home
+means a resolved decision cannot go stale in a second copy.
 
 ## Location
 
-`3-decisions.md` in the spec folder, directly after the requirements that
-surfaced the first of them. It sorts ahead of the design because a blocking
-decision gates the design being written at all, and it keeps gaining entries as
-the design is written: the Design section below is filled in then.
+`decisions.md` in two stage folders:
+
+- `1-requirements/decisions.md`: decisions and assumptions about what is being built
+- `2-design/decisions.md`: decisions and assumptions about how
+
+D numbers run on across both: the design's first decision takes the number after
+the last requirements one, so a D number names one decision in the whole spec.
 
 ## Sections
 
-Frontmatter, then:
-
-- Requirements: decisions and assumptions about what is being built
-- Design: decisions and assumptions about how
-
-Each section holds a Decisions and an Assumptions list, in that order. Omit a
+Frontmatter, then a Decisions and an Assumptions list, in that order. Omit a
 heading with nothing under it rather than writing "None".
 
 ## A Decision

@@ -13,11 +13,11 @@ In this order; drop a section only if it genuinely has no content for the story.
 6. Logging: prioritised table of log points (see below).
 7. Unit tests: per [unit-tests-format.md](unit-tests-format.md), which
    also owns when it moves to its own file. Named for its level, since the
-   checks a person runs by hand live in `4-acceptance-criteria.md`.
-8. Build order: the commits in order, each leaving the suite green on its own. Move it to `7-tasks.md` where it would push the doc past the file limit.
+   checks a person runs by hand live in `1-requirements/acceptance-criteria.md`.
+8. Build order: the commits in order, each leaving the suite green on its own. Move it to `2-design/tasks.md` where it would push the doc past the file limit.
 9. Out of scope: bulleted list of things explicitly deferred. A choice the
    design leaves open is not out of scope: it is an open decision, and belongs
-   in `3-decisions.md` per [../decisions-file-format.md](../decisions-file-format.md).
+   in `2-design/decisions.md` per [../decisions-file-format.md](../decisions-file-format.md).
 10. References: requirements link, investigation links, and exact source file paths with line numbers for every site the design touches - today's line, not "around line 100".
 
 ## Behaviour Change Table

@@ -54,7 +54,7 @@ Triggers: "self-review", "review my own branch", "review my own changes", "revie
 3. Treat the requirements and design docs in that folder as the spec. Read them before the code.
 4. Load text-generation before writing any file, and mermaid before the coverage flowchart.
 5. Run every check in the template and record each result, passes included.
-6. Write the test-coverage artefact beside the findings file, to the same `3-tests.md` spec the walkthrough uses. Coverage is the one section a self-review keeps in full, because the design doc cannot tell you what the tests actually reach.
+6. Write the test-coverage artefact beside the review notes, to the same `3-tests.md` spec the walkthrough uses. Coverage is the one section a self-review keeps in full, because the design doc cannot tell you what the tests actually reach.
 
 ## Rules
 

@@ -1,8 +1,7 @@
 # Design Prompt Format
 
 The block handed to a fresh agent that will write the design. It is
-`0-prompt-design.md` in the spec folder, beside `0-prompt-build.md`, which hands over
-the build. Both sort at zero, ahead of the index.
+`2-design/prompt.md`, and its sibling `3-build/prompt.md` hands over the build.
 
 Two prompts because they are two handovers. The design prompt goes out when the
 requirements are done and the design is not; the implementation prompt goes out
@@ -16,7 +15,7 @@ reader compares the design against when it went somewhere unexpected.
 ## Required Structure
 
 A short preamble outside the block, then the pasteable text in a `text` fence,
-exactly as [../design/implementation-prompt-format.md](../design/implementation-prompt-format.md)
+exactly as [../3-build/prompt-format.md](../3-build/prompt-format.md)
 lays out and for the same reasons.
 
 Inside the fence, in this order:

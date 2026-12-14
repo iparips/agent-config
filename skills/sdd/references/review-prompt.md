@@ -2,13 +2,13 @@
 
 The prompt a stage review hands its reviewer subagent. Substitute the four placeholders and pass the block unchanged: add nothing, since anything the author adds is their own reading of the spec, which is what the reviewer exists to be free of.
 
-- `<stage>` - requirements or design
+- `<stage>` - the stage folder: `1-requirements` or `2-design`
 - `<sdd_dir>` - the absolute path of this skill's directory, the one holding SKILL.md
 - `<spec_folder>` - the spec folder, as a path from the repo root
 - `<repo_root>` - the absolute path of the repo
 
 ```text
-Review the spec in <spec_folder>, in the repo at <repo_root>, against the <stage> checklist at <sdd_dir>/references/<stage>/review.md. You are reviewing, not editing: leave the repo exactly as you found it.
+Review the spec in <spec_folder>, in the repo at <repo_root>, against the checklist at <sdd_dir>/references/<stage>/review-checklist.md. You are reviewing, not editing: leave the repo exactly as you found it.
 
 Read the checklist first, then every file in the spec folder. Then take each check in turn.
 

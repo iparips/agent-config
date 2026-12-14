@@ -17,16 +17,16 @@ description: >
 
 # Spec Driven Development (SDD)
 
-Each artefact has a format file under references/. Every artefact lives under <work_dir>/ in the repo being worked in, sliced by the lifecycle stages and categories that repo declares. The layout rules are in Rules; [references/artifacts-directory.md](references/artifacts-directory.md) shows an example tree.
+Each artefact has a format file under references/, in the folder of the stage that writes it; files shared across stages sit at its top. Every artefact lives under <work_dir>/ in the repo being worked in, sliced by the lifecycle stages and categories that repo declares. The layout rules are in Rules; [references/artifacts-directory.md](references/artifacts-directory.md) shows an example tree.
 
 ## Glossary
 
 - Context map - the References section of a requirements file: a link list (not a diagram) of the documents needed to work the story, each with a one-line "open when..." brief, grouped under Task, Project, Architecture.
-- Decisions file - `3-decisions.md` in the spec folder: every open decision and every assumption, for both requirements and design. Replaces the Questions section in each.
-- Review notes - `9-reviews.md` in the spec folder, split by stage into `9-reviews-requirements.md`, `9-reviews-design.md` and `9-reviews-build.md` once it outgrows one file: what each stage review found and the outcome of each finding. The spec's `1-index.md` mirrors it as a status table, so which stages were reviewed shows without opening it.
-- Acceptance criteria file - `4-acceptance-criteria.md` in the spec folder: the key checks a person runs by hand, and the only home for acceptance criteria.
-- Design prompt - `0-prompt-design.md` in the spec folder: the block handing a complex feature's design to a fresh session.
-- Implementation prompt - `0-prompt-build.md` in the spec folder: the block handing a complex feature's build to a fresh session.
+- Stage folder - `1-requirements/`, `2-design/` or `3-build/` in a spec folder: every file the stage writes, its prompt and its review included.
+- Decisions file - `decisions.md` in the requirements and design stage folders: every open decision and every assumption that stage raised. Replaces the Questions section in each artefact. D numbers run on across both files, so each is unique in the spec.
+- Review notes - `review.md` in each stage folder: what that stage's review found and the outcome of each finding. The spec's `index.md` mirrors them as a status table, so which stages were reviewed shows without opening them.
+- Acceptance criteria file - `1-requirements/acceptance-criteria.md`: the key checks a person runs by hand, and the only home for acceptance criteria.
+- Stage prompt - `prompt.md` in a stage folder: the block that starts that stage in a fresh session. `2-design/prompt.md` hands over a complex feature's design, `3-build/prompt.md` its build. `1-requirements/prompt.md` exists only where the requirements were themselves handed to a session, such as an idea picked up later.
 - Tracker - whatever issue system the story lives in; this skill never names one. The read command comes from `issues.fetch_command`, the issue key from the user or the branch name.
 - Stage - requirements, design or build. Each ends with a stage review, and on a complex feature with a handover to the next stage's session.
 - Simple feature - one whose stages run in a single session, pausing only for the user's decisions. All of these hold: no blocking decision is open, the change stays inside one package, no interface between packages changes, and nothing rests on an external API or platform behaviour the code does not already exercise. Anything else, or any doubt, is complex.
@@ -60,12 +60,12 @@ When a workflow needs the spec folder being worked on and the user gave no path:
 
 ## Rules
 
-- Spec layout: one folder per feature under the spec root. Inside: 1-index.md linking each file with a one-line description and carrying the review status table, 2-requirements.md, 3-decisions.md, 4-acceptance-criteria.md, 5-design.md or a design/ folder, 6-unit-tests.md and 7-tasks.md where the design breaks those out, 8-pr-description.md, 9-reviews.md once a stage has been reviewed (or its three per-stage files once split), and the two 0-prompt files on a complex feature. Acceptance criteria sort above design because they verify the requirements; the design's unit tests sort below it because they verify the design. One feature per spec; a feature that grows sub-features splits into numbered folders, each with its own 1-index.md.
+- Spec layout: one folder per feature under the spec root, holding `index.md` and the three stage folders, and nothing else at its top level. Create all three stage folders with the spec, and write every file straight into its stage folder; never at the top level to be moved later. [references/artifacts-directory.md](references/artifacts-directory.md) owns the tree. `index.md` links each file with a one-line description and carries the review status table. One feature per spec; a feature that grows sub-features puts them in a `sub-specs/` folder, each a numbered folder with its own `index.md` and stage folders.
 - Which stage new work goes into: a new spec goes into the second stage in `sdd.work_lifecycle_stages` (`2-active` in the example tree), since a request to spec something is for now. The first stage (`1-upcoming`) is the ideas stage, and the user may call it "ideas" rather than by its folder name. A new idea, which the user names as one for the future, goes there, and so does a spec the user parks, however far its documents got. Where the row lists a single stage, use it. Moving a spec between stages is the user's call, never a side effect of writing to it.
 - Naming a spec folder: `YYYY-MM-DD-<slug>`, dated from when work started. A second spec begun the same day takes a letter, `2026-09-17a-`, `2026-09-17b-`; a lone one takes none. Never number one: shipping order is unknown when the folder is made, so a number means a later rename, and a rename breaks every link and citation. Cite a spec by its name for the same reason.
 - Verify every prerequisite in the repo, never from a tracker, status column, or proposal doc. Done means merged with the consuming version published: check branch state and the pinned dependency version.
 - Every artefact opens with YAML frontmatter carrying `created` and `updated` ISO dates (`YYYY-MM-DD`): both today on first write; later writes preserve `created` and advance `updated`.
-- Decisions reach the user through `3-decisions.md`, never inline. Write every open decision there with its recommendation, then stop once per stage and name the file and the decision numbers, without restating them. Take the answers from the chat or the file, and record each in the file. A non-blocking decision left unanswered takes the recommendation, recorded as taken by default.
+- Decisions reach the user through the stage's `decisions.md`, never inline. Write every open decision there with its recommendation, then stop once per stage and name the file and the decision numbers, without restating them. Take the answers from the chat or the file, and record each in the file. A non-blocking decision left unanswered takes the recommendation, recorded as taken by default.
 - Handing over a complex feature's stage: once its review says ready, write the next stage's prompt file, commit the spec folder alone, then start the next stage's session on that file, per the user's instructions for starting one. Title the session with the stage it starts, a hyphen, then the spec's short name: `Design - searching by date`, `Build - searching by date`. Say so in the stage's report rather than asking first. The handover is this session's last act: change nothing in the checkout after it.
 - Diagrams are Mermaid; the mermaid skill owns their syntax. The text-generation skill owns prose and file length.
 
@@ -75,32 +75,32 @@ When a workflow needs the spec folder being worked on and the user gave no path:
 
 Triggers: "draft requirements", "write requirements", "refine requirements", "tidy up the requirements", "fetch requirements", "spec this feature", an issue URL, or an issue key.
 
-Read first: [requirements-format.md](references/requirements/requirements-format.md), [acceptance-criteria-format.md](references/requirements/acceptance-criteria-format.md) and [decisions-file-format.md](references/decisions-file-format.md).
+Read first: [requirements-format.md](references/1-requirements/requirements-format.md), [acceptance-criteria-format.md](references/1-requirements/acceptance-criteria-format.md) and [decisions-file-format.md](references/decisions-file-format.md).
 
 An existing requirements file is the source. The user often pastes issue text into it, so read the tracker only on an explicit fetch, or when there is no file and no pasted content. When a file exists but looks thin, say what appears missing and ask before fetching.
 
 1. Pick the location: a feature folder under the spec root, per Rules. Where `sdd.work_categories` is set, pick the category too, per [references/artifacts-directory.md](references/artifacts-directory.md).
 2. Only on an explicit fetch: run the `fetch` command from `issues.fetch_command` with the issue key substituted, directly, without loading a routing skill.
-3. Write or reshape `2-requirements.md`. Add nothing the story does not carry.
-4. Write the open decisions and the assumptions into `3-decisions.md` under its Requirements section. Where any decision is open, stop for the user's answers, per Rules.
-5. Write `4-acceptance-criteria.md`, starting from any criteria the story carries.
+3. Write or reshape `1-requirements/requirements.md`. Add nothing the story does not carry.
+4. Write the open decisions and the assumptions into `1-requirements/decisions.md`. Where any decision is open, stop for the user's answers, per Rules.
+5. Write `1-requirements/acceptance-criteria.md`, starting from any criteria the story carries.
 6. Size the feature against the glossary's test for a simple one. Say which it is, and why, in one line.
 7. Run Review A Stage for requirements.
-8. Simple: go straight on to Write Design in this session. Complex: hand over per Rules, writing `0-prompt-design.md` per [design-prompt-format.md](references/requirements/design-prompt-format.md). The context that knows which decisions are open and which code claims are worth re-checking is this session's, and it dies with it.
+8. Simple: go straight on to Write Design in this session. Complex: hand over per Rules, writing `2-design/prompt.md` per [prompt-format.md](references/2-design/prompt-format.md). The context that knows which decisions are open and which code claims are worth re-checking is this session's, and it dies with it.
 
 ### Write Design
 
 Triggers: "draft design", "write the design", "design doc".
 
-Read first: [design-format.md](references/design/design-format.md), [unit-tests-format.md](references/design/unit-tests-format.md) and [decisions-file-format.md](references/decisions-file-format.md).
+Read first: [design-format.md](references/2-design/design-format.md), [unit-tests-format.md](references/2-design/unit-tests-format.md) and [decisions-file-format.md](references/decisions-file-format.md).
 
 1. Load the `code-generation` skill before naming any class, method or constant the design introduces, and its language reference for the target repo. The New interfaces section states signatures, so the design picks the building block and the name; a name invented here is the one the builder implements and the reviewer inherits. Grep the repo for the shape each new type resembles and take that name.
-2. Write `5-design.md` in the spec folder. A design past the text-generation skill's file limit becomes a `design/` folder per its Splitting Convention: `design/1-index.md`, then one numbered file per topic, `design/2-interfaces.md`. Never several `5-design-<topic>.md` files side by side in the spec folder.
-3. Add the design's open decisions and assumptions to `3-decisions.md` under its Design section, and stop for answers as in Write Requirements. A design that tables options without choosing one has an open decision, and a fresh session cannot start on it.
-4. Revisit `4-acceptance-criteria.md`, per [acceptance-criteria-format.md](references/requirements/acceptance-criteria-format.md). A check the design's unit-test plan now covers comes out, since the file holds only what a person must run by hand.
+2. Write `2-design/design.md`. A design past the text-generation skill's file limit becomes `2-design/design/` per its Splitting Convention: `design/1-index.md`, then one numbered file per topic, `design/2-interfaces.md`. Never several `design-<topic>.md` files side by side.
+3. Write the design's open decisions and assumptions to `2-design/decisions.md`, numbering on from the last requirements decision, and stop for answers as in Write Requirements. A design that tables options without choosing one has an open decision, and a fresh session cannot start on it.
+4. Revisit `1-requirements/acceptance-criteria.md`, per [acceptance-criteria-format.md](references/1-requirements/acceptance-criteria-format.md). A check the design's unit-test plan now covers comes out, since the file holds only what a person must run by hand.
 5. Run Review A Stage for design.
 6. Size a simple feature again, since the design now shows which packages and interfaces change. A complex one stays complex.
-7. Simple: build it in this session, following the design's build order, then run Review A Stage for the build. Complex: hand over per Rules, writing `0-prompt-build.md` per Write Implementation Prompt.
+7. Simple: build it in this session, following the design's build order, then run Review A Stage for the build. Complex: hand over per Rules, writing `3-build/prompt.md` per Write Implementation Prompt.
 
 ### Review A Stage
 
@@ -112,7 +112,7 @@ The author does not run the checklist themselves. Their context is full of the w
 2. For requirements or design, start a reviewer in a subagent with [references/review-prompt.md](references/review-prompt.md), its placeholders filled and nothing else added.
 3. Verify each finding against the files before acting on it, since a reviewer's mistakes come back as confident as its findings. Fix the real ones.
 4. One round is the review. Do not run the reviewer again unless the user asks. Where a fix changed the spec's shape enough to want a second read, recommend one in the report and say why.
-5. Record the review in the review notes and the status table in `1-index.md`, per [review-notes-format.md](references/review-notes-format.md). For a build, the self-review's findings and checks go in the review notes, not a file of their own. Every finding ends fixed, rejected or parked; none is left open.
+5. Record the review in the stage folder's `review.md` and the status table in `index.md`, per [review-notes-format.md](references/review-notes-format.md). For a build, the self-review's findings and checks go in the review notes, not a file of their own. Every finding ends fixed, rejected or parked; none is left open.
 6. Report the verdict, what the review found, and what you fixed or rejected. Do not end a stage without this report.
 7. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
 
@@ -122,7 +122,7 @@ Triggers: "write a prompt for the fresh agent", "prompt for a clean session", "h
 
 A request arriving while the spec has no design doc is usually for the design prompt instead, which Write Requirements step 8 owns.
 
-Write `0-prompt-build.md` in the spec folder, per [implementation-prompt-format.md](references/design/implementation-prompt-format.md).
+Write `3-build/prompt.md`, per [prompt-format.md](references/3-build/prompt-format.md).
 
 1. Derive the reading order from the design's build order: what to read up front, and what to defer to the commit that needs it.
 2. Re-check the spec's claims about code before naming which to verify. A claim you can confirm now is not worth the agent's time; one that rests on a signature or a construction site is.
@@ -132,4 +132,4 @@ Write `0-prompt-build.md` in the spec folder, per [implementation-prompt-format.
 
 Triggers: "draft a PR description", "write a PR description", "generate a PR description", "draft PR text", "PR overview".
 
-Write `8-pr-description.md` (or the user's path) per [references/pr-description-format.md](references/pr-description-format.md).
+Write `3-build/pr-description.md` (or the user's path) per [pr-description-format.md](references/3-build/pr-description-format.md).

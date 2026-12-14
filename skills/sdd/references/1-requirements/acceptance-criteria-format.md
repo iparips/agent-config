@@ -10,10 +10,10 @@ here, so there is one answer to "how do I know it works" rather than three.
 
 ## Location
 
-`4-acceptance-criteria.md` in the spec folder: after the decisions it rests on, and before the
-design. These checks verify the requirements, so they belong beside them; the
+`1-requirements/acceptance-criteria.md`. These checks verify the requirements,
+so they belong beside them, and the design session revisits them there; the
 design carries its own unit-test plan, per
-[../design/unit-tests-format.md](../design/unit-tests-format.md).
+[../2-design/unit-tests-format.md](../2-design/unit-tests-format.md).
 
 ## What Belongs Here
 

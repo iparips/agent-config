@@ -25,9 +25,9 @@ After the findings, in the Build Review section:
 
 ## Test coverage
 
-The review notes are not the place for coverage. Write it as a file of its own in the change folder, `<next-prefix>-test-coverage.md`, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
+The review notes are not the place for coverage. Write it as a file of its own beside the review notes, `3-build/test-coverage.md` in the change folder, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
 
-The prefix belongs to the file only. When it splits, the folder is `test-coverage/` with no number, and the prefix moves to the files inside it. Carrying the number onto the folder is the mistake this sentence exists to stop.
+It carries no number, like every file in a stage folder. When it splits, the folder is `3-build/test-coverage/`, and numbering starts on the files inside it.
 
 Two deltas for the self-review case:
 

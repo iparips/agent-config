@@ -1,6 +1,6 @@
 # Requirements File Format
 
-Sections, in order, after the frontmatter block mandated in `../SKILL.md` § Rules:
+Sections, in order, after the frontmatter block mandated in `../../SKILL.md` § Rules:
 
 - Title: issue summary
 - Motivation: problem and why we're solving it now
@@ -8,8 +8,8 @@ Sections, in order, after the frontmatter block mandated in `../SKILL.md` § Rul
 - Steps to Replicate (bugs only)
 - References: the context map, three sub-sections (see below)
 
-Open decisions and assumptions go in `3-decisions.md`, and acceptance criteria
-in `4-acceptance-criteria.md`. See [../decisions-file-format.md](../decisions-file-format.md) and
+The file is `1-requirements/requirements.md`. Open decisions and assumptions go
+in `decisions.md` beside it, and acceptance criteria in `acceptance-criteria.md`. See [../decisions-file-format.md](../decisions-file-format.md) and
 [acceptance-criteria-format.md](acceptance-criteria-format.md).
 
 Out of Scope and Prerequisites and blockers are optional and default to omitted;
@@ -26,10 +26,10 @@ empty or as "None": an absent heading is not an unchecked one.
 One line per prerequisite: what it is, who owns it, and the state verified in
 the repo - branch name if unmerged, published version if released, plus the
 pinned version in the consuming repo. "Done" on a tracker is a claim, not a
-state (`../SKILL.md` § Rules).
+state (`../../SKILL.md` § Rules).
 
 Test setup does not belong here. Accounts and seeded data go in the setup list
-in `4-acceptance-criteria.md`: they are arranged, not waited for.
+in `acceptance-criteria.md`: they are arranged, not waited for.
 
 ## References Sub-sections
 
@@ -50,7 +50,7 @@ Rules:
 - Task carries code anchors, not only documents. A known path replaces a search
   later; a document whose only job is to name a path should be the path itself.
 - No work trackers, status pages, or ticket-status tables: prerequisite state is
-  verified in the repo (`../SKILL.md` § Rules), so a tracker read cannot change
+  verified in the repo (`../../SKILL.md` § Rules), so a tracker read cannot change
   the design. Link the sibling story's own artefacts instead.
 
 ## Pruning References
