@@ -23,6 +23,8 @@ The build's stage review moves to a fresh reviewer that delegates to the code-re
 - [2-design/8-review.md](2-design/8-review.md) - the design review's findings and outcomes
 - [3-build/1-prompt.md](3-build/1-prompt.md) - the prompt starting the build session
 - [3-build/2-review-prompt.md](3-build/2-review-prompt.md) - the prompt the build's handover starts its review session on
+- [3-build/3-test-coverage.md](3-build/3-test-coverage.md) - what the hand-run checks reach, and the gaps
+- [3-build/4-review.md](3-build/4-review.md) - the builder's Build Notes and the build review's findings
 
 ## Review Status
 
@@ -30,4 +32,4 @@ The build's stage review moves to a fresh reviewer that delegates to the code-re
 | ------------ | ---------- | ---------------------- |
 | Requirements | 2026-12-15 | 6, all fixed           |
 | Design       | 2026-12-15 | 8: 7 fixed, 1 rejected |
-| Build        | no         |                        |
+| Build        | 2026-12-15 | 1, fixed               |
