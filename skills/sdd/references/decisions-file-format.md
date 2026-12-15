@@ -78,31 +78,22 @@ the file open first, blocking above non-blocking, resolved last.
 
 ### Writing For A Cold Reader
 
-Write each decision for a reader who knows the product but not the code: the
-user reviewing it a week later, or a fresh session. They should be able to
-choose without opening the requirements, the design or the source.
+Write each decision for a reader who knows the product but has read none of the spec and none of the code: the user reviewing it a week later, or a fresh session. The test is that they can choose after one read, without asking what a word means and without opening another file.
 
 Four parts, in this order, each said once:
 
-1. The question, as the h3 title.
-2. The briefest explanation: one or two sentences on why the question arises,
-   defining each term the spec coined and each name from the code as it
-   first appears.
-3. One scenario, or two where the options diverge in different cases: a
-   realistic input in one lead-in line, naming the consumer who sees the
-   result, such as a user, the model or a calling class. Then one bullet per
-   option saying what that consumer sees.
+1. The question, as the h3 title, in plain words. No term the spec coined and no finding or decision number. Name the options by what happens ("fix now, or wait"), never by where the work sits ("here or there").
+2. One real instance of the problem, before any general statement: the actual file, screen or message, its text quoted, and what happens today in two or three steps. Then one sentence widening it, such as "three other checks have the same mismatch".
+3. One scenario, or two where the options diverge in different cases: a realistic input in one lead-in line, naming the consumer who sees the result, such as a user, the model or a calling class. Then one bullet per option saying what that consumer sees.
 4. The options table, with what each costs the reader.
 
-- The scenario carries the detail. Anything the explanation would repeat from
-  it comes out of the explanation.
-- A difference no consumer notices is not yet a decision worth asking.
-- Keep the table's Cost column to what the reader would notice or pay for, and
-  never restate a scenario bullet in it.
-- Hold every bullet to one or two sentences. A bullet that needs a third is two
-  bullets, or carries detail the decision does not need.
-- Never point at another decision as the explanation. "When the model sends it
-  is D5" leaves the reader to look it up; say what D5 settles in a clause.
+- A category is not an explanation. "Four checks have no matching ask" tells the reader nothing until one check is shown failing.
+- Use the plain word, or define each term the spec coined and each name from the code as it first appears.
+- The scenario carries the detail. Anything the explanation would repeat from it comes out of the explanation.
+- A difference no consumer notices is not yet a decision worth asking. Where either option costs only a few lines, say so in one line, so the reader knows how little rides on it.
+- Keep the table's Cost column to what the reader would notice or pay for, and never restate a scenario bullet in it.
+- Hold every bullet to one or two sentences. A bullet that needs a third is two bullets, or carries detail the decision does not need.
+- Never point at another decision, finding or spec as the explanation. "When the model sends it is D5" leaves the reader to look it up; say what D5 settles in a clause.
 
 ## An Assumption
 
