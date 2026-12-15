@@ -40,7 +40,7 @@
 Values a skill resolves rather than hardcodes. Each skill declares its inputs in its Preflight table, with Holds, Read by, Required and Default columns; this section owns how every skill resolves them.
 
 - Read the `## Skill Inputs` tables in the repo's AGENTS.md and in this file. A row matches when its Skill column names the skill or its Variable column is the variable name. Expand `~`. Multi-value rows carry `key=value` pairs.
-- A value that names a skill ends in `skill`, as `code-generation skill`; any other value is a path from the repo root, or a literal.
+- A value that names a skill ends in `skill`, as `code-generation skill`, and one naming a skill's workflow adds `§ <Workflow>`, as `code-review skill § Self-Review My Own Branch`. Any other value is a path from the repo root, or a literal.
 - A repo row beats a row here, so a repo that disagrees with the usual shape is believed.
 - An optional input with no row takes the skill's default, said once.
 - A required input with no row stops the workflow at the first step that needs it, not before, with this ask:

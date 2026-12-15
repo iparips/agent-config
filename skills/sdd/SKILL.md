@@ -47,15 +47,15 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 
 Resolve each input per the Skill Inputs section of the user-level AGENTS.md, which owns the lookup, the defaults and the ask for a required input.
 
-| Variable                  | Holds                                                | Read by                        | Required | Default                                                    |
-|---------------------------|------------------------------------------------------|--------------------------------|----------|------------------------------------------------------------|
-| <work_dir>                | the folder this repo keeps its artefacts in          | every workflow                 | yes      | -                                                          |
-| sdd.work_lifecycle_stages | the lifecycle stage folders                          | every workflow                 | no       | no stage level: spec folders sit directly under <work_dir> |
-| sdd.work_categories       | the category folders                                 | every workflow                 | no       | no category level                                          |
-| issues.fetch_command      | the command that reads the tracker                   | Write Requirements, on a fetch | yes      | -                                                          |
-| <code_guidelines>         | the skill or doc holding the code rules              | Write Design, Build            | no       | none, flagged per the note below                           |
-| <unit_test_guidelines>    | the skill or doc holding the unit-test rules         | Build                          | no       | none, flagged per the note below                           |
-| <build_reviewer>          | the skill that reviews a branch against a local spec | Review The Build               | no       | code-review skill                                          |
+| Variable                  | Holds                                                         | Read by                        | Required | Default                                                    |
+|---------------------------|---------------------------------------------------------------|--------------------------------|----------|------------------------------------------------------------|
+| <work_dir>                | the folder this repo keeps its artefacts in                   | every workflow                 | yes      | -                                                          |
+| sdd.work_lifecycle_stages | the lifecycle stage folders                                   | every workflow                 | no       | no stage level: spec folders sit directly under <work_dir> |
+| sdd.work_categories       | the category folders                                          | every workflow                 | no       | no category level                                          |
+| issues.fetch_command      | the command that reads the tracker                            | Write Requirements, on a fetch | yes      | -                                                          |
+| <code_guidelines>         | the skill or doc holding the code rules                       | Write Design, Build            | no       | none, flagged per the note below                           |
+| <unit_test_guidelines>    | the skill or doc holding the unit-test rules                  | Build                          | no       | none, flagged per the note below                           |
+| <build_reviewer>          | the skill workflow that reviews a branch against a local spec | Review The Build               | no       | code-review skill § Self-Review My Own Branch              |
 
 Where either guideline input is unset, tell the user once, at the step that would load it, that supplying one makes the design's names and the build's code and tests checkable, and that the build review's Rules check runs only against guidelines it is given. Then carry on without it.
 
