@@ -22,7 +22,8 @@ Review a branch or commit. Two workflows, picked by whose branch it is: a walkth
 
 Composed with these, each loaded where a workflow step names it. The skill restates none of their rules.
 
-- `<code_guidelines>` and `<unit_test_guidelines>` - Skill Inputs, below: the rules Self-Review checks every changed file against, each a skill name or a doc path.
+- `<code_guidelines>` and `<unit_test_guidelines>` - Skill Inputs, below: the user's rules Self-Review checks every changed file against, each a skill name or a doc path.
+- `<repo_review_rules>` - Skill Input, below: the repo's own review rules, checked on top of the user's.
 - text-generation - every file either workflow writes.
 - mermaid - every diagram.
 
@@ -30,16 +31,16 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 
 Resolve each input per the Skill Inputs section of the user-level AGENTS.md, which owns the lookup, the defaults and the ask for a required input. Never hardcode a value.
 
-| Variable                 | Holds                                        | Read by                                             | Required | Default                                                                 |
-|--------------------------|----------------------------------------------|-----------------------------------------------------|----------|-------------------------------------------------------------------------|
-| issues.fetch_command     | the command that reads the issue             | Produce a Review                                    | yes      | -                                                                       |
-| code_guidelines          | the skill or doc holding the code rules      | Self-Review, a rule check asked of Produce a Review | no       | none: the Rules check skips production code, flagged per the note below |
-| unit_test_guidelines     | the skill or doc holding the unit-test rules | Self-Review, a rule check asked of Produce a Review | no       | none: the Rules check skips tests, flagged per the note below           |
-| code-review.review_rules | the doc holding the repo's review rules      | Self-Review                                         | no       | no repo rules: the Suppressions check is not applicable                 |
+| Variable             | Holds                                        | Read by                                             | Required | Default                                                                       |
+|----------------------|----------------------------------------------|-----------------------------------------------------|----------|-------------------------------------------------------------------------------|
+| issues.fetch_command | the command that reads the issue             | Produce a Review                                    | yes      | -                                                                             |
+| code_guidelines      | the skill or doc holding the code rules      | Self-Review, a rule check asked of Produce a Review | no       | none: the Rules check skips production code, flagged per the note below       |
+| unit_test_guidelines | the skill or doc holding the unit-test rules | Self-Review, a rule check asked of Produce a Review | no       | none: the Rules check skips tests, flagged per the note below                 |
+| repo_review_rules    | the doc holding the repo's own review rules  | Self-Review                                         | no       | no repo rules: the Repo rules and Suppressions checks are not applicable      |
 
 Where either guideline input is unset, say so to the user once, before the first check, and say that the review would catch rule breaches in that half of the code if one were supplied. Record the Rules check's skipped half in the checks table rather than marking it a pass.
 
-`code-review.review_rules` names the doc holding the repo's review rules, as a path from the repo root with an optional `§ Heading`: what counts as a suppression, who approves one, and any review rule of the repo's own.
+`repo_review_rules` names the doc holding the repo's review rules, as a path from the repo root with an optional `§ Heading`. It is separate from the two guideline inputs, which hold the user's rules, and applies on top of them. It says what counts as a suppression and who approves one, and holds any review rule of the repo's own, such as a report that must come back clean.
 
 Self-Review also reads one repo declaration, said once when absent and never a stop:
 
@@ -51,7 +52,7 @@ Self-Review also reads one repo declaration, said once when absent and never a s
 - report_dir - the folder the walkthrough files are written to. Mandatory for Produce a Review, unused by Self-Review.
 - spec_folder - the folder holding the requirements the branch was built from, and its design doc where one was written. Mandatory for Self-Review; the caller passes it.
 - review_file - the file Self-Review writes into, with an optional h2 heading to write under. Optional: by default `self-review.md` in spec_folder, under a Self-Review heading.
-- Author's notes - a section the author left in review_file before the review, where there is one: the base commit the change started from, the gate that passed, and each departure from the spec with its reason.
+- Author's notes - a section the author left in review_file before the review, where there is one: the base commit the change started from, the gate that passed, each departure from the spec with its reason, and each gate or rule finding the author cleared, with its fix.
 
 ## Workflows
 
@@ -74,7 +75,7 @@ Triggers: "self-review", "review my own branch", "review my own changes", "revie
 1. Read [self-review-template.md](references/self-review-template.md) first. It defines the file shape and the checks to run.
 2. Take spec_folder and review_file from the caller. Where spec_folder is missing, stop and ask for it.
 3. Resolve the change: from the base commit the author's notes name to the working tree, or the branch's diff against its merge base where there are none.
-4. Load `<code_guidelines>` and `<unit_test_guidelines>`, with any language reference each names for the repo, before reading the code.
+4. Load `<code_guidelines>` and `<unit_test_guidelines>`, with any language reference each names for the repo, and the doc `<repo_review_rules>` names, before reading the code.
 5. Treat the requirements and design docs in spec_folder as the spec, or the requirements alone where it holds no design doc. Read them, then the author's notes, before the code. A departure the notes record with its reason is not a finding unless the reason fails.
 6. Load text-generation before writing any file, and mermaid before the coverage flowchart.
 7. Run every check in the template and record each result, passes included.

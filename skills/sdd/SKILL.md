@@ -45,7 +45,7 @@ Resolve each input per the Skill Inputs section of the user-level AGENTS.md, whi
 | issues.fetch_command      | the command that reads the tracker                            | Write Requirements, on a fetch | yes      | -                                                        |
 | code_guidelines           | the skill or doc holding the code rules                       | Write Design, Build            | no       | none, flagged per the note below                         |
 | unit_test_guidelines      | the skill or doc holding the unit-test rules                  | Build                          | no       | none, flagged per the note below                         |
-| code-review.review_rules  | the doc holding the repo's review rules                       | Build                          | no       | no repo rules: the build follows the guidelines alone    |
+| repo_review_rules         | the doc holding the repo's own review rules                   | Build, Review Build            | no       | no repo rules: the build follows the guidelines alone    |
 | build_reviewer            | the skill workflow that reviews a branch against a local spec | Review Build                   | no       | code-review skill § Self-Review My Own Branch            |
 
 Where either guideline input is unset, tell the user once, at the step that would load it, that supplying one makes the design's names and the build's code and tests checkable, and that the build review's Rules check runs only against guidelines it is given. Then carry on without it.
@@ -90,7 +90,7 @@ Checks that a fresh session could build from the spec files alone: every new int
 
 Triggers: a build review prompt, "review the build".
 
-Checks the code and tests against `<code_guidelines>` and `<unit_test_guidelines>`. It also checks that no quality-check ignore went in without a user decision, and that each quality-check fix resolves its finding rather than only quieting the check. `<build_reviewer>` runs these, as the default reviewer's Rules, Suppressions and Line moves checks, and writes its report per the code-review skill. It runs in a session of its own; read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
+Checks the code and tests against the user's `<code_guidelines>` and `<unit_test_guidelines>`, and the repo's `<repo_review_rules>` on top. It also checks that no quality-check ignore went in without a user decision, and that each quality-check fix resolves its finding rather than only quieting the check. `<build_reviewer>` runs these, as the default reviewer's Rules, Repo rules, Suppressions and Line moves checks, and writes its report per the code-review skill. It runs in a session of its own; read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
 
 ### Write Implementation Prompt
 

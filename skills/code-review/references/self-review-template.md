@@ -46,16 +46,17 @@ Two deltas for the self-review case:
 
 Run every row. Most are diff-driven and mechanical, which is why they catch what the author's own eye slides over. Line moves is a judgement, made against the reader the code was meant to help.
 
-| Check             | What it compares                                                                                                                           |
-|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| Spec delta        | Each decision in the design doc, or each change the requirements ask for where there is no design doc, against the code that implements it |
-| Unrequested edits | Every changed line against what the spec actually needs                                                                                    |
-| New branch tests  | Each new branch against the test files in the same diff, per the coverage artefact                                                         |
-| Leftovers         | TODOs, debug logging, local-only paths, story numbers in comments                                                                          |
-| Rules             | Every changed file against the code_guidelines and unit_test_guidelines Skill Inputs                                                       |
-| Suppressions      | Each suppression the diff adds, as the repo's review rules define one, against the answered decision naming its site                       |
-| Line moves        | Each change that clears a gate or rule finding, against whether the code now reads more easily or only moved                               |
-| Gate              | The repo's gate command, run on the final tree, against a clean pass                                                                       |
+| Check             | What it compares                                                                                                                                 |
+|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| Spec delta        | Each decision in the design doc, or each change the requirements ask for where there is no design doc, against the code that implements it       |
+| Unrequested edits | Every changed line against what the spec actually needs                                                                                          |
+| New branch tests  | Each new branch against the test files in the same diff, per the coverage artefact                                                               |
+| Leftovers         | TODOs, debug logging, local-only paths, story numbers in comments                                                                                |
+| Rules             | Every changed file against the code_guidelines and unit_test_guidelines Skill Inputs                                                             |
+| Repo rules        | Each rule in the repo_review_rules doc, run against the diff and the final tree                                                                  |
+| Suppressions      | Each suppression the diff adds, as the repo's review rules define one, against the answered decision naming its site                             |
+| Line moves        | Each finding the author's notes list as cleared, and each workaround shape in the diff, against whether the code reads more easily or only moved |
+| Gate              | The repo's gate command, run on the final tree, against a clean pass                                                                             |
 
 ## Rules
 
@@ -67,4 +68,5 @@ Run every row. Most are diff-driven and mechanical, which is why they catch what
 - Never raise a finding against a line the change did not touch. Pre-existing defects go in the Pre-existing section, named and left alone.
 - If the findings list is empty, say so in one line and keep the checks table. An empty table is the only real failure state.
 - A fix that only moves lines is a finding: a function split into parts always called in sequence, a body moved to a helper with one caller and no name worth reading, a file split by line count rather than by job. Name what the fix should have made easier to read.
-- A row the repo cannot support is not applicable, with the reason: Suppressions where it declares no review rules, Gate where no Review Tooling heading names one. Say it once, in the row.
+- A finding fixed before its commit leaves no trace, so the author's notes are the only list of them. Check each listed site, then look for the shapes above, and any function or file within a few lines of its limit, wherever the diff has them, listed or not.
+- A row the repo cannot support is not applicable, with the reason: Repo rules and Suppressions where it declares no review rules, Gate where no Review Tooling heading names one. Say it once, in the row.
