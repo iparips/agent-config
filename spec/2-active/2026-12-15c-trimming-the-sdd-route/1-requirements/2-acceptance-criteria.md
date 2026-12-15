@@ -11,7 +11,7 @@ Each check is a judgement of how a fresh session behaves, which no unit suite ca
 
 - This spec built and the skills installer run, so a new session loads the changed sdd skill
 - A scratch branch of agent-config, so each run can be thrown away
-- The small request used below: "add the missing 'PR overview' trigger to the sdd skill's description", a one-line edit inside one skill
+- The small request used below: "add 'fix this diagram' as a trigger phrase to the mermaid skill's description", a one-line edit inside one skill
 
 ### A small feature gets a one-line skip suggestion
 
@@ -46,7 +46,7 @@ If the review reports the missing design as a finding, the self-review's Design 
 
 ```gherkin
 Given a build under way with the design skipped
-When  the user asks for the trigger in the code-review skill as well
+When  the user asks for the same trigger in the code-review skill as well
 Then  the builder stops, since the change now spans two skills
 And   it writes the design before carrying on
 ```
