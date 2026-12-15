@@ -18,7 +18,7 @@ Each section opens with one line: the date, the verdict the reviewer gave, and w
 
 The builder's handover, an h2 above Build Review in `3-build/review.md`. It opens with one line: the date, the base commit the build started from, and the gate command that passed. The base is what the review diffs from, since a build on the main branch has no branch to diff.
 
-Then one bullet per departure from the design: what the code does instead, and why. A build that followed the design says "No departures." The review session passes them to `<build_reviewer>` as the author's notes, and reads them before the code.
+Then one bullet per departure from the build spec: what the code does instead, and why. A build that followed it says "No departures." The review session passes them to `<build_reviewer>` as the author's notes, and reads them before the code.
 
 ## A Finding
 

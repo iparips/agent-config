@@ -2,7 +2,7 @@
 
 The block handed to a fresh agent that will build the feature. It is `3-build/prompt.md` in the spec folder.
 
-Write it only once every decision in both decisions files is resolved. A fresh session that hits an unmade choice either stops to ask or guesses.
+Write it only once every decision in the spec's decisions files is resolved. A fresh session that hits an unmade choice either stops to ask or guesses.
 
 ## Required Structure
 
@@ -19,7 +19,7 @@ Inside the fence, in this order:
 
 ## It Points, It Does Not Restate
 
-Cut anything the spec already says. A trap worth warning about is a trap worth writing into the design file that owns it, and the reading order already puts that file in front of the agent before the commit that needs it. Test: if the line were deleted, would the agent still meet it at the right moment? Then it belongs in the spec, not the prompt.
+Cut anything the spec already says. A trap worth warning about is a trap worth writing into the build spec file that owns it, and the reading order already puts that file in front of the agent before the commit that needs it. Test: if the line were deleted, would the agent still meet it at the right moment? Then it belongs in the spec, not the prompt.
 
 The same holds for repo conventions. Name the file that owns them.
 

@@ -8,7 +8,7 @@ Requirements and design carry no Questions section of their own: they link to th
 
 `decisions.md` in two stage folders:
 
-- `1-requirements/decisions.md`: decisions and assumptions about what is being built
+- `1-requirements/decisions.md`: decisions and assumptions about what is being built, and a build's parked review findings where the design was skipped
 - `2-design/decisions.md`: decisions and assumptions about how
 
 D numbers run on across both: the design's first decision takes the number after the last requirements one, so a D number names one decision in the whole spec.

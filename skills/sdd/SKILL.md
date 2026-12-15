@@ -33,6 +33,7 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 - Gate - the command a build must pass before it is reviewed; Preflight says where a repo names it.
 - Build Notes - the builder's handover section of `3-build/review.md`; [references/review-notes-format.md](references/review-notes-format.md) owns it.
 - Spec root - the folder a spec folder is created in: `<work_dir>` plus the stage and category levels the repo declares, or `<work_dir>` itself where it declares neither.
+- Build spec - what a build follows and its review checks it against: the design, or the requirements and acceptance criteria where the user agreed to skip the design. Its decisions file is that stage's.
 
 ## Preflight: Resolve Skill Inputs
 
