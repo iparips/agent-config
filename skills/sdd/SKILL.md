@@ -40,7 +40,7 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 - Tracker - whatever issue system the story lives in; this skill never names one. The read command comes from `issues.fetch_command`, the issue key from the user or the branch name.
 - Stage - requirements, design or build. Each ends with a stage review, and on a complex feature with a handover to the next stage's session.
 - Simple feature - one whose stages run in a single session, all but its build review, pausing only for the user's decisions. All of these hold: no blocking decision is open, the change stays inside one package, no interface between packages changes, and nothing rests on an external API or platform behaviour the code does not already exercise. Anything else, or any doubt, is complex.
-- Stage review - the check that ends a stage, run by a reader who did not write it. For requirements and design, a reviewer in a subagent reads the spec against the stage's checklist. For a build, a review session of its own runs `<build_reviewer>` and fixes what it finds; the builder runs no review. See Review A Stage and Review The Build.
+- Stage review - the check that ends a stage, run by a reader who did not write it. For requirements and design, a reviewer in a subagent reads the spec against the stage's checklist. For a build, a review session of its own runs `<build_reviewer>` and fixes what it finds; the builder runs no review. See Review A Stage.
 - Spec root - the folder a spec folder is created in: `<work_dir>` plus the stage and category levels the repo declares, or `<work_dir>` itself where it declares neither.
 
 ## Preflight: Resolve Skill Inputs
@@ -55,7 +55,7 @@ Resolve each input per the Skill Inputs section of the user-level AGENTS.md, whi
 | issues.fetch_command      | the command that reads the tracker                            | Write Requirements, on a fetch | yes      | -                                                          |
 | <code_guidelines>         | the skill or doc holding the code rules                       | Write Design, Build            | no       | none, flagged per the note below                           |
 | <unit_test_guidelines>    | the skill or doc holding the unit-test rules                  | Build                          | no       | none, flagged per the note below                           |
-| <build_reviewer>          | the skill workflow that reviews a branch against a local spec | Review The Build               | no       | code-review skill § Self-Review My Own Branch              |
+| <build_reviewer>          | the skill workflow that reviews a branch against a local spec | Review A Stage, for a build    | no       | code-review skill § Self-Review My Own Branch              |
 
 Where either guideline input is unset, tell the user once, at the step that would load it, that supplying one makes the design's names and the build's code and tests checkable, and that the build review's Rules check runs only against guidelines it is given. Then carry on without it.
 
@@ -108,24 +108,21 @@ Triggers: a build prompt, "build the spec", "build this design", or a simple fea
 
 Read [references/3-build/build-workflow.md](references/3-build/build-workflow.md) before the first step, and follow it.
 
-### Review The Build
-
-Triggers: a build review prompt, "review the build".
-
-Read [references/3-build/review-workflow.md](references/3-build/review-workflow.md) before the first step, and follow it.
-
 ### Review A Stage
 
-Triggers: the end of Write Requirements or Write Design, "are the requirements ready", "is the design ready to build", "review the requirements", "review the design". A build's review is Review The Build.
+Triggers: the end of Write Requirements or Write Design, a build review prompt, "are the requirements ready", "is the design ready to build", "review the requirements", "review the design", "review the build".
 
-The author does not run the checklist themselves. Their context is full of the writing and anchored on what they meant, so they miss what a fresh reader trips on; a reviewer in a subagent reads the spec cold.
+The one review each stage gets. Its author never runs it: their context is full of the writing and anchored on what they meant, so they miss what a fresh reader trips on. Requirements and design are read cold by a reviewer in a subagent, a build by a review session of its own, which Build's handover starts.
 
-1. Start a reviewer in a subagent with [references/review-prompt.md](references/review-prompt.md), its placeholders filled and nothing else added.
-2. Verify each finding against the files before acting on it, since a reviewer's mistakes come back as confident as its findings. Fix the real ones.
+1. Run the reviewer.
+   - Requirements or design: start a reviewer in a subagent with [references/review-prompt.md](references/review-prompt.md), its placeholders filled and nothing else added.
+   - Build: run the `<build_reviewer>` workflow, passing the spec folder as its spec_folder and `3-build/review.md` under a Build Review heading as its review_file. It writes the findings and the test-coverage file, and reads the Build Notes as the author's notes.
+2. Verify each finding before acting on it, since a reviewer's mistakes come back as confident as its findings. Fix the real ones, in the spec or, for a build, the code. Park any that only the user can settle as a decision in the stage's `decisions.md`, or a build's `2-design/decisions.md`.
 3. One round is the review. Do not run the reviewer again unless the user asks. Where a fix changed the spec's shape enough to want a second read, recommend one in the report and say why.
-4. Record the review in the stage folder's `review.md` and the status table in `index.md`, per [review-notes-format.md](references/review-notes-format.md). Every finding ends fixed, rejected or parked; none is left open.
-5. Report the verdict, what the review found, and what you fixed or rejected. Do not end a stage without this report.
-6. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
+4. For a build, run the repo's gate after the last fix. A fix that breaks it is not done.
+5. Record each finding's outcome in the stage folder's `review.md` and the status table in `index.md`, per [review-notes-format.md](references/review-notes-format.md). Every finding ends fixed, rejected or parked; none is left open. Leave a build's Build Notes as the builder wrote them.
+6. Report the verdict, what the review found, and what you fixed, rejected or parked; for a build, also the checks in `1-requirements/acceptance-criteria.md` left for the user. Do not end a stage without this report.
+7. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
 
 ### Write Implementation Prompt
 
