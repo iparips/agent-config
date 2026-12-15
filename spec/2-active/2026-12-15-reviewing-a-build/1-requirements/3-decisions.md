@@ -95,6 +95,5 @@ Recommended its own session.
 
 ## Assumptions
 
-- The review session can start from a handover like any other stage, through new-agent-tab and a 3-build review prompt. If one tab per checkout blocks it because the build tab is still open, the build session's handover must be its last act, as Rules already require.
 - The review session fixes the real findings and parks any that need a design change for the user, as Review A Stage does today. If the user wants fixes left to the builder, the review stops at its notes.
 - The review session can run the repo's gate and tests. If a repo's tests need a service it cannot reach, it reports those checks as unverified.

@@ -15,8 +15,8 @@ updated: 2026-12-15
 ```gherkin
 Given a build session whose last commit passes verify
 When  the session reaches its stage review
-Then  a reviewer starts in a subagent
-And   the build's review notes record that reviewer's findings, each fixed, rejected or parked
+Then  the session starts a Review tab on 3-build/review-prompt.md and stops, having run no review of its own
+And   the build's review notes record that tab's findings, each fixed, rejected or parked
 ```
 
 ### An unapproved suppression is a finding

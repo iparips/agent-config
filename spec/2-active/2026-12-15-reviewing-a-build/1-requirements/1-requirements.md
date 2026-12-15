@@ -17,9 +17,9 @@ Some of the rules are the repo's, not the user's. Which gate runs, what counts a
 
 ## In Scope
 
-- The build's stage review runs in a session of its own, handed over from the build as between stages, not in the building session or its subagent, as requirements and design do. The builder runs no self-review. Review A Stage, its glossary entry, the build prompt format, review-prompt.md, review-notes-format.md and artifacts-directory.md change to match, since each says the build's self-review writes the notes.
+- The build's stage review runs in a session of its own, handed over from the build as between stages, not in the building session or its subagent, as requirements and design do. The builder runs no self-review. Review A Stage, its glossary entry, the build prompt format, review-notes-format.md and artifacts-directory.md change to match, since each says the builder's self-review writes the notes or runs the review. review-prompt.md, which briefs only the requirements and design reviewers, gains a pointer to how the build's review starts.
 - The builder's last act is a green gate and its build notes: a Build Notes section in 3-build/review.md, one entry per departure from the design and why. review-notes-format.md defines it.
-- The reviewer writes the Build Review section and 3-build/test-coverage.md. review-prompt.md's rule that the reviewer leaves the repo as it found it gains a build exception naming those two files.
+- The reviewer writes the Build Review section and 3-build/test-coverage.md, and fixes the real findings. The prompt that starts the review session names what it may write, since review-prompt.md's reviewer writes nothing.
 - The build review delegates its checks to the code-review skill's Self-Review rather than holding a copy. sdd owns when the review runs, who runs it and where it is recorded; code-review owns what is checked.
 - Self-Review loads code-generation and code-unit-tests as a workflow step, and its checks table gains a Rules row checking every changed file against both.
 - Self-Review's checks gain two rows: new suppressions, each matched to the decision approving it, and fixes that only move lines.
@@ -27,7 +27,7 @@ Some of the rules are the repo's, not the user's. Which gate runs, what counts a
 - Review guidance splits by owner. The skills hold what holds in any repo, and point a reviewer at the repo for the rest rather than restating it:
   - a code-review row in the repo's Skill Inputs table names the doc holding its review rules: what counts as a suppression, who approves one, and any review rule of its own;
   - a heading in the repo's AGENTS.md lists its tooling: the gate command, the health report and the like.
-- obsidian-tyto adopts both: the row names the doc holding its suppression rule, and AGENTS.md gains the tooling heading over its existing verify, lint:fallow and report commands.
+- obsidian-tyto adopts both: the row names the doc holding its suppression rule, and AGENTS.md gains the tooling heading over its existing verify and report commands; verify runs lint:fallow, so the gate needs no separate entry.
 
 ## Out Of Scope
 
