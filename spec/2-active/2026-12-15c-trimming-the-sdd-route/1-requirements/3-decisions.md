@@ -42,7 +42,3 @@ Scenario: you ask for a "fix this diagram" trigger in the mermaid skill's descri
 |-------------------------------------|-------------------------------------------------------------------------------|
 | After the review                    | The acceptance criteria are always written, a few lines on a small feature    |
 | Before the acceptance criteria      | The size is judged on requirements no reviewer has read, and may be wrong     |
-
-## Assumptions
-
-- The tightening spec is built first. If this one goes first, both rewrite Review A Stage and the stage workflows, and the second build merges by hand.

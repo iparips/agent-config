@@ -40,7 +40,7 @@ Then  the session hands over to a build review session
 And   it never suggests skipping that review
 ```
 
-If the review reports the missing design as a finding, the self-review's Design delta check still expects a design doc.
+If the review reports the missing design as a finding, the self-review's Spec delta check, or step 5 of its workflow, still expects a design doc.
 
 ### A build that outgrows its size writes the skipped design
 

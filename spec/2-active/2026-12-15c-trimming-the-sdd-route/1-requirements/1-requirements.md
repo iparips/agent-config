@@ -27,11 +27,13 @@ The sdd skill runs every feature through requirements, design, build and three r
 
 - [2-acceptance-criteria.md](2-acceptance-criteria.md) - open when checking the built skill by hand
 - [3-decisions.md](3-decisions.md) - open when asking why the build's review is never skipped, or why the acceptance criteria are always written
-- skills/sdd/references/1-requirements/workflow.md - step 6 sizes the feature today, and is where the suggestion goes
+- skills/sdd/SKILL.md - the glossary's Simple feature test, the Build and Write Implementation Prompt triggers, and the Rules bullet allowing one further stop
+- skills/sdd/references/1-requirements/workflow.md - step 6 sizes the feature today, and is where the suggestion goes; step 8 routes on the size
 - skills/sdd/references/3-build/build-workflow.md - the opening paragraph and steps 2, 3 and 5 assume a design: reading it, its build order, fixing its files, and departures from it
-- skills/code-review/references/self-review-template.md - assumes a design doc in four places: the opening line, coverage against its test plan, the Design delta check, and the findings-only rules
-- skills/code-review/SKILL.md - Self-Review step 5 and its closing rules treat the design doc as the spec
-- skills/sdd/references/review-notes-format.md - the index status table, which has "no" and a date but no "skipped"
+- skills/sdd/references/review-workflow.md and skills/sdd/references/3-build/review-prompt-format.md - a parked build finding goes to 2-design/decisions.md
+- skills/sdd/references/review-notes-format.md - Build Notes list departures from the design, and the index status table has "no" and a date but no "skipped"
+- skills/code-review/SKILL.md - the spec_folder and Author's notes glossary entries, Self-Review steps 5 and 8, and its closing rules treat the design doc as the spec
+- skills/code-review/references/self-review-template.md - assumes a design doc in six places: the opening line, coverage against its test plan, the Design delta and Unrequested edits checks, and two findings-only rules
 
 ### Project
 
