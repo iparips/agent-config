@@ -15,11 +15,13 @@ Turns a chord sheet (lyrics plus chord letters) into a song note under the bari 
 
 ## Preflight: Resolve bari_root
 
-Read the `## Skills Variables` or `## Skill Inputs` table in the repo's CLAUDE.md or AGENTS.md. Take the row whose Skill column is `transcribe-music` and whose Variable is `bari_root`. The value is relative to the repo root.
+Resolve it per the Skill Inputs section of the user-level AGENTS.md, which owns the lookup and the ask for a required input.
 
-If the row is missing or the folder does not exist, STOP and ask:
+| Variable  | Holds                                                | Read by        | Required | Default |
+|-----------|------------------------------------------------------|----------------|----------|---------|
+| bari_root | the folder holding your baritone ukulele chords note | every workflow | yes      | -       |
 
-> "I need the folder holding your baritone ukulele chords note. Please add a `transcribe-music` / `bari_root` row to the Skills Variables table in CLAUDE.md, or tell me the folder now and I'll add it."
+The value is relative to the repo root. A row naming a folder that does not exist is treated as missing.
 
 ## Workflows
 

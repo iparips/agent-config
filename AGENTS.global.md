@@ -35,6 +35,23 @@
 - Repo-specific conventions go in that repo's docs, committed with the code.
 - Ask before adding a rule here. Say what you propose and where it belongs.
 
+## Skill Inputs
+
+Values a skill resolves rather than hardcodes. Each skill declares its inputs in its Preflight table, with Holds, Read by, Required and Default columns; this section owns how every skill resolves them.
+
+- Read the `## Skill Inputs` tables in the repo's AGENTS.md and in this file. A row matches when its Skill column names the skill or its Variable column is the variable name. Expand `~`. Multi-value rows carry `key=value` pairs.
+- A value that names a skill ends in `skill`, as `code-generation skill`; any other value is a path from the repo root, or a literal.
+- A repo row beats a row here, so a repo that disagrees with the usual shape is believed.
+- An optional input with no row takes the skill's default, said once.
+- A required input with no row stops the workflow at the first step that needs it, not before, with this ask:
+
+> "I need `<variable>`: <its Holds cell>. Please add a `<skill>` / `<variable>` row to the `## Skill Inputs` table in the repo's AGENTS.md, or in your user-level one, or tell me the value now and I'll add it."
+
+| Skill            | Variable             | Value                 |
+|------------------|----------------------|-----------------------|
+| sdd, code-review | code_guidelines      | code-generation skill |
+| sdd, code-review | unit_test_guidelines | code-unit-tests skill |
+
 ## Memory Stores
 
 - Do not write to a harness's private memory store. It is invisible to every

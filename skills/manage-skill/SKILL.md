@@ -163,6 +163,7 @@ MCP tool names or capability classes. Never harness tool names - see Rules.
 - A skill that exists in the skills root but is not linked into any harness dir is dead weight. Creating or deleting a skill directory is not complete until the installer has run.
 - Never skip Glossary if any workflow step uses a term that needs definition.
 - Workflows that need only 1-3 steps and no reference files stay inline. Do not create a reference file for them.
+- A SKILL.md past the text-generation skill's file limit may move a long workflow's steps into a reference file beside the formats it writes. The workflow's section keeps its heading and Triggers, plus one line telling the agent to read that file before the first step and follow it. A bare link is not enough: an agent reading only SKILL.md improvises the steps.
 - Reference files live under `references/` and must be at least 15 lines to justify extraction.
 - Trigger phrases in the frontmatter description must match the triggers listed inside the workflow sections.
 - Write trigger phrases specific enough that no two workflows could both match. If two workflows overlap, tighten the triggers rather than adding a routing layer on top.
@@ -170,7 +171,7 @@ MCP tool names or capability classes. Never harness tool names - see Rules.
 
 ### Portability and single ownership:
 
-- No absolute paths in a skill. Test: would this value differ on another machine, or for another user? Then it is a Skill Input, not a literal. Name the variable in the skill (`<work_dir>`), add the row to the `## Skill Inputs` table in the user-level AGENTS.md, and give the skill a `## Preflight: Resolve <var>` block that reads the row and stops with a specific ask if it is missing. Copy the shape from sdd.
+- No absolute paths in a skill. Test: would this value differ on another machine, or for another user? Then it is a Skill Input, not a literal. Name the variable in the skill (`<work_dir>`), add the row to the `## Skill Inputs` table in the user-level AGENTS.md, and give the skill a `## Preflight: Resolve <var>` block: a table of its inputs, each marked required or given its default, pointing at the user-level AGENTS.md's Skill Inputs section for the lookup and the ask. Copy the shape from sdd.
 - No harness-specific tool names. One copy of each skill is symlinked into Claude Code, Rovo, and Codex, so a tool name that is valid in one is silently wrong in the others. Write the operation, not the tool: "re-read the changed lines", not "call expand_code_chunks". Same for harness APIs - describe loading a skill, do not write `get_skill(...)`. MCP tool names are fine, they are the same wherever the server is connected.
 - One owner per rule, everyone else points at it. Restating a borrowed rule guarantees the copies drift apart, and the reader cannot tell which one won. Current owners: mermaid owns all diagram syntax and styling; text-generation owns prose, formatting, and file length; code-generation owns editing discipline; each skill's own template file owns its artefact shape. Name the owner and move on: "the mermaid skill owns every syntax and styling rule; do not restate it here."
 - No snapshot data. Import counts, dependency-version tables, "as of" surveys: nobody re-runs them, so they rot into confident wrong answers. Keep the rule the survey produced, drop the numbers.

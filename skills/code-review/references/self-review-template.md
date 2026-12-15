@@ -44,7 +44,7 @@ Run every row. Most are diff-driven and mechanical, which is why they catch what
 | Unrequested edits | Every changed line against what the design actually needs                                                            |
 | New branch tests  | Each new branch against the test files in the same diff, per the coverage artefact                                   |
 | Leftovers         | TODOs, debug logging, local-only paths, story numbers in comments                                                    |
-| Rules             | Every changed file against the code-generation and code-unit-tests skills                                            |
+| Rules             | Every changed file against the code_guidelines and unit_test_guidelines Skill Inputs                                 |
 | Suppressions      | Each suppression the diff adds, as the repo's review rules define one, against the answered decision naming its site |
 | Line moves        | Each change that clears a gate or rule finding, against whether the code now reads more easily or only moved         |
 | Gate              | The repo's gate command, run on the final tree, against a clean pass                                                 |

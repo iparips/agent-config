@@ -15,7 +15,7 @@ reader compares the design against when it went somewhere unexpected.
 ## Required Structure
 
 A short preamble outside the block, then the pasteable text in a `text` fence,
-exactly as [../3-build/prompt-format.md](../3-build/prompt-format.md)
+exactly as [../3-build/build-prompt-format.md](../3-build/build-prompt-format.md)
 lays out and for the same reasons.
 
 Inside the fence, in this order:

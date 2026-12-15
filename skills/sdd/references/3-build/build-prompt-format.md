@@ -24,11 +24,10 @@ Inside the fence, in this order:
 1. What to build, and the folder it is specified in. One sentence.
 2. Reading order: which artefacts to read up front, and which to read
    immediately before the commit that needs them.
-3. A pointer to the repo's own conventions, by file, and to the code-generation and code-unit-tests skills, loaded before the first commit. Never a copy of them.
+3. A pointer to the repo's own conventions, by file. Never a copy of them.
 4. The claims about code worth verifying before trusting.
 5. The end-to-end check the unit suite cannot make, where the feature has one.
-6. The instruction to report and fix a wrong spec rather than work around it.
-7. The build's last act: once the repo's gate passes, write the Build Notes section of `3-build/review.md` per this skill's review notes format, commit the spec folder alone, and start the review session on `3-build/review-prompt.md`, titled `Build Review - <spec>`. No self-review. The build session may never load this skill, so the prompt is where its handover is named.
+6. To load this skill and run its Build workflow, which owns the guidelines to load, the commit discipline, fixing a wrong spec, and the handover to the review session.
 
 ## It Points, It Does Not Restate
 
@@ -46,16 +45,13 @@ The same holds for repo conventions. Name the file that owns them.
 
 ## What Only the Prompt Can Say
 
-Five things survive the cut, because no artefact in the folder is their home:
+Four things survive the cut, because no artefact in the folder is their home:
 
 - Reading order, including what to defer until the commit that needs it.
 - Which claims about the code to verify rather than trust. A spec written over
   several sessions asserts things about a codebase that may have moved since.
 - The end-to-end check that is a judgement rather than an assertion.
-- That a wrong spec is to be fixed, not worked around. Without it the agent
-  silently builds around the error, and the spec stays wrong for the next
-  reader.
-- That the build ends at a green gate and its notes, then hands over to a review session. Nothing in the folder names that handover.
+- That the build runs this skill's Build workflow. Without the skill loaded, the agent builds around a wrong spec and never hands over to its review.
 
 ## Length
 

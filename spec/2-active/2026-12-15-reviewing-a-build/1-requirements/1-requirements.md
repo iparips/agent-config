@@ -41,7 +41,7 @@ Some of the rules are the repo's, not the user's. Which gate runs, what counts a
 ### Task
 
 - [skills/sdd/SKILL.md](../../../../skills/sdd/SKILL.md) - open first; Review A Stage and the stage review glossary entry change
-- [skills/sdd/references/3-build/prompt-format.md](../../../../skills/sdd/references/3-build/prompt-format.md) - open when changing what the build prompt names
+- [skills/sdd/references/3-build/build-prompt-format.md](../../../../skills/sdd/references/3-build/build-prompt-format.md) - open when changing what the build prompt names
 - [skills/sdd/references/review-prompt.md](../../../../skills/sdd/references/review-prompt.md) - open when deciding whether the build reviewer reuses the requirements and design prompt; its stage placeholder allows only 1-requirements and 2-design
 - [skills/sdd/references/review-notes-format.md](../../../../skills/sdd/references/review-notes-format.md) - open when moving the Build Review section to the reviewer and adding Build Notes
 - [skills/code-review/SKILL.md](../../../../skills/code-review/SKILL.md) and [references/self-review-template.md](../../../../skills/code-review/references/self-review-template.md) - open when changing Self-Review's steps and checks table
