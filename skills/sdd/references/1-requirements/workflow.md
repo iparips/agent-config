@@ -9,6 +9,6 @@ An existing requirements file is the source. The user often pastes issue text in
 3. Write or reshape `1-requirements/requirements.md`. Add nothing the story does not carry.
 4. Write the open decisions and the assumptions into `1-requirements/decisions.md`. Where any decision is open, stop for the user's answers, per Rules.
 5. Write `1-requirements/acceptance-criteria.md`, starting from any criteria the story carries.
-6. Size the feature against the glossary's test for a simple one. Say which it is, and why, in one line.
+6. Size the feature on [../feature-size.md](../feature-size.md), and say which size and why in one line. Small: that line suggests skipping the design and its review, with the reason, and the workflow waits for the user's answer, the stop ../../SKILL.md § Rules allows.
 7. Run Review A Stage for requirements.
-8. Simple: go straight on to Write Design in this session. Complex, or a request for the design prompt alone, whatever the size: hand over per Rules, writing `2-design/prompt.md` per [../2-design/prompt-format.md](../2-design/prompt-format.md).
+8. Route on the size the review's fixes left. Small, with the user's yes: mark the Design row `skipped` in `index.md`, per [../review-notes-format.md](../review-notes-format.md), and run Build in this session. Simple, or small with a no: go straight on to Write Design in this session. Complex, or a request for the design prompt alone, whatever the size: hand over per Rules, writing `2-design/prompt.md` per [../2-design/prompt-format.md](../2-design/prompt-format.md).

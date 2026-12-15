@@ -27,7 +27,7 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 - Stage prompt - `prompt.md` in the design or build stage folder: the block that starts that stage in a fresh session.
 - Tracker - whatever issue system the story lives in; this skill never names one. The read command comes from `issues.fetch_command`, the issue key from the user or the branch name.
 - Stage - requirements, design or build. Each ends with a stage review, and on a complex feature with a handover to the next stage's session.
-- Simple feature - one whose stages run in a single session, all but its build review, pausing only for the user's decisions. All of these hold, and any doubt makes it complex: no blocking decision is open, the change stays inside one package, no interface between packages changes, and nothing rests on an external API or platform behaviour the code does not already exercise.
+- Simple and small feature - two sizes on one scale, [references/feature-size.md](references/feature-size.md). A simple feature's stages run in a single session, all but its build review, pausing only for the user's decisions; a small feature's do too, and skip the design on the user's yes.
 - Stage review - the check that ends a stage; see Review A Stage.
 - Blocking - the marker on a decision the work cannot start without; [references/decisions-file-format.md](references/decisions-file-format.md) owns it.
 - Gate - the command a build must pass before it is reviewed; Preflight says where a repo names it.
@@ -82,7 +82,7 @@ Read [references/2-design/workflow.md](references/2-design/workflow.md) before t
 
 ### Build
 
-Triggers: a build prompt, "build the spec", "build this design", or a simple feature's design once its review says ready.
+Triggers: a build prompt, "build the spec", "build this design", a simple feature's design once its review says ready, or a small feature's requirements once theirs does and the user has agreed to skip the design.
 
 Read [references/3-build/build-workflow.md](references/3-build/build-workflow.md) before the first step, and follow it.
 
@@ -94,7 +94,7 @@ Read [references/review-workflow.md](references/review-workflow.md) before the f
 
 ### Write Implementation Prompt
 
-Triggers: "write a prompt for the fresh agent", "prompt for a clean session", "hand this spec to an agent", or handing over a complex feature's build. Where the spec has no design doc yet, the request is usually for the design prompt, which Write Requirements owns.
+Triggers: "write a prompt for the fresh agent", "prompt for a clean session", "hand this spec to an agent", or handing over a complex feature's build. Where the spec has no design doc and its index does not mark the design skipped, the request is usually for the design prompt, which Write Requirements owns.
 
 Write `3-build/prompt.md`, per [build-prompt-format.md](references/3-build/build-prompt-format.md), and `3-build/review-prompt.md` beside it, per [review-prompt-format.md](references/3-build/review-prompt-format.md). Re-check the spec's claims about code before naming which to verify. A claim you can confirm now is not worth the agent's time; one that rests on a signature or a construction site is.
 
@@ -110,7 +110,7 @@ Write `3-build/pr-description.md` (or the user's path) per [pr-description-forma
 - Verify every prerequisite in the repo, never from a tracker, status column, or proposal doc. Done means merged with the consuming version published: check branch state and the pinned dependency version.
 - Every artefact opens with YAML frontmatter carrying `created` and `updated` ISO dates (`YYYY-MM-DD`): both today on first write; later writes preserve `created` and advance `updated`.
 - Decisions reach the user through the stage's `decisions.md`, never inline, each with its recommendation. Stop once per stage, naming the file and the decision numbers without restating them, and record each answer, from the chat or the file, in the file.
-- [references/decisions-file-format.md](references/decisions-file-format.md) owns what an unanswered decision becomes. Findings the stage's review parks are the one further stop, each written as a blocking decision.
+- [references/decisions-file-format.md](references/decisions-file-format.md) owns what an unanswered decision becomes. Two further stops are allowed: a small feature's suggestion to skip its design, which waits for a yes, and the findings a stage's review parks, each written as a blocking decision.
 - Handing over a complex feature's stage: once its review says ready, write the next stage's prompt file, commit the spec folder alone, then start the next stage's session on that file, per the user's instructions for starting one. Say so in the stage's report rather than asking first.
 - Title a handover's session with the stage it starts, a hyphen, then the spec's short name: `Design - searching by date`, `Build - searching by date`, and `Build Review - searching by date` for a build's review session.
 - The handover is a session's last act: change nothing in the checkout after it.

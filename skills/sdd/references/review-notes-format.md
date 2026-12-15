@@ -56,3 +56,5 @@ Whether each stage was reviewed must be plain from the spec's `index.md`, withou
 ```
 
 Every stage gets a row from the moment the spec is created, so a `no` shows what is still owed. The index links each review file like any other.
+
+A design the user agreed to skip reads `skipped` under Reviewed, with the reason under Findings, so it never reads as owed. No other stage is skipped.
