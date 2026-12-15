@@ -1,6 +1,6 @@
 # Self-Review Template
 
-Shape of the self-review artefact: findings only. The reader knows the change, and has the requirements and design docs in spec_folder. Do not explain the change back to them.
+Shape of the self-review artefact: findings only. The reader knows the change, and has the spec in spec_folder: the requirements, and the design doc where one was written. Do not explain the change back to them.
 
 ## Section shape
 
@@ -40,27 +40,27 @@ Its number follows the text-generation skill's Numbering rules for the folder it
 Two deltas for the self-review case:
 
 - Load mermaid before the flowchart, as the external workflow does.
-- Coverage is judged against the design doc's test plan as well as the branches in the code. A scenario the design promised and no test covers is a gap even when every branch is green.
+- Coverage is judged against the design doc's test plan, or the requirements' acceptance criteria where there is no design doc, as well as the branches in the code. A scenario the spec promised and no test covers is a gap even when every branch is green.
 
 ## Checks
 
 Run every row. Most are diff-driven and mechanical, which is why they catch what the author's own eye slides over. Line moves is a judgement, made against the reader the code was meant to help.
 
-| Check             | What it compares                                                                                                     |
-|-------------------|----------------------------------------------------------------------------------------------------------------------|
-| Design delta      | Each decision in the design doc against the code that implements it                                                  |
-| Unrequested edits | Every changed line against what the design actually needs                                                            |
-| New branch tests  | Each new branch against the test files in the same diff, per the coverage artefact                                   |
-| Leftovers         | TODOs, debug logging, local-only paths, story numbers in comments                                                    |
-| Rules             | Every changed file against the code_guidelines and unit_test_guidelines Skill Inputs                                 |
-| Suppressions      | Each suppression the diff adds, as the repo's review rules define one, against the answered decision naming its site |
-| Line moves        | Each change that clears a gate or rule finding, against whether the code now reads more easily or only moved         |
-| Gate              | The repo's gate command, run on the final tree, against a clean pass                                                 |
+| Check             | What it compares                                                                                                                           |
+|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| Spec delta        | Each decision in the design doc, or each change the requirements ask for where there is no design doc, against the code that implements it |
+| Unrequested edits | Every changed line against what the spec actually needs                                                                                    |
+| New branch tests  | Each new branch against the test files in the same diff, per the coverage artefact                                                         |
+| Leftovers         | TODOs, debug logging, local-only paths, story numbers in comments                                                                          |
+| Rules             | Every changed file against the code_guidelines and unit_test_guidelines Skill Inputs                                                       |
+| Suppressions      | Each suppression the diff adds, as the repo's review rules define one, against the answered decision naming its site                       |
+| Line moves        | Each change that clears a gate or rule finding, against whether the code now reads more easily or only moved                               |
+| Gate              | The repo's gate command, run on the final tree, against a clean pass                                                                       |
 
 ## Rules
 
-- Findings only. No narrative walkthrough, no sequence diagrams, no call graph, no spec-compliance section. The design doc in the same folder is the spec, so a summary of it is duplication.
-- Do not fetch the issue from the tracker. If the design doc and the issue disagree, that is itself a finding.
+- Findings only. No narrative walkthrough, no sequence diagrams, no call graph, no spec-compliance section. spec_folder holds the spec, so a summary of it is duplication.
+- Do not fetch the issue from the tracker. If the spec and the issue disagree, that is itself a finding.
 - Order findings worst first, and number them so they can be quoted in a reply.
 - Every finding names a file, a line, and a fix. One without a fix is an open question and belongs in that section instead.
 - Record every check in the table, including passes and non-applicable rows. A silently skipped check reads as a pass.

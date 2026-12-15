@@ -49,9 +49,9 @@ Self-Review also reads one repo declaration, said once when absent and never a s
 
 - Walkthrough - the narrative review artefact: what changed, old vs new path, equivalence, trade-offs, coverage, open questions.
 - report_dir - the folder the walkthrough files are written to. Mandatory for Produce a Review, unused by Self-Review.
-- spec_folder - the folder holding the requirements and design docs the branch was built from. Mandatory for Self-Review; the caller passes it.
+- spec_folder - the folder holding the requirements the branch was built from, and its design doc where one was written. Mandatory for Self-Review; the caller passes it.
 - review_file - the file Self-Review writes into, with an optional h2 heading to write under. Optional: by default `self-review.md` in spec_folder, under a Self-Review heading.
-- Author's notes - a section the author left in review_file before the review, where there is one: the base commit the change started from, the gate that passed, and each departure from the design with its reason.
+- Author's notes - a section the author left in review_file before the review, where there is one: the base commit the change started from, the gate that passed, and each departure from the spec with its reason.
 
 ## Workflows
 
@@ -75,14 +75,14 @@ Triggers: "self-review", "review my own branch", "review my own changes", "revie
 2. Take spec_folder and review_file from the caller. Where spec_folder is missing, stop and ask for it.
 3. Resolve the change: from the base commit the author's notes name to the working tree, or the branch's diff against its merge base where there are none.
 4. Load `<code_guidelines>` and `<unit_test_guidelines>`, with any language reference each names for the repo, before reading the code.
-5. Treat the requirements and design docs in spec_folder as the spec. Read them, then the author's notes, before the code. A departure the notes record with its reason is not a finding unless the reason fails.
+5. Treat the requirements and design docs in spec_folder as the spec, or the requirements alone where it holds no design doc. Read them, then the author's notes, before the code. A departure the notes record with its reason is not a finding unless the reason fails.
 6. Load text-generation before writing any file, and mermaid before the coverage flowchart.
 7. Run every check in the template and record each result, passes included.
-8. Write the test-coverage artefact beside review_file, to the same `3-tests.md` spec the walkthrough uses. Coverage is the one section a self-review keeps in full, because the design doc cannot tell you what the tests actually reach.
+8. Write the test-coverage artefact beside review_file, to the same `3-tests.md` spec the walkthrough uses. Coverage is the one section a self-review keeps in full, because the spec cannot tell you what the tests actually reach.
 
 ## Rules
 
 - In Produce a Review, report_dir is mandatory. Stop and ask if it has not been provided. Self-Review ignores it and writes to review_file instead.
 - Trace the old path from the parent commit's source and the new one from HEAD, reading method bodies rather than the diff alone. Every diagram and the call graph show every collaborator on the path, not only the ones the change touched.
-- Produce a Review fetches the issue with `issues.fetch_command` for spec compliance. Self-Review never fetches it, because the local design doc is the spec.
+- Produce a Review fetches the issue with `issues.fetch_command` for spec compliance. Self-Review never fetches it, because spec_folder holds the spec.
 - Produce a Review is a walkthrough and does not produce line-level rule violations; load the guidelines there only for a rule-by-rule check the user asks for. Self-Review is the opposite: findings only, no narrative, every changed file checked against both guidelines.
