@@ -3,20 +3,11 @@
 The block handed to a fresh agent that will write the design. It is
 `2-design/prompt.md`, and its sibling `3-build/prompt.md` hands over the build.
 
-Two prompts because they are two handovers. The design prompt goes out when the
-requirements are done and the design is not; the implementation prompt goes out
-when the whole spec is done. An agent given the wrong one either designs what is
-already designed or builds against decisions nobody made.
-
-The design prompt is spent once the design lands. Keep the file rather than
-deleting it: it records what the design phase was asked for, which is what a
-reader compares the design against when it went somewhere unexpected.
-
 ## Required Structure
 
 A short preamble outside the block, then the pasteable text in a `text` fence,
 exactly as [../3-build/build-prompt-format.md](../3-build/build-prompt-format.md)
-lays out and for the same reasons.
+lays out.
 
 Inside the fence, in this order:
 
@@ -48,16 +39,10 @@ The test in [../3-build/build-prompt-format.md](../3-build/build-prompt-format.m
 
 ## Design Only
 
-State it in the first sentence and mean it. The commonest failure is an agent
-that writes the design and then starts building it, which spends the session's
-context on code nobody has reviewed the design for.
-
 Where running the repo's full build has side effects, say which command to use
 instead. An agent that reformats the repo while checking its work leaves a diff
 the user has to unpick from the design.
 
 ## Length
 
-Under 50 lines including the preamble. Longer than the implementation prompt
-because the decision walkthrough has no other home, shorter than the spec
-because everything else does.
+Under 50 lines including the preamble.

@@ -1,8 +1,6 @@
 # Review Notes Format
 
-One file per stage, recording what that stage's review found and what became
-of each finding. It lets the user see at a glance whether a stage ended clean,
-and lets a later session see why the spec reads the way it does.
+One file per stage, recording what that stage's review found and what became of each finding.
 
 ## Location
 

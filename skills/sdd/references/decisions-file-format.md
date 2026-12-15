@@ -4,9 +4,7 @@ One file per stage, holding every open decision and every assumption that
 stage rests on. It is where the user reviews what is unsettled without reading
 the requirements or the design to find it.
 
-The file replaces the Questions section in both. Requirements and design carry
-no Questions heading of their own; they link to their stage's file. One home
-means a resolved decision cannot go stale in a second copy.
+Requirements and design carry no Questions section of their own: they link to their stage's file.
 
 ## Location
 
@@ -74,8 +72,7 @@ Its own transcript section. The user: attaching to the next turn misreports when
 happened, and that is the thing the record exists to say.
 ```
 
-The record of why survives into the archived spec, which is the point. Order
-the file open first, blocking above non-blocking, resolved last.
+Order the file open first, blocking above non-blocking, resolved last.
 
 ### Writing For A Cold Reader
 
@@ -118,9 +115,7 @@ rather than a smaller edit.
 
 ## Writing It
 
-The file is written alongside the artefact it covers, not after. A requirements
-phase that surfaced three questions writes them here as it goes, and the
-requirements file links to them rather than restating them.
+Write the file alongside the artefact it covers, not after.
 
 An empty file is a real answer and worth writing: a spec with no open decisions
 says so, which is what tells a fresh session it can start.

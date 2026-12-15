@@ -4,16 +4,11 @@ The checks a person runs to know the feature works. One file per spec, written
 against the requirements once the decisions are settled, then revisited when the
 design's unit-test plan says what the suite already covers.
 
-It is the only home for acceptance criteria. Requirements carry no Test
-Scenarios section, and the build order carries no Verifying section: both move
-here, so there is one answer to "how do I know it works" rather than three.
+It is the only home for acceptance criteria: requirements carry no Test Scenarios section, and the build order no Verifying section.
 
 ## Location
 
-`1-requirements/acceptance-criteria.md`. These checks verify the requirements,
-so they belong beside them, and the design session revisits them there; the
-design carries its own unit-test plan, per
-[../2-design/unit-tests-format.md](../2-design/unit-tests-format.md).
+`1-requirements/acceptance-criteria.md`. The design carries its own unit-test plan, per [../2-design/unit-tests-format.md](../2-design/unit-tests-format.md).
 
 ## What Belongs Here
 

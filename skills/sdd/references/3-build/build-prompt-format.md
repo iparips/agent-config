@@ -3,11 +3,6 @@
 The block handed to a fresh agent that will build the feature. It is
 `3-build/prompt.md` in the spec folder.
 
-A file rather than a section of the index, for two reasons: it gets pasted
-whole, so it needs an unambiguous boundary; and the index tells a reader what
-the folder holds, where this tells an agent what to do. One file, two audiences,
-serves neither.
-
 Write it only once every decision in both decisions files is resolved. A fresh session that hits an unmade choice either stops to ask or guesses.
 
 ## Required Structure
@@ -27,10 +22,6 @@ Inside the fence, in this order:
 6. To load this skill and run its Build workflow, which owns the guidelines to load, the commit discipline, fixing a wrong spec, and the handover to the review session.
 
 ## It Points, It Does Not Restate
-
-The prompt is written last, when the spec is fresh in mind, which is exactly
-when restating it feels cheap. It is not: every fact repeated here is a second
-place to drift, and the spec is the copy that gets maintained.
 
 Cut anything the spec already says. A trap worth warning about is a trap worth
 writing into the design file that owns it, and the reading order already puts

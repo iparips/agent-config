@@ -27,7 +27,7 @@ A skill is a reusable instruction set the agent loads for a task category. Autho
 - Installer - `install` at the root of each config repo, symlinking each directory in its skills root into the harness skill dirs. The work config's installer calls the personal one with its own paths. Idempotent. Prunes links whose source skill is gone, keying off the source root, so the two runs never disturb each other.
 - External skill - a skill installed from a registry rather than authored here. Lives in `~/.agents/skills/`, not in the skills root.
 - Repo-local skill - a skill that only makes sense inside one repo and ships with it. Lives in that repo under `.agents/skills/<name>/`, committed, never in a skills root.
-- References directory - `references/` alongside `SKILL.md`. Holds supporting detail files linked from the skill. Only create if a reference file would be at least 15 lines and is genuinely reusable across workflows.
+- References directory - `references/` alongside `SKILL.md`. Holds supporting detail files linked from the skill. Only create one that clears the bar under Rules and is genuinely reusable across workflows.
 - Trigger - a phrase or condition that tells the agent to load this skill. Listed in the frontmatter `description` and repeated under each workflow.
 
 ## Workflows
@@ -110,7 +110,7 @@ Run the scripted sweeps first. They find the classes of rot that reading alone m
 2. Harness-specific tool names: grep for `get_skill`, `open_files`, `create_file`, `find_and_replace_code`, `expand_code_chunks`, `update_todo`, `move_file`, `delete_file`. This skill quotes them deliberately; hits anywhere else are real.
 3. Borrowed rules: for each owner skill, grep for its distinctive vocabulary elsewhere in the tree (e.g. `theme`, `rect` for mermaid; sentence-length or heading rules for text-generation). Any hit outside the owner is a restatement to replace with a pointer, and possibly a contradiction.
 4. Broken internal links: check every `references/...` link resolves, and every named sibling skill still exists under that name.
-5. Then read for the judgement calls: default knowledge the agent no longer needs, snapshot data, notes-to-self, facts stated more than once, and reference files that fell under the 15-line bar.
+5. Then read for the judgement calls: default knowledge the agent no longer needs, snapshot data, notes-to-self, facts stated more than once, and reference files that fell under the bar Rules set for one.
 6. Report findings grouped by severity, contradictions first, line-count savings last. Propose the cuts; do not apply them without the user's ok.
 
 ## Rules
@@ -164,7 +164,7 @@ MCP tool names or capability classes. Never harness tool names - see Rules.
 - Never skip Glossary if any workflow step uses a term that needs definition.
 - Workflows that need only 1-3 steps and no reference files stay inline. Do not create a reference file for them.
 - A SKILL.md past the text-generation skill's file limit may move a long workflow's steps into a reference file beside the formats it writes. The workflow's section keeps its heading and Triggers, plus one line telling the agent to read that file before the first step and follow it. A bare link is not enough: an agent reading only SKILL.md improvises the steps.
-- Reference files live under `references/` and must be at least 15 lines to justify extraction.
+- Reference files live under `references/` and must carry about 15 lines' worth of content to justify extraction. The bar is content, not the line count: a file of one-line paragraphs, as a workflow's steps are, clears it in fewer lines.
 - Trigger phrases in the frontmatter description must match the triggers listed inside the workflow sections.
 - Write trigger phrases specific enough that no two workflows could both match. If two workflows overlap, tighten the triggers rather than adding a routing layer on top.
 - After writing or editing any skill, review it against the text-generation skill's Formatting section.

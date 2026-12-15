@@ -2,7 +2,7 @@
 
 The steps of ../../SKILL.md § Write Design. Read first: [design-format.md](design-format.md), [unit-tests-format.md](unit-tests-format.md) and [../decisions-file-format.md](../decisions-file-format.md).
 
-1. Load `<code_guidelines>`, where set, before naming any class, method or constant the design introduces, and its language reference for the target repo. The New interfaces section states signatures, so the design picks the building block and the name; a name invented here is the one the builder implements and the reviewer inherits. Grep the repo for the shape each new type resembles and take that name.
+1. Load `<code_guidelines>`, where set, before naming any class, method or constant the design introduces, and its language reference for the target repo. The New interfaces section states signatures, so the design picks the building block and the name. Grep the repo for the shape each new type resembles and take that name.
 2. Write `2-design/design.md`. A design past the text-generation skill's file limit splits into topic files per [../artifacts-directory.md](../artifacts-directory.md) § A Split File.
 3. Write the design's open decisions and assumptions to `2-design/decisions.md`, and stop for answers as in Write Requirements. A design that tables options without choosing one has an open decision, and a fresh session cannot start on it.
 4. Revisit `1-requirements/acceptance-criteria.md`, per [../1-requirements/acceptance-criteria-format.md](../1-requirements/acceptance-criteria-format.md). A check the design's unit-test plan now covers comes out, since the file holds only what a person must run by hand.
