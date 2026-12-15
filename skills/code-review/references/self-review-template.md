@@ -1,6 +1,6 @@
 # Self-Review Template
 
-Shape of the self-review artefact: findings only. The reader is the author, who has the requirements and design docs sitting in the same folder. Do not explain the change back to them.
+Shape of the self-review artefact: findings only. The reader knows the change, and has the requirements and design docs sitting in the same folder. Do not explain the change back to them.
 
 The findings land in the spec's review notes, in the Build Review section the sdd skill's review notes format defines. That format owns the section's heading, verdict line and the shape of each finding. The sections below give its body: the checks table, open questions and pre-existing defects.
 
@@ -27,7 +27,7 @@ After the findings, in the Build Review section:
 
 The review notes are not the place for coverage. Write it as a file of its own beside the review notes, `3-build/test-coverage.md` in the change folder, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
 
-It carries no number, like every file in a stage folder. When it splits, the folder is `3-build/test-coverage/`, and numbering starts on the files inside it.
+Its number follows the sdd skill's numbering rules for a stage folder. When it splits, the folder is `test-coverage/`, and numbering starts on the files inside it.
 
 Two deltas for the self-review case:
 
@@ -36,14 +36,18 @@ Two deltas for the self-review case:
 
 ## Checks
 
-Run every row. Each one is diff-driven and mechanical, which is why it catches what the author's own eye slides over.
+Run every row. Most are diff-driven and mechanical, which is why they catch what the author's own eye slides over. Line moves is a judgement, made against the reader the code was meant to help.
 
-| Check              | What it compares                                                              |
-|--------------------|-------------------------------------------------------------------------------|
-| Design delta       | Each decision in the design doc against the code that implements it           |
-| Unrequested edits  | Every changed line against what the design actually needs                     |
-| New branch tests   | Each new branch against the test files in the same diff, per the coverage artefact |
-| Leftovers          | TODOs, debug logging, local-only paths, story numbers in comments             |
+| Check             | What it compares                                                                                                     |
+|-------------------|----------------------------------------------------------------------------------------------------------------------|
+| Design delta      | Each decision in the design doc against the code that implements it                                                  |
+| Unrequested edits | Every changed line against what the design actually needs                                                            |
+| New branch tests  | Each new branch against the test files in the same diff, per the coverage artefact                                   |
+| Leftovers         | TODOs, debug logging, local-only paths, story numbers in comments                                                    |
+| Rules             | Every changed file against the code-generation and code-unit-tests skills                                            |
+| Suppressions      | Each suppression the diff adds, as the repo's review rules define one, against the answered decision naming its site |
+| Line moves        | Each change that clears a gate or rule finding, against whether the code now reads more easily or only moved         |
+| Gate              | The repo's gate command, run on the final tree, against a clean pass                                                 |
 
 ## Rules
 
@@ -54,3 +58,5 @@ Run every row. Each one is diff-driven and mechanical, which is why it catches w
 - Record every check in the table, including passes and non-applicable rows. A silently skipped check reads as a pass.
 - Never raise a finding against a line the change did not touch. Pre-existing defects go in the Pre-existing section, named and left alone.
 - If the findings list is empty, say so in one line and keep the checks table. An empty table is the only real failure state.
+- A fix that only moves lines is a finding: a function split into parts always called in sequence, a body moved to a helper with one caller and no name worth reading, a file split by line count rather than by job. Name what the fix should have made easier to read.
+- A row the repo cannot support is not applicable, with the reason: Suppressions where it declares no review rules, Gate where no Review Tooling heading names one. Say it once, in the row.

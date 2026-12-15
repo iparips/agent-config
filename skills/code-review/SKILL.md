@@ -18,18 +18,21 @@ description: >
 
 Review a branch or commit. Two workflows, picked by whose branch it is: a walkthrough of someone else's, written as a folder of markdown, or a self-review of your own, written into the change folder's review notes.
 
-## Preflight: Resolve work_dir
+## Preflight: Resolve Skill Inputs
 
-Read the `## Skill Inputs` tables and take `work_dir`, following the `sdd` skill's
-Preflight: Resolve Skill Inputs rather than a copy of it here. Produce a Review's
-spec-compliance step also reads the issue with `issues.fetch_command`; stop and
-ask there if that row is missing. Never hardcode either value.
+Read the `## Skill Inputs` tables and take `work_dir`, following the `sdd` skill's Preflight: Resolve Skill Inputs rather than a copy of it here. Produce a Review's spec-compliance step also reads the issue with `issues.fetch_command`; stop and ask there if that row is missing. Never hardcode either value.
+
+Self-Review also reads two repo declarations, said once when absent and never a stop:
+
+- `code-review.review_rules` - a Skill Inputs row naming the doc that holds the repo's review rules, as a path from the repo root with an optional `§ Heading`: what counts as a suppression, who approves one, and any review rule of the repo's own. Absent: no repo rules, and the Suppressions check is not applicable.
+- `## Review Tooling` - a heading in the repo's AGENTS.md listing its tooling, one bullet each: Gate, the command a build must pass before it is reviewed, and Health report, where the repo has one. Absent: the Gate check is not applicable.
 
 ## Glossary
 
 - Walkthrough - the narrative review artefact: what changed, old vs new path, equivalence, trade-offs, coverage, open questions.
 - report_dir - the folder the walkthrough files are written to. Mandatory for Produce a Review, unused by Self-Review.
 - Change folder - the story folder holding the requirements, design, and tasks docs for your own in-flight work. Self-Review writes into it.
+- Build Notes - the builder's section in the sdd review notes: the base commit, the gate that passed, and each departure from the design.
 
 ## Workflows
 
@@ -51,14 +54,16 @@ Triggers: "self-review", "review my own branch", "review my own changes", "revie
 
 1. Read [self-review-template.md](references/self-review-template.md) first. It defines the file shape and the checks to run.
 2. Resolve the change folder: the spec folder for this branch's work, under the spec root the `sdd` skill resolves. Write the findings into its review notes, in the Build Review section the sdd skill's review notes format defines, rather than a file of their own. Never create a Reviews category for your own branch.
-3. Treat the requirements and design docs in that folder as the spec. Read them before the code.
-4. Load text-generation before writing any file, and mermaid before the coverage flowchart.
-5. Run every check in the template and record each result, passes included.
-6. Write the test-coverage artefact beside the review notes, to the same `3-tests.md` spec the walkthrough uses. Coverage is the one section a self-review keeps in full, because the design doc cannot tell you what the tests actually reach.
+3. Resolve the change: from the base commit the Build Notes name to the working tree, or the branch's diff against its merge base where there are none.
+4. Load the code-generation and code-unit-tests skills, with the language reference each names for the repo, before reading the code.
+5. Treat the requirements and design docs in that folder as the spec. Read them, then the Build Notes, before the code.
+6. Load text-generation before writing any file, and mermaid before the coverage flowchart.
+7. Run every check in the template and record each result, passes included.
+8. Write the test-coverage artefact beside the review notes, to the same `3-tests.md` spec the walkthrough uses. Coverage is the one section a self-review keeps in full, because the design doc cannot tell you what the tests actually reach.
 
 ## Rules
 
 - In Produce a Review, report_dir is mandatory. Stop and ask if it has not been provided. Self-Review ignores it and writes to the change folder instead.
 - Trace the old path from the parent commit's source and the new one from HEAD, reading method bodies rather than the diff alone. Every diagram and the call graph show every collaborator on the path, not only the ones the change touched.
 - Produce a Review fetches the issue with `issues.fetch_command` for spec compliance. Self-Review never fetches it, because the local design doc is the spec.
-- Produce a Review is a walkthrough and does not produce line-level rule violations. Self-Review is the opposite: findings only, no narrative. For a rule-by-rule check in either, load the code-generation and code-unit-tests skills.
+- Produce a Review is a walkthrough and does not produce line-level rule violations; load code-generation and code-unit-tests there only for a rule-by-rule check the user asks for. Self-Review is the opposite: findings only, no narrative, every changed file checked against both.

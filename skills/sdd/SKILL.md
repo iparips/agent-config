@@ -9,8 +9,8 @@ description: >
   requirements", "fetch requirements", a story URL or an issue key, "draft
   design", "write the design", "design doc", "spec this feature", "write a design
   prompt", "hand this to a design session", "are the requirements ready", "is the
-  design ready to build", "review the requirements", "review the design", "write a
-  prompt for the fresh agent", "prompt for a clean session", "hand this spec to an
+  design ready to build", "review the requirements", "review the design", "review
+  the build", "write a prompt for the fresh agent", "prompt for a clean session", "hand this spec to an
   agent", "draft a PR description", "write a PR description", "generate a PR
   description", "draft PR text".
 ---
@@ -27,11 +27,11 @@ Each artefact has a format file under references/, in the folder of the stage th
 - Decisions file - `decisions.md` in the requirements and design stage folders: every open decision and every assumption that stage raised. Replaces the Questions section in each artefact. D numbers run on across both files, so each is unique in the spec.
 - Review notes - `review.md` in each stage folder: what that stage's review found and the outcome of each finding. The spec's `index.md` mirrors them as a status table, so which stages were reviewed shows without opening them.
 - Acceptance criteria file - `1-requirements/acceptance-criteria.md`: the key checks a person runs by hand, and the only home for acceptance criteria.
-- Stage prompt - `prompt.md` in a stage folder: the block that starts that stage in a fresh session. `2-design/prompt.md` hands over a complex feature's design, `3-build/prompt.md` its build. `1-requirements/prompt.md` exists only where the requirements were themselves handed to a session, such as an idea picked up later.
+- Stage prompt - `prompt.md` in a stage folder: the block that starts that stage in a fresh session. `2-design/prompt.md` hands over a complex feature's design, `3-build/prompt.md` its build. `1-requirements/prompt.md` exists only where the requirements were themselves handed to a session, such as an idea picked up later. The build stage also holds `3-build/review-prompt.md`, which starts its review session.
 - Tracker - whatever issue system the story lives in; this skill never names one. The read command comes from `issues.fetch_command`, the issue key from the user or the branch name.
 - Stage - requirements, design or build. Each ends with a stage review, and on a complex feature with a handover to the next stage's session.
-- Simple feature - one whose stages run in a single session, pausing only for the user's decisions. All of these hold: no blocking decision is open, the change stays inside one package, no interface between packages changes, and nothing rests on an external API or platform behaviour the code does not already exercise. Anything else, or any doubt, is complex.
-- Stage review - the check that ends a stage. For requirements and design, a fresh reviewer in a subagent reads the spec against the stage's checklist; for a build, it is the code-review skill's Self-Review. See Review A Stage.
+- Simple feature - one whose stages run in a single session, all but its build review, pausing only for the user's decisions. All of these hold: no blocking decision is open, the change stays inside one package, no interface between packages changes, and nothing rests on an external API or platform behaviour the code does not already exercise. Anything else, or any doubt, is complex.
+- Stage review - the check that ends a stage, run by a reader who did not write it. For requirements and design, a reviewer in a subagent reads the spec against the stage's checklist. For a build, a review session of its own runs the code-review skill's Self-Review and fixes what it finds; the builder runs no review. See Review A Stage.
 - Spec root - the folder a spec folder is created in: `<work_dir>` plus the stage and category levels the repo declares, or `<work_dir>` itself where it declares neither.
 
 ## Preflight: Resolve Skill Inputs
@@ -72,7 +72,7 @@ When a workflow needs the spec folder being worked on and the user gave no path:
 - Verify every prerequisite in the repo, never from a tracker, status column, or proposal doc. Done means merged with the consuming version published: check branch state and the pinned dependency version.
 - Every artefact opens with YAML frontmatter carrying `created` and `updated` ISO dates (`YYYY-MM-DD`): both today on first write; later writes preserve `created` and advance `updated`.
 - Decisions reach the user through the stage's `decisions.md`, never inline. Write every open decision there with its recommendation, then stop once per stage and name the file and the decision numbers, without restating them. Take the answers from the chat or the file, and record each in the file. A non-blocking decision left unanswered takes the recommendation, recorded as taken by default.
-- Handing over a complex feature's stage: once its review says ready, write the next stage's prompt file, commit the spec folder alone, then start the next stage's session on that file, per the user's instructions for starting one. Title the session with the stage it starts, a hyphen, then the spec's short name: `Design - searching by date`, `Build - searching by date`. Say so in the stage's report rather than asking first. The handover is this session's last act: change nothing in the checkout after it.
+- Handing over a complex feature's stage: once its review says ready, write the next stage's prompt file, commit the spec folder alone, then start the next stage's session on that file, per the user's instructions for starting one. Title the session with the stage it starts, a hyphen, then the spec's short name: `Design - searching by date`, `Build - searching by date`, and `Build Review - searching by date` for a build's review session. Say so in the stage's report rather than asking first. The handover is this session's last act: change nothing in the checkout after it. A build, simple or complex, hands over before its review rather than after it: once its gate passes, on `3-build/review-prompt.md`, which the session that wrote the build prompt wrote, or a simple feature's own session writes at that moment.
 - A method is named with its class wherever a spec file mentions it: ScopeFiles.isInScope, never a bare isInScope. That holds in prose, tables, task lists, test-plan headings, diagram notes and code comments. A spec must be scannable for a cold reader: a bare name sends them searching for its owner, and two classes often share one, as list and read do.
 - Diagrams are Mermaid; the mermaid skill owns their syntax. The text-generation skill owns prose and file length.
 
@@ -107,19 +107,19 @@ Read first: [design-format.md](references/2-design/design-format.md), [unit-test
 4. Revisit `1-requirements/acceptance-criteria.md`, per [acceptance-criteria-format.md](references/1-requirements/acceptance-criteria-format.md). A check the design's unit-test plan now covers comes out, since the file holds only what a person must run by hand.
 5. Run Review A Stage for design.
 6. Size a simple feature again, since the design now shows which packages and interfaces change. A complex one stays complex.
-7. Simple: build it in this session, following the design's build order, then run Review A Stage for the build. Complex: hand over per Rules, writing `3-build/prompt.md` per Write Implementation Prompt.
+7. Simple: build it in this session, following the design's build order, then write `3-build/review-prompt.md` per [review-prompt-format.md](references/3-build/review-prompt-format.md) and hand over per Review A Stage step 1. Complex: hand over per Rules, writing both build prompts per Write Implementation Prompt.
 
 ### Review A Stage
 
-Triggers: the end of Write Requirements, Write Design or a simple feature's build, "are the requirements ready", "is the design ready to build", "review the requirements", "review the design".
+Triggers: the end of Write Requirements, Write Design or a build, and a build's review session, "are the requirements ready", "is the design ready to build", "review the requirements", "review the design", "review the build".
 
-The author does not run the checklist themselves. Their context is full of the writing and anchored on what they meant, so they miss what a fresh reader trips on; a reviewer in a subagent reads the spec cold.
+The author does not run the checklist themselves. Their context is full of the writing and anchored on what they meant, so they miss what a fresh reader trips on; a reviewer in a subagent reads the spec cold, or a review session reads the build cold.
 
-1. For a build, run the code-review skill's Self-Review workflow instead of steps 2 to 4.
+1. For a build, the building session runs none of these steps. Once the repo's gate passes, it writes its Build Notes per [review-notes-format.md](references/review-notes-format.md) and hands over per Rules on `3-build/review-prompt.md`. The review session runs the code-review skill's Self-Review in place of step 2, then steps 3 to 7, running the gate again after its last fix.
 2. For requirements or design, start a reviewer in a subagent with [references/review-prompt.md](references/review-prompt.md), its placeholders filled and nothing else added.
 3. Verify each finding against the files before acting on it, since a reviewer's mistakes come back as confident as its findings. Fix the real ones.
 4. One round is the review. Do not run the reviewer again unless the user asks. Where a fix changed the spec's shape enough to want a second read, recommend one in the report and say why.
-5. Record the review in the stage folder's `review.md` and the status table in `index.md`, per [review-notes-format.md](references/review-notes-format.md). For a build, the self-review's findings and checks go in the review notes, not a file of their own. Every finding ends fixed, rejected or parked; none is left open.
+5. Record the review in the stage folder's `review.md` and the status table in `index.md`, per [review-notes-format.md](references/review-notes-format.md). For a build, Self-Review's findings and checks go in the Build Review section, not a file of their own. Every finding ends fixed, rejected or parked; none is left open.
 6. Report the verdict, what the review found, and what you fixed or rejected. Do not end a stage without this report.
 7. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
 
@@ -129,7 +129,7 @@ Triggers: "write a prompt for the fresh agent", "prompt for a clean session", "h
 
 A request arriving while the spec has no design doc is usually for the design prompt instead, which Write Requirements step 8 owns.
 
-Write `3-build/prompt.md`, per [prompt-format.md](references/3-build/prompt-format.md).
+Write `3-build/prompt.md`, per [prompt-format.md](references/3-build/prompt-format.md), and `3-build/review-prompt.md` beside it, per [review-prompt-format.md](references/3-build/review-prompt-format.md).
 
 1. Derive the reading order from the design's build order: what to read up front, and what to defer to the commit that needs it.
 2. Re-check the spec's claims about code before naming which to verify. A claim you can confirm now is not worth the agent's time; one that rests on a signature or a construction site is.

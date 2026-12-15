@@ -24,11 +24,11 @@ Inside the fence, in this order:
 1. What to build, and the folder it is specified in. One sentence.
 2. Reading order: which artefacts to read up front, and which to read
    immediately before the commit that needs them.
-3. A pointer to the repo's own conventions, by file. Never a copy of them.
+3. A pointer to the repo's own conventions, by file, and to the code-generation and code-unit-tests skills, loaded before the first commit. Never a copy of them.
 4. The claims about code worth verifying before trusting.
 5. The end-to-end check the unit suite cannot make, where the feature has one.
 6. The instruction to report and fix a wrong spec rather than work around it.
-7. The instruction to run the code-review skill's Self-Review once the last commit is green, and report its findings before stopping. The build session may never load this skill, so the prompt is where its stage review is named.
+7. The build's last act: once the repo's gate passes, write the Build Notes section of `3-build/review.md` per this skill's review notes format, commit the spec folder alone, and start the review session on `3-build/review-prompt.md`, titled `Build Review - <spec>`. No self-review. The build session may never load this skill, so the prompt is where its handover is named.
 
 ## It Points, It Does Not Restate
 
@@ -55,8 +55,7 @@ Five things survive the cut, because no artefact in the folder is their home:
 - That a wrong spec is to be fixed, not worked around. Without it the agent
   silently builds around the error, and the spec stays wrong for the next
   reader.
-- That the build ends with a self-review. The build's stage review lives in
-  the code-review skill, which nothing in the folder names.
+- That the build ends at a green gate and its notes, then hands over to a review session. Nothing in the folder names that handover.
 
 ## Length
 

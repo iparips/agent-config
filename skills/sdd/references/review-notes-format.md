@@ -6,12 +6,9 @@ and lets a later session see why the spec reads the way it does.
 
 ## Location
 
-`review.md` in the stage folder it reviews: `1-requirements/review.md`,
-`2-design/review.md`, `3-build/review.md`. The build's self-review writes its
-findings here too. No review writes a findings file of its own.
+`review.md` in the stage folder it reviews: `1-requirements/review.md`, `2-design/review.md`, `3-build/review.md`. The build's review session writes its findings here too, and the builder its Build Notes. No review writes a findings file of its own.
 
-Write the file when its review runs, never before, so a missing file means that
-stage was never reviewed.
+Write the file when its review runs, never before, so a missing file means that stage was never reviewed. Build Notes are the one exception: the builder writes them at handover, so a `3-build/review.md` holding only Build Notes means the review is still owed.
 
 ## Sections
 
@@ -19,11 +16,13 @@ Frontmatter, then one h2 per round, in the order they ran: Requirements Review,
 Design Review or Build Review. A second round gets its own section, suffixed
 `(round 2)`.
 
-Each section opens with one line: the date, the verdict the reviewer gave, and
-whether the stage is now ready. The Build Review section holds the code-review
-skill's self-review: its findings in the shape below, then its checks table,
-open questions and pre-existing defects. It links the self-review's
-test-coverage file, which stays a file of its own.
+Each section opens with one line: the date, the verdict the reviewer gave, and whether the stage is now ready. The Build Review section holds the review session's run of the code-review skill's Self-Review: its findings in the shape below, then its checks table, open questions and pre-existing defects. It links the test-coverage file the same session writes, which stays a file of its own.
+
+## Build Notes
+
+The builder's handover, an h2 above Build Review in `3-build/review.md`. It opens with one line: the date, the base commit the build started from, and the gate command that passed. The base is what the review diffs from, since a build on the main branch has no branch to diff.
+
+Then one bullet per departure from the design: what the code does instead, and why. A build that followed the design says "No departures." The review session reads them before the code and never edits them.
 
 ## A Finding
 
