@@ -52,7 +52,7 @@ Self-Review also reads one repo declaration, said once when absent and never a s
 - report_dir - the folder the walkthrough files are written to. Mandatory for Produce a Review, unused by Self-Review.
 - spec_folder - the folder holding the requirements the branch was built from, and its design doc where one was written. Mandatory for Self-Review; the caller passes it.
 - review_file - the file Self-Review writes into, with an optional h2 heading to write under. Optional: by default `self-review.md` in spec_folder, under a Self-Review heading.
-- Author's notes - a section the author left in review_file before the review, where there is one: the base commit the change started from, the gate that passed, each departure from the spec with its reason, and each gate or rule finding the author cleared, with its fix.
+- Handoff to review - a section the author left in review_file before the review, where there is one: the base commit the change started from, the gate that passed, each departure from the spec with its reason, and each gate or rule finding the author cleared, with its fix.
 
 ## Workflows
 
@@ -74,9 +74,9 @@ Triggers: "self-review", "review my own branch", "review my own changes", "revie
 
 1. Read [self-review-template.md](references/self-review-template.md) first. It defines the file shape and the checks to run.
 2. Take spec_folder and review_file from the caller. Where spec_folder is missing, stop and ask for it.
-3. Resolve the change: from the base commit the author's notes name to the working tree, or the branch's diff against its merge base where there are none.
+3. Resolve the change: from the base commit the handoff to review names to the working tree, or the branch's diff against its merge base where there is none.
 4. Load `<code_guidelines>` and `<unit_test_guidelines>`, with any language reference each names for the repo, and the doc `<repo_review_rules>` names, before reading the code.
-5. Treat the requirements and design docs in spec_folder as the spec, or the requirements alone where it holds no design doc. Read them, then the author's notes, before the code. A departure the notes record with its reason is not a finding unless the reason fails.
+5. Treat the requirements and design docs in spec_folder as the spec, or the requirements alone where it holds no design doc. Read them, then the handoff to review, before the code. A departure the handoff records with its reason is not a finding unless the reason fails.
 6. Load text-generation before writing any file, and mermaid before the coverage flowchart.
 7. Run every check in the template and record each result, passes included.
 8. Write the test-coverage artefact beside review_file, to the same `3-tests.md` spec the walkthrough uses. Coverage is the one section a self-review keeps in full, because the spec cannot tell you what the tests actually reach.

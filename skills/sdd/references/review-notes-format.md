@@ -4,9 +4,9 @@ One file per stage, recording what that stage's review found and what became of 
 
 ## Location
 
-`review.md` in the stage folder it reviews: `1-requirements/review.md`, `2-design/review.md`, `3-build/review.md`. The build's review session writes its findings here too, and the builder its Build Notes. No review writes a findings file of its own.
+`review.md` in the stage folder it reviews: `1-requirements/review.md`, `2-design/review.md`, `3-build/review.md`. The build's review session writes its findings here too, and the builder its Handoff to Review. No review writes a findings file of its own.
 
-Write the file when its review runs, never before, so a missing file means that stage was never reviewed. Build Notes are the one exception: the builder writes them at handover, so a `3-build/review.md` holding only Build Notes means the review is still owed.
+Write the file when its review runs, never before, so a missing file means that stage was never reviewed. The Handoff to Review is the one exception: the builder writes it at handover, so a `3-build/review.md` holding only the Handoff to Review means the review is still owed.
 
 ## Sections
 
@@ -14,7 +14,7 @@ Frontmatter, then one h2 per round, in the order they ran: Requirements Review, 
 
 Each section opens with one line: the date, the verdict the reviewer gave, and whether the stage is now ready. The Build Review section holds what `<build_reviewer>` writes: its findings in the shape below, which it uses in place of its own, then its checks table, open questions and pre-existing defects. It links the test-coverage file the same session writes, which stays a file of its own.
 
-## Build Notes
+## Handoff to Review
 
 The builder's handover, an h2 above Build Review in `3-build/review.md`. It opens with one line: the date, the base commit the build started from, and the gate command that passed. The base is what the review diffs from, since a build on the main branch has no branch to diff.
 
@@ -27,7 +27,7 @@ Findings cleared:
 - max-lines-per-function, NoteWriter.applyEdits (src/edit/note-writer.ts): split the diff walk into DiffWalker.walk
 ```
 
-The review session passes the Build Notes to `<build_reviewer>` as the author's notes, and reads them before the code.
+The review session passes the Handoff to Review section to `<build_reviewer>`, and reads it before the code.
 
 ## A Finding
 

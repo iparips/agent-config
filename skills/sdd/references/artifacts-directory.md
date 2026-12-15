@@ -65,10 +65,10 @@ A spec whose stages each hold every file:
     ├── 2-review-prompt.md        # Starts the build's review session
     ├── 3-test-coverage.md        # Written by the build's review session
     ├── 4-pr-description.md
-    └── 5-review.md               # Build Notes, then the Build Review
+    └── 5-review.md               # Handoff to Review, then the Build Review
 ```
 
-Numbers follow the files a stage holds. A simple feature's design stage with no prompt and the tests inline holds `1-design.md`, `2-decisions.md` and `3-review.md`. At the build's handover its stage holds its prompts and `review.md` carrying the Build Notes. The test coverage joins at the review and the PR description later, each renumbering the files after it.
+Numbers follow the files a stage holds. A simple feature's design stage with no prompt and the tests inline holds `1-design.md`, `2-decisions.md` and `3-review.md`. At the build's handover its stage holds its prompts and `review.md` carrying the Handoff to Review. The test coverage joins at the review and the PR description later, each renumbering the files after it.
 
 All three stage folders exist from the moment the spec is made, or the requirements and sub-specs folders where it has sub-specs, so a file is never written at the top level and moved later.
 

@@ -29,7 +29,7 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 - Simple and small feature - two sizes on one scale, [references/feature-size.md](references/feature-size.md). A simple feature's stages run in a single session, all but its build review, pausing only for the user's decisions; a small feature's do too, and skip the design on the user's yes.
 - Blocking - the marker on a decision the work cannot start without; [references/decisions-file-format.md](references/decisions-file-format.md) owns it.
 - Gate - the command a build must pass before it is reviewed; Preflight says where a repo names it.
-- Build Notes - the builder's handover section of `3-build/review.md`; [references/review-notes-format.md](references/review-notes-format.md) owns it.
+- Handoff to Review - the builder's handover section of `3-build/review.md`; [references/review-notes-format.md](references/review-notes-format.md) owns it.
 - Spec root - the folder a spec folder is created in: `<work_dir>` plus the stage and category levels the repo declares, or `<work_dir>` itself where it declares neither.
 - Build spec - what a build follows and its review checks it against: the design, or the requirements and acceptance criteria where the user agreed to skip the design. Its decisions file is that stage's.
 
@@ -50,7 +50,7 @@ Resolve each input per the Skill Inputs section of the user-level AGENTS.md, whi
 
 Where either guideline input is unset, tell the user once, at the step that would load it, that supplying one makes the design's names and the build's code and tests checkable, and that the build review's Rules check runs only against guidelines it is given. Then carry on without it.
 
-Build and Review Build also read one repo declaration: the Gate bullet under a `## Review Tooling` heading in the repo's AGENTS.md, the command a build must pass before it is reviewed. Where a repo names none, say so once, run the check the build prompt names where it names one, and write `no gate declared` where the Build Notes name the gate.
+Build and Review Build also read one repo declaration: the Gate bullet under a `## Review Tooling` heading in the repo's AGENTS.md, the command a build must pass before it is reviewed. Where a repo names none, say so once, run the check the build prompt names where it names one, and write `no gate declared` where the Handoff to Review names the gate.
 
 `<work_dir>` is relative to the root of the repo being worked in, so it names a folder in the checkout. Legacy fallback for it only: a `## Work Directory` heading with the path on the line below it.
 
