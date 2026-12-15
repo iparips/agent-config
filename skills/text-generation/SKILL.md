@@ -93,12 +93,10 @@ For data, search results, analysis, or any multi-item output:
 
 Once the split is agreed, or for a new file written from scratch:
 
-1. Create a folder named after the file, minus the extension and any number prefix: `2-analysis.md` -> `analysis/`. A folder does not sort among its sibling files, so the prefix would only go stale.
+1. Create a folder named after the file, minus the extension and any number prefix: `2-analysis.md` -> `analysis/`. Whether the folder takes a number follows the Numbering rules below: beside numbered files, it does not.
 2. Move each topic into a numbered sub-file, numbered for reading order and starting at `1-index.md`.
 3. The index holds a title, a one-sentence purpose, and a bulleted list of sub-file links with a one-line description each.
 4. Repoint every inbound link, then delete the original. Confirm the deletion when splitting a file you did not create in this session.
-
-Number a folder only when the folders themselves are a sequence a reader follows, such as release folders. Zero-pad every file once a folder reaches ten, so `10-` does not sort before `2-`.
 
 Example `1-index.md`:
 
@@ -111,6 +109,15 @@ Entry point for the order history export analysis.
 - [3-in-store-data.md](3-in-store-data.md) - Point-of-sale source data and rename fixer
 - [4-options.md](4-options.md) - Implementation options A/B/C/D
 ```
+
+### Numbering
+
+For files and folders alike:
+
+- A directory's files are one sequence and its folders another. A sequence of two or more is numbered in reading order from `1-`, every member of it; a sequence of one is not numbered.
+- Folders are numbered only where no numbered files sit beside them. Two numbering runs side by side read as a clash, so folders beside numbered files stay bare however many there are.
+- An index file is `1-index.md` when other files sit beside it, and bare `index.md` when it is the directory's only file.
+- Zero-pad every member once a sequence reaches ten, so `10-` does not sort before `2-`.
 
 ## Presentation Patterns
 

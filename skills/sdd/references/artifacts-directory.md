@@ -13,36 +13,78 @@ The tree a repo produces when its `## Skill Inputs` table sets `sdd.work_lifecyc
     └── 2026-08-06-short-slug/
 ```
 
-Stage folders are numbered because they are a sequence a spec moves through. Spec folders are date-prefixed, never numbered, per ../SKILL.md § Rules.
+Lifecycle stage folders are numbered because they are a sequence a spec moves through. Spec folders are date-prefixed, never numbered, per ../SKILL.md § Rules.
 
 ## Inside A Spec Folder
 
+Numbered per the text-generation skill's Numbering rules, in the order ../SKILL.md § Rules gives. A spec whose stages each hold every file:
+
 ```text
 2026-09-17a-short-slug/
-├── index.md                    # Links every file; review status table
+├── index.md                      # Links every file; review status table
 ├── 1-requirements/
-│   ├── prompt.md               # Only where requirements were handed to a session
-│   ├── requirements.md
-│   ├── decisions.md            # D1, D2, ...
-│   ├── acceptance-criteria.md
-│   └── review.md
+│   ├── 1-prompt.md               # Only where requirements were handed to a session
+│   ├── 2-requirements.md
+│   ├── 3-acceptance-criteria.md
+│   ├── 4-decisions.md            # D1, D2, ...
+│   └── 5-review.md
 ├── 2-design/
-│   ├── prompt.md               # Complex features only
-│   ├── design.md               # Or design/ once past the file limit
-│   ├── unit-tests.md           # Where broken out of the design
-│   ├── tasks.md                # Where the build order is broken out
-│   ├── decisions.md            # Numbering runs on from requirements
-│   └── review.md
+│   ├── 1-prompt.md               # Complex features only
+│   ├── 2-design.md
+│   ├── 3-unit-tests.md           # Where broken out of the design
+│   ├── 4-tasks.md                # Where the build order is broken out
+│   ├── 5-decisions.md            # Numbering runs on from requirements
+│   └── 6-review.md
 └── 3-build/
-    ├── prompt.md               # Complex features only
-    ├── test-coverage.md        # Written by the build's self-review
-    ├── pr-description.md
-    └── review.md
+    ├── 1-prompt.md               # Complex features only
+    ├── 2-test-coverage.md        # Written by the build's self-review
+    ├── 3-pr-description.md
+    └── 4-review.md
 ```
 
-All three stage folders exist from the moment the spec is made, so a file is never written at the top level and moved later. Files inside a stage folder carry no number: the stage folder already says where they sit in the sequence.
+Numbers follow the files a stage holds. A simple feature's design stage with no prompt and the tests inline holds `1-design.md`, `2-decisions.md` and `3-review.md`. A build stage holding only its prompt so far holds a bare `prompt.md`, which becomes `1-prompt.md` when the review joins it.
 
-A file past the text-generation skill's limit splits into a folder beside it, per its Splitting Convention: `2-design/design/1-index.md`, `2-design/design/2-interfaces.md`. Monitoring notes get their own file in `3-build/` rather than bloating the design doc.
+All three stage folders exist from the moment the spec is made, or the requirements and sub-specs folders where it has sub-specs, so a file is never written at the top level and moved later.
+
+## A Split File
+
+A file past the text-generation skill's limit splits per its Splitting Convention, as `unit-tests/` has here. The design is the exception ../SKILL.md § Rules names:
+
+```text
+2-design/
+├── 1-prompt.md
+├── 2-design.md                   # Goal and approach; links the topic files
+├── 3-interfaces.md
+├── 4-data-flow.md
+├── 5-tasks.md
+├── 6-decisions.md
+├── 7-review.md
+└── unit-tests/
+    ├── 1-index.md
+    ├── 2-new-classes.md
+    └── 3-changed-methods.md
+```
+
+The design split above has no `design/` folder: a folder named after its own stage repeats it. Its topic files sit in the stage folder in the design's place, and the files after them renumber. The requirements split the same way in `1-requirements/`. Monitoring notes get their own file in the build stage rather than bloating the design doc.
+
+## Sub-specs
+
+A spec that grows sub-features holds its requirements and a sub-specs folder. Each sub-spec numbers the stage folders it has:
+
+```text
+2026-09-17a-short-slug/
+├── index.md
+├── 1-requirements/
+└── 2-sub-specs/
+    ├── 1-report-setup/           # In the order planned at the split
+    │   ├── index.md
+    │   ├── 1-design/
+    │   └── 2-build/
+    └── 2-engine/
+        ├── index.md
+        ├── 1-design/
+        └── 2-build/
+```
 
 ## Categories
 

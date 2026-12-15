@@ -2,7 +2,7 @@
 
 The prompt a stage review hands its reviewer subagent. Substitute the four placeholders and pass the block unchanged: add nothing, since anything the author adds is their own reading of the spec, which is what the reviewer exists to be free of.
 
-- `<stage>` - the stage folder: `1-requirements` or `2-design`
+- `<stage>` - the stage's folder under this skill's references/, which holds its checklist: `1-requirements` or `2-design`, whatever the spec's own stage folder is numbered
 - `<sdd_dir>` - the absolute path of this skill's directory, the one holding SKILL.md
 - `<spec_folder>` - the spec folder, as a path from the repo root
 - `<repo_root>` - the absolute path of the repo

@@ -53,8 +53,7 @@ design doc's heading. Do this while authoring the design; it needs no ask.
 Once broken out, it stays broken out. Do not fold it back when the design shrinks.
 
 If that file later passes 120 lines itself, split it into a `2-design/unit-tests/` folder with
-a `1-index.md` and numbered sub-files, one per class. The folder is named unit-tests,
-never test-coverage: coverage is what the code-review skill judges after the code
-exists, and this artefact is the plan written before it. The split itself follows the
-text-generation skill, which drops the prefix from the folder and keeps it on the
-files.
+numbered sub-files, one per class, per the text-generation skill's Splitting Convention.
+The folder is named unit-tests, never test-coverage: coverage
+is what the code-review skill judges after the code exists, and this artefact is the
+plan written before it.
