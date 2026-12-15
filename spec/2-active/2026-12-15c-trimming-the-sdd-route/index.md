@@ -11,7 +11,7 @@ After the requirements, the model suggests which later stages and documents a sm
 |--------------|------------|-------------------------------------|
 | Requirements | 2026-12-15 | 5: 3 fixed, 2 parked (D2, answered) |
 | Design       | 2026-12-15 | 8, all fixed                        |
-| Build        | no         |                                     |
+| Build        | 2026-12-15 | none                                |
 
 ## Files
 
@@ -29,5 +29,7 @@ After the requirements, the model suggests which later stages and documents a sm
 - [2-design/8-review.md](2-design/8-review.md) - the design review's eight findings
 - [3-build/1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [3-build/2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-build/3-test-coverage.md](3-build/3-test-coverage.md) - the paper runs re-walked against the built text, and the gaps
+- [3-build/4-review.md](3-build/4-review.md) - the Build Notes and the build review, no findings
 
 This spec is built after [tightening the sdd skill](../2026-12-15b-tightening-the-sdd-skill/index.md).
