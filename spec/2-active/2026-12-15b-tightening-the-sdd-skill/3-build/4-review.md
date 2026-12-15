@@ -60,5 +60,5 @@ Fixed: step 3 says a non-blocking one does not stop the build, per that file.
 
 ### Pre-existing
 
-- skills/sdd/SKILL.md's Decisions bullet in Rules runs to five sentences against the text-generation skill's two per bullet. Four predate the build; F12 required the fifth.
-- Several unwrapped bullets in the format files run past two sentences. The unwrap changed their wrapping, not their content.
+- skills/sdd/SKILL.md's Decisions bullet in Rules runs to five sentences against the text-generation skill's two per bullet. Four predate the build; F12 required the fifth. Fixed after the review: split into two bullets.
+- Several unwrapped bullets in the format files run past two sentences, since the unwrap kept their content. Fixed after the review, bar numbered workflow steps of three sentences.

@@ -50,7 +50,7 @@ What stays out:
 
 - Method bodies. A signature plus the pseudocode already in the unit-test plan says what the method does; a body here is the code written twice, and the copy in the design is the one that goes stale.
 - Private helpers. They are the builder's to choose, and naming them here freezes a decision the design has no reason to make.
-- Anything the change does not introduce. A method added to or changed on an existing class sits inside a stub of that class, holding only the members the change touches, never as a bare signature under a file path. A file can hold more than one type, and the builder should not open it to learn which one gains the method.
+- Anything the change does not introduce: a method added to or changed on an existing class sits inside a stub of that class, holding only the members the change touches, never as a bare signature under a file path. A file can hold more than one type, and the builder should not open it to learn which one gains the method.
 - Where a constructor gains a parameter, every existing construction site, listed under the stub with where its new argument comes from.
 
 ```typescript
@@ -69,7 +69,7 @@ A table of the log points the story should add or change.
 
 Header: `Priority | Point | Level | Message shape`.
 
-- Priority: 1 = highest. Rank by debuggability - high if its absence would leave an on-call engineer blind on this path. Rough order: failure and error paths; state transitions and outcomes (counts, ids); entry and exit of the touched method at DEBUG.
+- Priority: 1 = highest, ranked by debuggability - high if its absence would leave an on-call engineer blind on this path. Rough order: failure and error paths; state transitions and outcomes (counts, ids); entry and exit of the touched method at DEBUG.
 - Point: the method or site the log sits at.
 - Level: ERROR / WARN / INFO / DEBUG.
 - Message shape: static prefix plus placeholders, not a full sentence.

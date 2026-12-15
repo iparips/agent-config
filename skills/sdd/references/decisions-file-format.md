@@ -69,7 +69,7 @@ Write each decision for a reader who knows the product but has read none of the 
 
 Four parts, in this order, each said once:
 
-1. The question, as the h3 title, in plain words. No term the spec coined and no finding or decision number. Name the options by what happens ("fix now, or wait"), never by where the work sits ("here or there").
+1. The question, as the h3 title, in plain words, with no term the spec coined and no finding or decision number. Name the options by what happens ("fix now, or wait"), never by where the work sits ("here or there").
 2. One real instance of the problem, before any general statement: the actual file, screen or message, its text quoted, and what happens today in two or three steps. Then one sentence widening it, such as "three other checks have the same mismatch".
 3. One scenario, or two where the options diverge in different cases: a realistic input in one lead-in line, naming the consumer who sees the result, such as a user, the model or a calling class. Then one bullet per option saying what that consumer sees.
 4. The options table, with what each costs the reader.

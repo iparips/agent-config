@@ -6,7 +6,7 @@ Read by the reviewer the stage review in SKILL.md starts in a subagent.
 
 ## Checks
 
-- Every decision in `1-requirements/decisions.md` is resolved, by the user or taken by default. An open one means the design guesses, which is the rework the file exists to prevent. Each is marked `[resolved YYYY-MM-DD]`, never a bare `[resolved]`.
+- Every decision in `1-requirements/decisions.md` is resolved, by the user or taken by default, since an open one means the design guesses. Each is marked `[resolved YYYY-MM-DD]`, never a bare `[resolved]`.
 - Each check in `1-requirements/acceptance-criteria.md` carries a concrete Given, When and Then. A check that names no observable outcome cannot be designed against or tested.
 - In Scope names what changes, not only what the change achieves. A design session should not have to infer which behaviour is in play.
 - Out of Scope, where the file has one, kills a reading someone actually proposed or hands work to a named sibling story, and lists nothing else. A reading the story or the decisions raised and the file leaves standing gets designed.

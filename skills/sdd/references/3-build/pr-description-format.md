@@ -20,7 +20,7 @@ Issue: [<ISSUE-KEY>](<url>)
 
 ## Brevity Rules
 
-- The diff is the spec for what changed. No file-by-file tables, "files changed" lists, restated commit messages, or diff screenshots. Document the why and the behaviour the diff cannot show.
+- The diff is the spec for what changed: no file-by-file tables, "files changed" lists, restated commit messages, or diff screenshots. Document the why and the behaviour the diff cannot show.
 - One bullet per concept, not per artefact: three bullets each describing a new class collapse into one describing the concept they serve together.
 - After the first draft, cut every sentence the heading or list label already says.
 - Skip implementation rationale and conversational framing ("I added X because..."). State what changes; the reviewer reads the diff for how it was reached.
