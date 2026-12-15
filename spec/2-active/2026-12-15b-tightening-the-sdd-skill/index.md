@@ -11,7 +11,7 @@ A cold review of the sdd skill at commit a761062: 34 findings against four tests
 |--------------|------------|-------------------------------------------|
 | Requirements | 2026-12-15 | 9: 6 fixed, 1 rejected, 2 parked (D5, D6) |
 | Design       | skipped    | The findings name each file, line and fix |
-| Build        | no         |                                           |
+| Build        | 2026-12-15 | 2: 2 fixed                                |
 
 ## Verdict On The Skill
 
@@ -34,4 +34,5 @@ The skill is not ready as it stands. Both paper runs reach the end, but three fa
 - [2-design/decisions.md](2-design/decisions.md) - D7, raised by the build and taken by default
 - [3-build/1-prompt.md](3-build/1-prompt.md) - the prompt starting the build session; there is no design stage
 - [3-build/2-review-prompt.md](3-build/2-review-prompt.md) - the prompt the build's handover starts its review session on
-- [3-build/3-review.md](3-build/3-review.md) - the Build Notes; the build's review is still owed
+- [3-build/3-test-coverage.md](3-build/3-test-coverage.md) - what the hand checks reach; no automated test covers a skill rule
+- [3-build/4-review.md](3-build/4-review.md) - the Build Notes, then the build review's two findings and their outcomes

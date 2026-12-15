@@ -114,7 +114,7 @@ Write `3-build/pr-description.md` (or the user's path) per [pr-description-forma
 - Handing over a complex feature's stage: once its review says ready, write the next stage's prompt file, commit the spec folder alone, then start the next stage's session on that file, per the user's instructions for starting one. Say so in the stage's report rather than asking first.
 - Title a handover's session with the stage it starts, a hyphen, then the spec's short name: `Design - searching by date`, `Build - searching by date`, and `Build Review - searching by date` for a build's review session.
 - The handover is a session's last act: change nothing in the checkout after it.
-- A build, simple or complex, hands over before its review rather than after it: once its gate passes, on `3-build/review-prompt.md`.
+- A build, simple or complex, hands over before its review rather than after it. Once its gate passes, it commits the spec folder alone and starts the review session on `3-build/review-prompt.md`.
 - A sub-spec runs Write Design and Build as a spec of its own. The session that splits the spec writes each sub-spec's `index.md`.
 - A method is named with its class wherever a spec file mentions it: ScopeFiles.isInScope, never a bare isInScope. That holds in prose, tables, task lists, test-plan headings, diagram notes and code comments. A bare name sends a cold reader searching for its owner.
 - Diagrams are Mermaid; the mermaid skill owns their syntax. The text-generation skill owns prose and file length.
