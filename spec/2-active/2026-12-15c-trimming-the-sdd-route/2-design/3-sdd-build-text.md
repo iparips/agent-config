@@ -26,7 +26,7 @@ The steps of ../../SKILL.md § Build: the code the build spec specifies, one gre
 Step 2 (line 6), first sentence replaced; the rest stands:
 
 ```markdown
-2. Follow the build spec's order, one commit per step: the design's build order, or, where the design was skipped, the requirements' In Scope list from top to bottom, folding bullets that cannot pass the gate alone into one commit.
+2. Follow the build spec's order, one commit per step. That is the design's build order or, where the design was skipped, the requirements' In Scope list from top to bottom, folding bullets that cannot pass the gate alone into one commit.
 ```
 
 Step 3 (line 7): "fix it in the spec's own design files" becomes "fix it in the build spec's files". Its third sentence, replaced:
@@ -47,7 +47,7 @@ Location, line 11: "decisions and assumptions about what is being built" becomes
 
 ## references/3-build/build-prompt-format.md
 
-Line 5: "every decision in both decisions files" becomes "every decision in the spec's decisions files". Line 22: "the design file that owns it" becomes "the build spec file that owns it".
+Line 5: "every decision in both decisions files" becomes "every decision in the spec's decisions files". Line 22: "the design file that owns it, and the reading order" becomes "the build spec file that owns it. The reading order", keeping each sentence within 35 words.
 
 ## references/review-workflow.md
 
@@ -55,7 +55,7 @@ Step 2 (line 9), last sentence: "or a build's `2-design/decisions.md`" becomes "
 
 ## references/3-build/review-prompt-format.md
 
-In the block (line 14): "a parked finding's decision in 2-design/decisions.md" becomes "a parked finding's decision in the build spec's decisions file".
+In the block (line 14): "a parked finding's decision in 2-design/decisions.md, and the code fixes" becomes "and the code fixes", and a sentence follows the list: "You may also write a parked finding's decision in the build spec's decisions file."
 
 ## references/review-notes-format.md, Build Notes
 

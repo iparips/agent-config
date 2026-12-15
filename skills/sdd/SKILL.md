@@ -82,7 +82,7 @@ Read [references/2-design/workflow.md](references/2-design/workflow.md) before t
 
 ### Build
 
-Triggers: a build prompt, "build the spec", "build this design", a simple feature's design once its review says ready, or a small feature's requirements once theirs does and the user has agreed to skip the design.
+Triggers: a build prompt, "build the spec", "build this design", or a simple feature's design once its review says ready. Also a small feature's requirements, once their review says ready and the user has agreed to skip the design.
 
 Read [references/3-build/build-workflow.md](references/3-build/build-workflow.md) before the first step, and follow it.
 

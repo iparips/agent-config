@@ -40,7 +40,7 @@ Simple feature (line 30), replaced:
 
 ## SKILL.md, workflows
 
-Build triggers (line 84): "or a simple feature's design once its review says ready" becomes "a simple feature's design once its review says ready, or a small feature's requirements once theirs does and the user has agreed to skip the design".
+Build triggers (line 84): a sentence follows "or a simple feature's design once its review says ready.": "Also a small feature's requirements, once their review says ready and the user has agreed to skip the design."
 
 Write Implementation Prompt (line 96): "Where the spec has no design doc yet" becomes "Where the spec has no design doc and its index does not mark the design skipped".
 
