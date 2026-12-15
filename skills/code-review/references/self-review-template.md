@@ -1,12 +1,20 @@
 # Self-Review Template
 
-Shape of the self-review artefact: findings only. The reader knows the change, and has the requirements and design docs sitting in the same folder. Do not explain the change back to them.
-
-The findings land in the spec's review notes, in the Build Review section the sdd skill's review notes format defines. That format owns the section's heading, verdict line and the shape of each finding. The sections below give its body: the checks table, open questions and pre-existing defects.
+Shape of the self-review artefact: findings only. The reader knows the change, and has the requirements and design docs in spec_folder. Do not explain the change back to them.
 
 ## Section shape
 
-After the findings, in the Build Review section:
+The review goes in review_file, under its h2 heading. Where review_file already defines a verdict line or a finding shape, as a spec's review notes may, use that in place of the defaults below; the checks table and the sections after it hold either way.
+
+The section opens with one line: the date and the verdict, ready or not ready. Then one h3 per finding, numbered, worst first:
+
+```markdown
+### Finding-1: Retry loop swallows the timeout
+
+src/client/retry.ts:42 catches every error, so a timeout retries forever. Fix: rethrow TimeoutError before the retry.
+```
+
+After the findings:
 
 ```markdown
 ### Checks
@@ -25,9 +33,9 @@ After the findings, in the Build Review section:
 
 ## Test coverage
 
-The review notes are not the place for coverage. Write it as a file of its own beside the review notes, `3-build/test-coverage.md` in the change folder, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
+review_file is not the place for coverage. Write it as a file of its own beside review_file, `test-coverage.md`, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
 
-Its number follows the sdd skill's numbering rules for a stage folder. When it splits, the folder is `test-coverage/`, and numbering starts on the files inside it.
+Its number follows the text-generation skill's Numbering rules for the folder it lands in. When it splits, the folder is `test-coverage/`, and numbering starts on the files inside it.
 
 Two deltas for the self-review case:
 

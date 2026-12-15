@@ -4,7 +4,7 @@ The design doc's unit tests. One entry per production method the design changes.
 The checks a person runs by hand live in `1-requirements/acceptance-criteria.md`, per
 [../1-requirements/acceptance-criteria-format.md](../1-requirements/acceptance-criteria-format.md).
 
-Same shape as the test-coverage artefact the code-review skill specs, minus the `[y]`
+Same shape as the test-coverage artefact `<build_reviewer>` writes, minus the `[y]`
 `[n]` `[i]` coverage markers. There is no code yet to mark.
 
 ## Shape
@@ -55,5 +55,5 @@ Once broken out, it stays broken out. Do not fold it back when the design shrink
 If that file later passes 120 lines itself, split it into a `2-design/unit-tests/` folder with
 numbered sub-files, one per class, per the text-generation skill's Splitting Convention.
 The folder is named unit-tests, never test-coverage: coverage
-is what the code-review skill judges after the code exists, and this artefact is the
+is what the build review judges after the code exists, and this artefact is the
 plan written before it.

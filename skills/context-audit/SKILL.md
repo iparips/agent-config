@@ -15,6 +15,13 @@ Read [references/meta-folder-template.md](references/meta-folder-template.md) fi
 
 The audit is retrospective and read-only. It never edits the artefacts it audits.
 
+## Dependencies
+
+Composed with these, each loaded where a step names it. The skill restates none of their rules.
+
+- text-generation - the meta folder's files.
+- mermaid - the discovery graph.
+
 ## Inputs
 
 - `artefact_dir` - directory holding the artefacts under audit. The `meta/` folder is written inside it.

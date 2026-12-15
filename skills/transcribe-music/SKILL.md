@@ -8,6 +8,12 @@ description: >
 
 Turns a chord sheet (lyrics plus chord letters) into a song note under the bari ukulele folder. The note shape lives in [references/song-template.md](references/song-template.md).
 
+## Dependencies
+
+Composed with these, each loaded where a step names it. The skill restates none of their rules.
+
+- text-generation - the song note.
+
 ## Glossary
 
 - Bari chords note - `<bari_root>/chords.md`. Owns every chord shape, the stave conventions, and the degree legend.

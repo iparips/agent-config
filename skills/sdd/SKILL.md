@@ -24,7 +24,7 @@ Each artefact has a format file under references/, in the folder of the stage th
 Composed with these, each loaded where a workflow step names it. The skill restates none of their rules.
 
 - `<code_guidelines>` and `<unit_test_guidelines>` - Skill Inputs, below: the code and unit-test rules the design names types by and the build prompt points the builder at, each a skill name or a doc path.
-- code-review - the build's stage review, its Self-Review workflow.
+- `<build_reviewer>` - Skill Input, below: the build's stage review, its review of a branch against a local spec.
 - text-generation - prose and file length in every artefact.
 - mermaid - every diagram.
 
@@ -40,21 +40,22 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 - Tracker - whatever issue system the story lives in; this skill never names one. The read command comes from `issues.fetch_command`, the issue key from the user or the branch name.
 - Stage - requirements, design or build. Each ends with a stage review, and on a complex feature with a handover to the next stage's session.
 - Simple feature - one whose stages run in a single session, all but its build review, pausing only for the user's decisions. All of these hold: no blocking decision is open, the change stays inside one package, no interface between packages changes, and nothing rests on an external API or platform behaviour the code does not already exercise. Anything else, or any doubt, is complex.
-- Stage review - the check that ends a stage, run by a reader who did not write it. For requirements and design, a reviewer in a subagent reads the spec against the stage's checklist. For a build, a review session of its own runs the code-review skill's Self-Review and fixes what it finds; the builder runs no review. See Review A Stage and Review The Build.
+- Stage review - the check that ends a stage, run by a reader who did not write it. For requirements and design, a reviewer in a subagent reads the spec against the stage's checklist. For a build, a review session of its own runs `<build_reviewer>` and fixes what it finds; the builder runs no review. See Review A Stage and Review The Build.
 - Spec root - the folder a spec folder is created in: `<work_dir>` plus the stage and category levels the repo declares, or `<work_dir>` itself where it declares neither.
 
 ## Preflight: Resolve Skill Inputs
 
 Resolve each input per the Skill Inputs section of the user-level AGENTS.md, which owns the lookup, the defaults and the ask for a required input.
 
-| Variable                  | Holds                                        | Read by                        | Required | Default                                                    |
-|---------------------------|----------------------------------------------|--------------------------------|----------|------------------------------------------------------------|
-| <work_dir>                | the folder this repo keeps its artefacts in  | every workflow                 | yes      | -                                                          |
-| sdd.work_lifecycle_stages | the lifecycle stage folders                  | every workflow                 | no       | no stage level: spec folders sit directly under <work_dir> |
-| sdd.work_categories       | the category folders                         | every workflow                 | no       | no category level                                          |
-| issues.fetch_command      | the command that reads the tracker           | Write Requirements, on a fetch | yes      | -                                                          |
-| <code_guidelines>         | the skill or doc holding the code rules      | Write Design, Build            | no       | none, flagged per the note below                           |
-| <unit_test_guidelines>    | the skill or doc holding the unit-test rules | Build                          | no       | none, flagged per the note below                           |
+| Variable                  | Holds                                                | Read by                        | Required | Default                                                    |
+|---------------------------|------------------------------------------------------|--------------------------------|----------|------------------------------------------------------------|
+| <work_dir>                | the folder this repo keeps its artefacts in          | every workflow                 | yes      | -                                                          |
+| sdd.work_lifecycle_stages | the lifecycle stage folders                          | every workflow                 | no       | no stage level: spec folders sit directly under <work_dir> |
+| sdd.work_categories       | the category folders                                 | every workflow                 | no       | no category level                                          |
+| issues.fetch_command      | the command that reads the tracker                   | Write Requirements, on a fetch | yes      | -                                                          |
+| <code_guidelines>         | the skill or doc holding the code rules              | Write Design, Build            | no       | none, flagged per the note below                           |
+| <unit_test_guidelines>    | the skill or doc holding the unit-test rules         | Build                          | no       | none, flagged per the note below                           |
+| <build_reviewer>          | the skill that reviews a branch against a local spec | Review The Build               | no       | code-review skill                                          |
 
 Where either guideline input is unset, tell the user once, at the step that would load it, that supplying one makes the design's names and the build's code and tests checkable, and that the build review's Rules check runs only against guidelines it is given. Then carry on without it.
 

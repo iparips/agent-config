@@ -16,13 +16,13 @@ Frontmatter, then one h2 per round, in the order they ran: Requirements Review,
 Design Review or Build Review. A second round gets its own section, suffixed
 `(round 2)`.
 
-Each section opens with one line: the date, the verdict the reviewer gave, and whether the stage is now ready. The Build Review section holds the review session's run of the code-review skill's Self-Review: its findings in the shape below, then its checks table, open questions and pre-existing defects. It links the test-coverage file the same session writes, which stays a file of its own.
+Each section opens with one line: the date, the verdict the reviewer gave, and whether the stage is now ready. The Build Review section holds what `<build_reviewer>` writes: its findings in the shape below, which it uses in place of its own, then its checks table, open questions and pre-existing defects. It links the test-coverage file the same session writes, which stays a file of its own.
 
 ## Build Notes
 
 The builder's handover, an h2 above Build Review in `3-build/review.md`. It opens with one line: the date, the base commit the build started from, and the gate command that passed. The base is what the review diffs from, since a build on the main branch has no branch to diff.
 
-Then one bullet per departure from the design: what the code does instead, and why. A build that followed the design says "No departures." The review session reads them before the code and never edits them.
+Then one bullet per departure from the design: what the code does instead, and why. A build that followed the design says "No departures." The review session passes them to `<build_reviewer>` as the author's notes, reads them before the code, and never edits them.
 
 ## A Finding
 

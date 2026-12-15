@@ -10,6 +10,13 @@ When asked to investigate code, read [references/report-template.md](references/
 
 The deliverable is analysis only. Do not modify production or test code.
 
+## Dependencies
+
+Composed with these, each loaded where a step names it. The skill restates none of their rules.
+
+- text-generation - the report.
+- mermaid - every diagram in it.
+
 ## Inputs
 
 - `question` - a question to answer OR a hypothesis to validate.

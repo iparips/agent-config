@@ -13,7 +13,7 @@ A one-line preamble outside the block, then the block below in a `text` fence. S
 ```text
 Review the build of the spec in <spec_folder>. You did not write this code: read it cold, against the spec.
 
-Load the sdd skill and run its Review The Build workflow. The code-review skill's Self-Review owns the checks; Review The Build owns verifying, fixing and recording what they find.
+Load the sdd skill and run its Review The Build workflow. The build reviewer the skill resolves owns the checks; Review The Build owns verifying, fixing and recording what they find.
 
 You may write the Build Review section of 3-build/review.md, 3-build/test-coverage.md, the Build row and file links in index.md, a parked finding's decision in 2-design/decisions.md, and the code fixes for findings you judge real. Leave the Build Notes section as the builder wrote it, and every other file as you found it.
 ```
