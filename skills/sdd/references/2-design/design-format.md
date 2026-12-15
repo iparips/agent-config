@@ -47,6 +47,12 @@ within what the mermaid skill allows.
 Use `Note over` lines, one line each, for invariants, batching choices, and any
 "collect, do not throw" semantics the arrows alone cannot convey.
 
+Colour every new call green, so a reader sees what the change adds without
+reading each label. Mermaid cannot colour one arrow, so wrap each run of new
+calls, and their returns, in `rect rgba(46, 160, 67, 0.35)` ... `end`. The
+translucent green reads in light and dark themes alike. Add a legend line under
+the diagram: `Green: calls the change adds.`
+
 ## New Interfaces Section
 
 Every class, type, constant and public method the change introduces, as a
