@@ -18,7 +18,6 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 
 ## Glossary
 
-- Context map - the References section of a requirements file: a link list (not a diagram) of the documents needed to work the story, each with a one-line "open when..." brief, grouped under Task, Project, Architecture.
 - Stage folder - `1-requirements/`, `2-design/` or `3-build/` in a spec folder: every file the stage writes, its prompt and its review included.
 - File names - this skill names a spec's files without their number prefix, and its stage folders as they sit in a spec holding all three, as `2-design/decisions.md`. On disk each carries the number its place in the stage gives it, such as `2-design/5-decisions.md`, or `1-design/5-decisions.md` in a sub-spec with no requirements stage.
 - Decisions file - `decisions.md` in the requirements and design stage folders: every open decision and every assumption that stage raised.
@@ -26,9 +25,8 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 - Acceptance criteria file - `1-requirements/acceptance-criteria.md`: the key checks a person runs by hand.
 - Stage prompt - `prompt.md` in the design or build stage folder: the block that starts that stage in a fresh session.
 - Tracker - whatever issue system the story lives in; this skill never names one. The read command comes from `issues.fetch_command`, the issue key from the user or the branch name.
-- Stage - requirements, design or build. Each ends with a stage review, and on a complex feature with a handover to the next stage's session.
+- Stage - requirements, design or build. Each ends with its own review, Review Requirements, Review Design or Review Build, and on a complex feature with a handover to the next stage's session.
 - Simple and small feature - two sizes on one scale, [references/feature-size.md](references/feature-size.md). A simple feature's stages run in a single session, all but its build review, pausing only for the user's decisions; a small feature's do too, and skip the design on the user's yes.
-- Stage review - the check that ends a stage; see Review A Stage.
 - Blocking - the marker on a decision the work cannot start without; [references/decisions-file-format.md](references/decisions-file-format.md) owns it.
 - Gate - the command a build must pass before it is reviewed; Preflight says where a repo names it.
 - Build Notes - the builder's handover section of `3-build/review.md`; [references/review-notes-format.md](references/review-notes-format.md) owns it.
@@ -48,25 +46,15 @@ Resolve each input per the Skill Inputs section of the user-level AGENTS.md, whi
 | code_guidelines           | the skill or doc holding the code rules                       | Write Design, Build            | no       | none, flagged per the note below                         |
 | unit_test_guidelines      | the skill or doc holding the unit-test rules                  | Build                          | no       | none, flagged per the note below                         |
 | code-review.review_rules  | the doc holding the repo's review rules                       | Build                          | no       | no repo rules: the build follows the guidelines alone    |
-| build_reviewer            | the skill workflow that reviews a branch against a local spec | Review A Stage, for a build    | no       | code-review skill § Self-Review My Own Branch            |
+| build_reviewer            | the skill workflow that reviews a branch against a local spec | Review Build                   | no       | code-review skill § Self-Review My Own Branch            |
 
 Where either guideline input is unset, tell the user once, at the step that would load it, that supplying one makes the design's names and the build's code and tests checkable, and that the build review's Rules check runs only against guidelines it is given. Then carry on without it.
 
-Build and Review A Stage also read one repo declaration: the Gate bullet under a `## Review Tooling` heading in the repo's AGENTS.md, the command a build must pass before it is reviewed. Where a repo names none, say so once, run the check the build prompt names where it names one, and write `no gate declared` where the Build Notes name the gate.
+Build and Review Build also read one repo declaration: the Gate bullet under a `## Review Tooling` heading in the repo's AGENTS.md, the command a build must pass before it is reviewed. Where a repo names none, say so once, run the check the build prompt names where it names one, and write `no gate declared` where the Build Notes name the gate.
 
 `<work_dir>` is relative to the root of the repo being worked in, so it names a folder in the checkout. Legacy fallback for it only: a `## Work Directory` heading with the path on the line below it.
 
-## Preflight: Resolve Current Spec Folder
-
-When a workflow needs the spec folder being worked on and the user gave no path:
-
-1. Where the git branch carries an issue key (`PROJ-1234-unsupported-fields` -> `PROJ-1234`), search the spec root for a folder whose name contains it.
-2. Otherwise take the spec folders in the second lifecycle stage, or in the spec root where the repo declares no stages.
-3. One match: use it. None or several: list what was found and ask.
-
 ## Workflows
-
-Each stage's own workflow lives in that stage's references folder, and Review A Stage's at the top of references/. Its entry here only routes: read the file before the first step, and follow it rather than working from the entry. The short cross-stage workflows stay inline.
 
 ### Write Requirements
 
@@ -86,11 +74,23 @@ Triggers: a build prompt, "build the spec", "build this design", or a simple fea
 
 Read [references/3-build/build-workflow.md](references/3-build/build-workflow.md) before the first step, and follow it.
 
-### Review A Stage
+### Review Requirements
 
-Triggers: the end of Write Requirements or Write Design, a build review prompt, "are the requirements ready", "is the design ready to build", "review the requirements", "review the design", "review the build".
+Triggers: the end of Write Requirements, "are the requirements ready", "review the requirements".
 
-Read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
+Checks the requirements against the story and [requirements-format.md](references/1-requirements/requirements-format.md), and the acceptance criteria against [their format](references/1-requirements/acceptance-criteria-format.md). It also checks that the scope leaves no reading open and no decision is blocking. A subagent runs [the checklist](references/1-requirements/review-checklist.md); read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
+
+### Review Design
+
+Triggers: the end of Write Design, "is the design ready to build", "review the design".
+
+Checks that a fresh session could build from the spec files alone: every new interface, construction site, test and build step named, and no decision blocking. A subagent runs [the checklist](references/2-design/review-checklist.md); read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
+
+### Review Build
+
+Triggers: a build review prompt, "review the build".
+
+Checks the code and tests against `<code_guidelines>` and `<unit_test_guidelines>`. It also checks that no quality-check ignore went in without a user decision, and that each quality-check fix resolves its finding rather than only quieting the check. `<build_reviewer>` runs these, as the default reviewer's Rules, Suppressions and Line moves checks, and writes its report per the code-review skill. It runs in a session of its own; read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
 
 ### Write Implementation Prompt
 
@@ -106,7 +106,7 @@ Write `3-build/pr-description.md` (or the user's path) per [pr-description-forma
 
 ## Rules
 
-- Where a spec goes, what its folder is named, and how its files are laid out, numbered and split: [references/artifacts-directory.md](references/artifacts-directory.md) owns all of it. Read it before creating, moving or renumbering a spec file.
+- Where a spec goes, how to find the one being worked on, what its folder is named, and how its files are laid out, numbered and split: [references/artifacts-directory.md](references/artifacts-directory.md) owns all of it. Read it before creating, moving or renumbering a spec file.
 - Verify every prerequisite in the repo, never from a tracker, status column, or proposal doc. Done means merged with the consuming version published: check branch state and the pinned dependency version.
 - Every artefact opens with YAML frontmatter carrying `created` and `updated` ISO dates (`YYYY-MM-DD`): both today on first write; later writes preserve `created` and advance `updated`.
 - Decisions reach the user through the stage's `decisions.md`, never inline, each with its recommendation. Stop once per stage, naming the file and the decision numbers without restating them, and record each answer, from the chat or the file, in the file.
@@ -117,4 +117,3 @@ Write `3-build/pr-description.md` (or the user's path) per [pr-description-forma
 - A build, simple or complex, hands over before its review rather than after it. Once its gate passes, it commits the spec folder alone and starts the review session on `3-build/review-prompt.md`.
 - A sub-spec runs Write Design and Build as a spec of its own. The session that splits the spec writes each sub-spec's `index.md`.
 - A method is named with its class wherever a spec file mentions it: ScopeFiles.isInScope, never a bare isInScope, in prose, tables, task lists, test-plan headings, diagram notes and code comments. A bare name sends a cold reader searching for its owner.
-- Diagrams are Mermaid; the mermaid skill owns their syntax. The text-generation skill owns prose and file length.

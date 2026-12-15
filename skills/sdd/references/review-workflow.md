@@ -1,6 +1,6 @@
 # Review A Stage
 
-The steps of ../SKILL.md § Review A Stage, the one review each stage gets. Its author never runs it, since they read what they meant, not what is written. Requirements and design are read cold by a reviewer in a subagent, a build by a review session of its own, which Build's handover starts.
+The steps shared by ../SKILL.md § Review Requirements, Review Design and Review Build. What each review checks is in its own section there. A stage's author never runs its review, since they read what they meant, not what is written.
 
 1. Read [review-notes-format.md](review-notes-format.md), which owns the shape every finding is written in, then run the reviewer.
    - Requirements or design: start a reviewer in a subagent with [review-prompt.md](review-prompt.md), its placeholders filled and nothing else added.

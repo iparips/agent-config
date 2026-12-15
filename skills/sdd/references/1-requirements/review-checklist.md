@@ -2,10 +2,12 @@
 
 Whether a spec's requirements are ready for a design written from the spec files and nothing else.
 
-Read by the reviewer the stage review in SKILL.md starts in a subagent.
+Read by the reviewer that ../../SKILL.md § Review Requirements starts in a subagent.
 
 ## Checks
 
+- The requirements carry what the story asks for and add nothing it does not, judged against the story as the References link or quote it. A requirement the story never asked for is scope nobody agreed to.
+- The file follows [requirements-format.md](requirements-format.md): its sections in order, and an optional one only where that file's bar for it is met.
 - Every decision in `1-requirements/decisions.md` is resolved, by the user or taken by default, since an open one means the design guesses. Each is marked `[resolved YYYY-MM-DD]`, never a bare `[resolved]`.
 - Each check in `1-requirements/acceptance-criteria.md` carries a concrete Given, When and Then. A check that names no observable outcome cannot be designed against or tested.
 - In Scope names what changes, not only what the change achieves. A design session should not have to infer which behaviour is in play.

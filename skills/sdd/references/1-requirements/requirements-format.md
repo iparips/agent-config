@@ -6,7 +6,7 @@ Sections, in order, after the frontmatter block mandated in `../../SKILL.md` § 
 - Motivation: problem and why we're solving it now
 - In Scope: dot points outlining the work
 - Steps to Replicate (bugs only)
-- References: the context map, three sub-sections (see below)
+- References: a link list, not a diagram, of the documents needed to work the story, each with a one-line "open when..." brief, in three sub-sections (see below)
 
 The file is `1-requirements/requirements.md`. Open decisions and assumptions go in `decisions.md` beside it, and acceptance criteria in `acceptance-criteria.md`. See [../decisions-file-format.md](../decisions-file-format.md) and [acceptance-criteria-format.md](acceptance-criteria-format.md).
 

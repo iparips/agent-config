@@ -13,8 +13,6 @@ The tree a repo produces when its `## Skill Inputs` table sets `sdd.work_lifecyc
     └── 2026-08-06-short-slug/
 ```
 
-Lifecycle stage folders are numbered because they are a sequence a spec moves through.
-
 ## Where A Spec Goes
 
 - A new spec goes into the second stage in `sdd.work_lifecycle_stages`, `2-active` above, since a request to spec something is for now.
@@ -28,6 +26,14 @@ A spec folder's name:
 - `YYYY-MM-DD-<slug>`, dated from when work started.
 - A second spec begun the same day takes a letter, `2026-09-17a-`, `2026-09-17b-`; a lone one takes none.
 - Never number one, since shipping order is unknown when the folder is made. Cite a spec by its name.
+
+## Finding The Spec Being Worked On
+
+When a workflow needs the spec folder being worked on and the user gave no path:
+
+1. Where the git branch carries an issue key (`PROJ-1234-unsupported-fields` -> `PROJ-1234`), search the spec root for a folder whose name contains it.
+2. Otherwise take the spec folders in the second lifecycle stage, or in the spec root where the repo declares no stages.
+3. One match: use it. None or several: list what was found and ask.
 
 ## Inside A Spec Folder
 

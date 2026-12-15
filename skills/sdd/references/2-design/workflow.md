@@ -7,6 +7,6 @@ The steps of ../../SKILL.md § Write Design. Read first: [design-format.md](desi
 3. Write the design's open decisions and assumptions to `2-design/decisions.md`, and stop for answers as in Write Requirements. A design that tables options without choosing one has an open decision, and a fresh session cannot start on it.
 4. Revisit `1-requirements/acceptance-criteria.md`, per [../1-requirements/acceptance-criteria-format.md](../1-requirements/acceptance-criteria-format.md). A check the design's unit-test plan now covers comes out, since the file holds only what a person must run by hand.
 5. Bring `index.md` up to date: link every file the stage wrote, and mark `2-design/prompt.md` as spent where the spec has one.
-6. Run Review A Stage for design.
+6. Run Review Design.
 7. Size a simple feature again, since the design now shows which packages and interfaces change. A complex one stays complex.
 8. Simple: run Build in this session. Complex: hand over per Rules, writing both build prompts per Write Implementation Prompt.

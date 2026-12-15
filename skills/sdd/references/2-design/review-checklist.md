@@ -2,7 +2,7 @@
 
 Whether a spec's design is ready for a build from the spec files and nothing else.
 
-Read by the reviewer the stage review in SKILL.md starts in a subagent.
+Read by the reviewer that ../../SKILL.md § Review Design starts in a subagent.
 
 ## Checks
 
