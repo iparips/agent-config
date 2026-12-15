@@ -31,5 +31,7 @@ The skill is not ready as it stands. Both paper runs reach the end, but three fa
 - [1-requirements/6-acceptance-criteria.md](1-requirements/6-acceptance-criteria.md) - five checks run by hand on the edited skill
 - [1-requirements/7-decisions.md](1-requirements/7-decisions.md) - D1 to D6, all resolved; D5 and D6 came from the review
 - [1-requirements/8-review.md](1-requirements/8-review.md) - the requirements review's nine findings and their outcomes
+- [2-design/decisions.md](2-design/decisions.md) - D7, raised by the build and taken by default
 - [3-build/1-prompt.md](3-build/1-prompt.md) - the prompt starting the build session; there is no design stage
 - [3-build/2-review-prompt.md](3-build/2-review-prompt.md) - the prompt the build's handover starts its review session on
+- [3-build/3-review.md](3-build/3-review.md) - the Build Notes; the build's review is still owed

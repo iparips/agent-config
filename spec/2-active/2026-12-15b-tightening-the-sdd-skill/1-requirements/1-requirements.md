@@ -16,7 +16,7 @@ The sdd skill grew by one change at a time: stage folders, handovers, then one r
 - Give each duplicated rule one home and point the rest at it: F14 to F22.
 - Define the terms used before their definition, and bring every file within the text-generation skill's limits: F23 to F29.
 - Cut the lines an Opus-class agent would act the same without: F30 to F34.
-- Move the spec layout rules out of SKILL.md into artifacts-directory.md, so SKILL.md comes within the file limit: D6.
+- Move the spec layout rules out of SKILL.md into artifacts-directory.md: D6. That leaves SKILL.md over the file limit, so Review A Stage's steps move to a reference file too: D7.
 
 ## Out of Scope
 
