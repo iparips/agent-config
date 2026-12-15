@@ -1,8 +1,6 @@
 # Decisions File Format
 
-One file per stage, holding every open decision and every assumption that
-stage rests on. It is where the user reviews what is unsettled without reading
-the requirements or the design to find it.
+One file per stage, holding every open decision and every assumption that stage rests on. It is where the user reviews what is unsettled without reading the requirements or the design to find it.
 
 Requirements and design carry no Questions section of their own: they link to their stage's file.
 
@@ -13,32 +11,25 @@ Requirements and design carry no Questions section of their own: they link to th
 - `1-requirements/decisions.md`: decisions and assumptions about what is being built
 - `2-design/decisions.md`: decisions and assumptions about how
 
-D numbers run on across both: the design's first decision takes the number after
-the last requirements one, so a D number names one decision in the whole spec.
+D numbers run on across both: the design's first decision takes the number after the last requirements one, so a D number names one decision in the whole spec.
 
 ## Sections
 
-Frontmatter, then a Decisions and an Assumptions list, in that order. Omit a
-heading with nothing under it rather than writing "None".
+Frontmatter, then a Decisions and an Assumptions list, in that order. Omit a heading with nothing under it rather than writing "None".
 
 ## A Decision
 
-Something the spec cannot settle on its own, and a person must answer. One h3
-per decision, numbered and carrying its state:
+Something the spec cannot settle on its own, and a person must answer. One h3 per decision, numbered and carrying its state:
 
 ```markdown
 ### D3: Where does a between-turns retarget go? [open, blocking]
 
-A retarget, the user switching the turn to another note, can happen while no
-turn is running, and the transcript has no step to put it in.
+A retarget, the user switching the turn to another note, can happen while no turn is running, and the transcript has no step to put it in.
 
-Scenario: the user opens Groceries while idle, then says "add milk". Someone
-reading the transcript later wants to know why milk landed in Groceries.
+Scenario: the user opens Groceries while idle, then says "add milk". Someone reading the transcript later wants to know why milk landed in Groceries.
 
-- Attach to the next turn: the switch shows as the first step of "add milk",
-  so it looks as if the instruction caused it.
-- Own section: a "Retargeted to Groceries" line sits above the "add milk" turn,
-  so the reader sees the switch came first.
+- Attach to the next turn: the switch shows as the first step of "add milk", so it looks as if the instruction caused it.
+- Own section: a "Retargeted to Groceries" line sits above the "add milk" turn, so the reader sees the switch came first.
 
 | Option                          | Cost                                               |
 | ------------------------------- | -------------------------------------------------- |
@@ -62,14 +53,12 @@ Close every open decision with a one-line recommendation. A non-blocking decisio
 
 A build has no stop to wait at. A non-blocking decision raised during one takes its recommendation at once, and the build's report flags it.
 
-A resolved decision stays in the file. Add the answer and who made it as the
-first line of the body, leaving the options table beneath:
+A resolved decision stays in the file. Add the answer and who made it as the first line of the body, leaving the options table beneath:
 
 ```markdown
 ### D3: Where does a between-turns retarget go? [resolved 2026-09-16]
 
-Its own transcript section. The user: attaching to the next turn misreports when it
-happened, and that is the thing the record exists to say.
+Its own transcript section. The user: attaching to the next turn misreports when it happened, and that is the thing the record exists to say.
 ```
 
 Order the file open first, blocking above non-blocking, resolved last.
@@ -95,27 +84,20 @@ Four parts, in this order, each said once:
 
 ## An Assumption
 
-Something the spec proceeds on without confirming. Not a question, because the
-work does not wait for it: a statement, plus what happens if it turns out wrong.
+Something the spec proceeds on without confirming. Not a question, because the work does not wait for it: a statement, plus what happens if it turns out wrong.
 
 One bullet each, no numbering:
 
 ```markdown
-- Obsidian fires file-open with null when a tab holds no file. The typings
-  declare the callback as `(file: TFile | null)`, and switching between two
-  tabs holding notes does retarget. If it fires nothing for an empty tab, the
-  fix needs another event to hang off and the design's seam moves.
+- Obsidian fires file-open with null when a tab holds no file. The typings declare the callback as `(file: TFile | null)`, and switching between two tabs holding notes does retarget. If it fires nothing for an empty tab, the fix needs another event to hang off and the design's seam moves.
 ```
 
-Every assumption names its consequence. One that does not is a note, and notes
-belong in the artefact they annotate.
+Every assumption names its consequence. One that does not is a note, and notes belong in the artefact they annotate.
 
-Promote an assumption to a decision when the cost of being wrong is rework
-rather than a smaller edit.
+Promote an assumption to a decision when the cost of being wrong is rework rather than a smaller edit.
 
 ## Writing It
 
 Write the file alongside the artefact it covers, not after.
 
-An empty file is a real answer and worth writing: a spec with no open decisions
-says so, which is what tells a fresh session it can start.
+An empty file is a real answer and worth writing: a spec with no open decisions says so, which is what tells a fresh session it can start.

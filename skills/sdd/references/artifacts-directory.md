@@ -13,11 +13,31 @@ The tree a repo produces when its `## Skill Inputs` table sets `sdd.work_lifecyc
     └── 2026-08-06-short-slug/
 ```
 
-Lifecycle stage folders are numbered because they are a sequence a spec moves through. Spec folders are date-prefixed, never numbered, per ../SKILL.md § Rules.
+Lifecycle stage folders are numbered because they are a sequence a spec moves through.
+
+## Where A Spec Goes
+
+- A new spec goes into the second stage in `sdd.work_lifecycle_stages`, `2-active` above, since a request to spec something is for now.
+- The first stage, `1-upcoming`, is the ideas stage, and the user may call it "ideas" rather than by its folder name. A new idea, which the user names as one for the future, goes there.
+- A spec the user parks goes there too, however far its documents got.
+- Where the row lists a single stage, use it.
+- Moving a spec between stages is the user's call, never a side effect of writing to it.
+
+A spec folder's name:
+
+- `YYYY-MM-DD-<slug>`, dated from when work started.
+- A second spec begun the same day takes a letter, `2026-09-17a-`, `2026-09-17b-`; a lone one takes none.
+- Never number one, since shipping order is unknown when the folder is made. Cite a spec by its name.
 
 ## Inside A Spec Folder
 
-Numbered per the text-generation skill's Numbering rules, in the order ../SKILL.md § Rules gives. A spec whose stages each hold every file:
+- One folder per feature under the spec root, holding `index.md` and its stage folders, and nothing else at its top level.
+- `index.md` links each file with a one-line description and carries the review status table.
+- The text-generation skill's Numbering rules decide which files and folders take a number. This skill adds only the order, and what a spec does when it changes.
+- Stages run requirements, design, build. Within a stage: the prompt, then the stage's artefact, then the files supporting it, then decisions, then the review last.
+- A file that joins a folder takes its logical place, and the entries after it renumber. Repoint every link in the same change, and settle a stage's file set when the stage starts so that renames stay rare.
+
+A spec whose stages each hold every file:
 
 ```text
 2026-09-17a-short-slug/
@@ -69,7 +89,9 @@ Such an artefact never becomes a folder repeating its stage's name, as `2-design
 
 ## Sub-specs
 
-A spec that grows sub-features holds its requirements and a sub-specs folder. Each sub-spec numbers the stage folders it has:
+- One feature per spec. A feature that grows sub-features keeps `1-requirements/` and replaces its design and build folders with `2-sub-specs/`, each sub-spec a folder with its own `index.md` and the stage folders it needs.
+- Sub-specs are numbered in the order planned when the spec splits, and keep those numbers if they ship in another order.
+- A sub-spec numbers only the stage folders it has: one holding design and build has `1-design/` and `2-build/`.
 
 ```text
 2026-09-17a-short-slug/

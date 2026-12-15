@@ -10,9 +10,7 @@ Write the file when its review runs, never before, so a missing file means that 
 
 ## Sections
 
-Frontmatter, then one h2 per round, in the order they ran: Requirements Review,
-Design Review or Build Review. A second round gets its own section, suffixed
-`(round 2)`.
+Frontmatter, then one h2 per round, in the order they ran: Requirements Review, Design Review or Build Review. A second round gets its own section, suffixed `(round 2)`.
 
 Each section opens with one line: the date, the verdict the reviewer gave, and whether the stage is now ready. The Build Review section holds what `<build_reviewer>` writes: its findings in the shape below, which it uses in place of its own, then its checks table, open questions and pre-existing defects. It links the test-coverage file the same session writes, which stays a file of its own.
 
@@ -24,14 +22,12 @@ Then one bullet per departure from the design: what the code does instead, and w
 
 ## A Finding
 
-One h3 per finding, numbered within its stage (Req-1, Des-1, Build-1, so none
-clashes with a decision's D number), carrying its outcome:
+One h3 per finding, numbered within its stage (Req-1, Des-1, Build-1, so none clashes with a decision's D number), carrying its outcome:
 
 ```markdown
 ### Req-2: Prerequisite named as unbuilt is half built [fixed]
 
-Prerequisites says both cycles are open. Commit abc1234 closed the first;
-grep finds only src/engine/edit-engine.ts still importing src/session.
+Prerequisites says both cycles are open. Commit abc1234 closed the first; grep finds only src/engine/edit-engine.ts still importing src/session.
 
 Fixed: Prerequisites now names the one open cycle.
 ```
@@ -43,18 +39,13 @@ Outcome is one of:
 - `[parked]` - only the user can settle it; the last line names the decision in the stage's `decisions.md` it became
 - `[open]` - not yet acted on. A stage does not end with an open finding
 
-Body: one or two sentences stating the finding and its evidence (path and
-line, command output, or quoted text), then the outcome line. Order findings
-as the reviewer ranked them, most serious first.
+Body: one or two sentences stating the finding and its evidence (path and line, command output, or quoted text), then the outcome line. Order findings as the reviewer ranked them, most serious first.
 
-A review that found nothing still gets its section, with the verdict line and
-"No findings."
+A review that found nothing still gets its section, with the verdict line and "No findings."
 
 ## Showing It In The Index
 
-Whether each stage was reviewed must be plain from the spec's `index.md`,
-without opening this file. The index carries a status table directly under its
-title, updated whenever a review runs or a finding changes outcome:
+Whether each stage was reviewed must be plain from the spec's `index.md`, without opening this file. The index carries a status table directly under its title, updated whenever a review runs or a finding changes outcome:
 
 ```markdown
 | Stage        | Reviewed   | Findings                       |
@@ -64,5 +55,4 @@ title, updated whenever a review runs or a finding changes outcome:
 | Build        | no         |                                |
 ```
 
-Every stage gets a row from the moment the spec is created, so a `no` shows
-what is still owed. The index links each review file like any other.
+Every stage gets a row from the moment the spec is created, so a `no` shows what is still owed. The index links each review file like any other.

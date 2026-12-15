@@ -4,7 +4,7 @@ The steps of ../../SKILL.md § Write Requirements. Read first: [requirements-for
 
 An existing requirements file is the source. The user often pastes issue text into it, so read the tracker only on an explicit fetch, or when there is no file and no pasted content. When a file exists but looks thin, say what appears missing and ask before fetching.
 
-1. Where the spec does not exist yet, create it under the spec root, per ../../SKILL.md § Rules: its folder, its stage folders, and `index.md` carrying the review status table, per [../review-notes-format.md](../review-notes-format.md). Where `sdd.work_categories` is set, pick the category too, per [../artifacts-directory.md](../artifacts-directory.md).
+1. Where the spec does not exist yet, create it per [../artifacts-directory.md](../artifacts-directory.md): its folder under the spec root, its stage folders, and `index.md` carrying the review status table, per [../review-notes-format.md](../review-notes-format.md). Where `sdd.work_categories` is set, pick the category too.
 2. Only on an explicit fetch: run `issues.fetch_command` with the issue key substituted, directly, without loading a routing skill.
 3. Write or reshape `1-requirements/requirements.md`. Add nothing the story does not carry.
 4. Write the open decisions and the assumptions into `1-requirements/decisions.md`. Where any decision is open, stop for the user's answers, per Rules.

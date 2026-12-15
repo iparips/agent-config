@@ -1,21 +1,17 @@
 # Implementation Prompt Format
 
-The block handed to a fresh agent that will build the feature. It is
-`3-build/prompt.md` in the spec folder.
+The block handed to a fresh agent that will build the feature. It is `3-build/prompt.md` in the spec folder.
 
 Write it only once every decision in both decisions files is resolved. A fresh session that hits an unmade choice either stops to ask or guesses.
 
 ## Required Structure
 
-A short preamble outside the block, then the pasteable text in a `text` fence.
-The preamble says what the file is for; everything an agent needs sits inside
-the fence.
+A short preamble outside the block, then the pasteable text in a `text` fence. The preamble says what the file is for; everything an agent needs sits inside the fence.
 
 Inside the fence, in this order:
 
 1. What to build, and the folder it is specified in. One sentence.
-2. Reading order: which artefacts to read up front, and which to read
-   immediately before the commit that needs them.
+2. Reading order: which artefacts to read up front, and which to read immediately before the commit that needs them.
 3. A pointer to the repo's own conventions, by file. Never a copy of them.
 4. The claims about code worth verifying before trusting.
 5. The end-to-end check the unit suite cannot make, where the feature has one.
@@ -23,11 +19,7 @@ Inside the fence, in this order:
 
 ## It Points, It Does Not Restate
 
-Cut anything the spec already says. A trap worth warning about is a trap worth
-writing into the design file that owns it, and the reading order already puts
-that file in front of the agent before the commit that needs it. Test: if the
-line were deleted, would the agent still meet it at the right moment? Then it
-belongs in the spec, not the prompt.
+Cut anything the spec already says. A trap worth warning about is a trap worth writing into the design file that owns it, and the reading order already puts that file in front of the agent before the commit that needs it. Test: if the line were deleted, would the agent still meet it at the right moment? Then it belongs in the spec, not the prompt.
 
 The same holds for repo conventions. Name the file that owns them.
 
@@ -36,12 +28,10 @@ The same holds for repo conventions. Name the file that owns them.
 Four things survive the cut, because no artefact in the folder is their home:
 
 - Reading order, including what to defer until the commit that needs it.
-- Which claims about the code to verify rather than trust. A spec written over
-  several sessions asserts things about a codebase that may have moved since.
+- Which claims about the code to verify rather than trust. A spec written over several sessions asserts things about a codebase that may have moved since.
 - The end-to-end check that is a judgement rather than an assertion.
 - That the build runs this skill's Build workflow. Without the skill loaded, the agent builds around a wrong spec and never hands over to its review.
 
 ## Length
 
-Under 40 lines including the preamble. A longer one has started restating the
-spec: find the duplicated content and cut it rather than trimming prose.
+Under 40 lines including the preamble. A longer one has started restating the spec: find the duplicated content and cut it rather than trimming prose.
