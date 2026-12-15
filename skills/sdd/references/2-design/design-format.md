@@ -77,13 +77,23 @@ What stays out:
   in the design is the one that goes stale.
 - Private helpers. They are the builder's to choose, and naming them here
   freezes a decision the design has no reason to make.
-- Anything the change does not introduce. A method added to an existing class
-  belongs here as that one signature, under a block headed with the existing
-  file's path, not as a restatement of the class around it.
+- Anything the change does not introduce. A method added to or changed on an
+  existing class sits inside a stub of that class, holding only the members the
+  change touches, never as a bare signature under a file path. A file can hold
+  more than one type, and the builder should not open it to learn which one
+  gains the method.
+
+```typescript
+// src/report/scope-files.ts
+class ScopeFiles {
+  static isInScope(path: string, config: Config): boolean {} // new
+  static list(root: string, config: Config, onlyPaths: string[] | null = null): string[] {} // gains onlyPaths
+}
+```
 
 Mark a changed signature on an existing type rather than implying it is new. The
-text-generation skill's `(new)` marker covers the types; for a method added to
-an existing class, say so in the heading line above the block.
+text-generation skill's `(new)` marker covers the types; inside a stub, a
+trailing comment on each method says new, or what changed.
 
 ## Logging Section
 

@@ -11,6 +11,7 @@ Read by the reviewer the stage review in SKILL.md starts in a subagent.
 - New interfaces cover every type, method and constructor parameter the change adds, and say where each existing construction site gets the new argument. A construction site nobody named is where the build stalls.
 - The unit-test plan has a heading for every production method the design changes, including an existing method that only gains a parameter, and names the test file each lands in. Check it method by method against the New interfaces section, or its file where that is broken out, not by reading the plan for gaps.
 - Every test helper or fake the plan relies on works in the suite's real environment: its runner, its DOM shim, its mocks. Run a scratch test where that is in doubt.
+- Every method mentioned, in any file, names its class: ScopeFiles.isInScope, never isInScope. Signatures on an existing class sit in a stub of that class, not under a bare file path.
 - Every file:line in the References still points at the code named. A line number that has drifted sends the builder to the wrong site.
 - The build order is stated, in the design or in `tasks.md`, with each commit green on its own.
 - Every doc the change makes stale, such as an architecture page, carries its replacement text in the design.
