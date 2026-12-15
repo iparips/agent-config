@@ -15,3 +15,4 @@ Read by the reviewer that ../../SKILL.md § Review Requirements starts in a suba
 - Every code claim in the References section still holds. Open each path and find each class it names: a path or a name that has moved sends the design somewhere that no longer exists.
 - Every check in the acceptance criteria agrees with what the code does today where it describes today. A check promising a line, a message or a state the code never produces is a requirement written against a guess.
 - The acceptance criteria are the checks a person runs, not the ones a unit test will cover. The design writes the test plan, so a criteria file holding assertions leaves it nothing to do.
+- Every file the stage wrote follows the text-generation skill: its sentence, paragraph and file length, its Formatting section, and its code-mention rules. A cold designer reads every line, so a breach costs every reader after it.

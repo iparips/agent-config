@@ -78,13 +78,13 @@ Read [references/3-build/build-workflow.md](references/3-build/build-workflow.md
 
 Triggers: the end of Write Requirements, "are the requirements ready", "review the requirements".
 
-Checks the requirements against the story and [requirements-format.md](references/1-requirements/requirements-format.md), and the acceptance criteria against [their format](references/1-requirements/acceptance-criteria-format.md). It also checks that the scope leaves no reading open and no decision is blocking. A subagent runs [the checklist](references/1-requirements/review-checklist.md); read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
+Checks the requirements against the story and [requirements-format.md](references/1-requirements/requirements-format.md), and the acceptance criteria against [their format](references/1-requirements/acceptance-criteria-format.md). It also checks that the scope leaves no reading open, no decision is blocking, and every file follows the text-generation skill. A subagent runs [the checklist](references/1-requirements/review-checklist.md); read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
 
 ### Review Design
 
 Triggers: the end of Write Design, "is the design ready to build", "review the design".
 
-Checks that a fresh session could build from the spec files alone: every new interface, construction site, test and build step named, and no decision blocking. A subagent runs [the checklist](references/2-design/review-checklist.md); read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
+Checks that a fresh session could build from the spec files alone: every new interface, construction site, test and build step named, no decision blocking, and every file following the text-generation skill. A subagent runs [the checklist](references/2-design/review-checklist.md); read [references/review-workflow.md](references/review-workflow.md) before the first step, and follow it.
 
 ### Review Build
 

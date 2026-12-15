@@ -17,4 +17,4 @@ Read by the reviewer that ../../SKILL.md § Review Design starts in a subagent.
 - Every doc the change makes stale, such as an architecture page, carries its replacement text in the design.
 - Every file sits in its stage folder, none at the spec's top level but `index.md`.
 - The index lists every file in the spec, and marks `2-design/prompt.md` as spent where the spec has one.
-- Every file is within 120 lines, the text-generation skill's limit.
+- Every file the stage wrote follows the text-generation skill: its sentence, paragraph and file length, its Formatting section, and its code-mention rules. A cold builder reads every line, so a breach costs every reader after it.
