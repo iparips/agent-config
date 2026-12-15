@@ -20,7 +20,7 @@ Rules with more than one home. Each quotes the copies and names the keeper. Path
 
 - SKILL.md:85 and references/3-build/build-workflow.md:11, word for word: "The handover is this session's last act: change nothing in the checkout after it."
 - Title, SKILL.md:85: "`Build Review - searching by date` for a build's review session". build-workflow.md:10: "titled `Build Review - <spec>`". review-prompt-format.md:3: "a fresh session titled `Build Review - <spec>`".
-- Keeper: the Rules bullet. build-workflow.md step 6 says "hand over per Rules" and no more.
+- Keeper: the Rules bullet. build-workflow.md step 6 keeps only what is its own, writing the review prompt where the spec has none (F5), and says "hand over per Rules" for the rest.
 
 ### F16: Three decisions rules each have two or three homes
 

@@ -5,13 +5,13 @@ updated: 2026-12-15
 
 # Findings: Clarity And Length
 
-Undefined terms, readability and lines to cut. Paths are under skills/sdd/, lines at commit a761062.
+Undefined terms, readability and lines to cut. Paths are under skills/sdd/, lines at commit a761062, and decisions-file-format.md at f5a7953.
 
 ## Clear
 
-### F23: decisions-file-format.md is 134 lines
+### F23: decisions-file-format.md is 125 lines
 
-- Evidence: the limit is 120, and this one was not known. The file is hard-wrapped at 80 columns.
+- Evidence: the limit is 120, and this one was not known. Most of the file is hard-wrapped at 80 columns.
 - Fix: unwrap it to one line per paragraph, which also brings it under the limit.
 
 ### F24: Three terms are used before any definition
@@ -39,10 +39,10 @@ Undefined terms, readability and lines to cut. Paths are under skills/sdd/, line
 - Evidence: manage-skill puts Workflows before Rules; SKILL.md:72 and :89 reverse them. The three workflow files are 14, 11 and 11 lines, under manage-skill's 15-line bar for a reference file, though each line is a full paragraph.
 - Fix: swap the two sections, and restate the bar in manage-skill as content, not lines.
 
-### F29: Seven files break the text-generation skill's own limits
+### F29: Ten files break the text-generation skill's own limits
 
-- Evidence: SKILL.md:74, :75 and :85 are bullets of 112, 105 and 139 words, against 100 per paragraph and two sentences per bullet. Line 85 holds the handover order, the title rule, the last-act rule and the build's exception. Hard-wrapped against "One line per paragraph": design-format.md, decisions-file-format.md, 2-design/prompt-format.md, requirements-format.md, acceptance-criteria-format.md, build-prompt-format.md.
-- Fix: split each long bullet into one rule per bullet, and unwrap the six files.
+- Evidence: SKILL.md:74, :75 and :85 are bullets of 112, 105 and 139 words, against 100 per paragraph and two sentences per bullet. Line 85 holds the handover order, the title rule, the last-act rule and the build's exception. Hard-wrapped against "One line per paragraph", in whole or in part: design-format.md, decisions-file-format.md, 2-design/prompt-format.md, requirements-format.md, acceptance-criteria-format.md, build-prompt-format.md, unit-tests-format.md, review-notes-format.md, pr-description-format.md.
+- Fix: split each long bullet into one rule per bullet, and unwrap the nine files.
 
 ## Succinct
 
@@ -58,8 +58,8 @@ Undefined terms, readability and lines to cut. Paths are under skills/sdd/, line
 
 ### F32: Three shared format files open by justifying themselves
 
-- Evidence: acceptance-criteria-format.md:7-9 and :13-16, decisions-file-format.md:7-9, :76 and :129-134, review-notes-format.md:3-5.
-- Fix: cut to the rule, keeping "An empty file is a real answer" at decisions-file-format.md:133.
+- Evidence: acceptance-criteria-format.md:7-9 and :13-16, decisions-file-format.md:7-9, :76 and :120-125, review-notes-format.md:3-5.
+- Fix: cut to the rule, keeping "An empty file is a real answer" at decisions-file-format.md:124.
 
 ### F33: Dependencies and Glossary restate Preflight and Rules
 

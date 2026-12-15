@@ -9,15 +9,15 @@ Gaps, contradictions and dead ends from the two runs in [5-walkthrough.md](5-wal
 
 ### F1: An open non-blocking decision has three fates
 
-- Where: SKILL.md:84, references/decisions-file-format.md:58 and :64, references/1-requirements/review-checklist.md:9, references/2-design/prompt-format.md:25-27 and :36, references/3-build/build-prompt-format.md:13
+- Where: SKILL.md:84, references/decisions-file-format.md:58 and :64, references/1-requirements/review-checklist.md:9, references/2-design/review-checklist.md:9, references/2-design/prompt-format.md:25-27, :36 and :47-48, references/3-build/build-prompt-format.md:13, references/3-build/build-workflow.md:7
 - Evidence: Rules say "A non-blocking decision left unanswered takes the recommendation, recorded as taken by default", so none stays open past the stage's stop. The requirements checklist says "An open non-blocking decision is fine, since the design closes it", and the design prompt hands the agent "the open one whose answer shapes the design most". The build prompt says "Non-blocking decisions are fine to hand over".
-- Fix: keep the Rules version, so no decision leaves its stage open, and drop the open half of the three other files.
+- Fix: per D1, an unanswered non-blocking decision stays open while the user talks the decisions through and takes its recommendation when they say to go on. Rules and decisions-file-format.md say so, and the open half comes out of both checklists and both prompt formats. A non-blocking decision raised during the build is written to the decisions file, takes its recommendation, and is flagged in the build's closing report: D5.
 
 ### F2: The build's commits break the global git rule, and the review's fixes have no rule
 
 - Where: references/3-build/build-workflow.md:6, SKILL.md:117-125, AGENTS.global.md Git section
 - Evidence: the build makes "one commit per step". The global rule says "the sdd skill commits a finished spec folder, and nothing else". Review A Stage fixes code and writes `review.md`, the test coverage and the index, and no step says to commit any of it or leave it.
-- Fix: widen the global exception to the build's commits, and add one step to Review A Stage saying what a build review commits.
+- Fix: per D2, widen the global exception to the build's commits and the review session's, and add one step to Review A Stage committing its fixes and spec files.
 
 ### F3: The requirements checklist asks for the Out of Scope the format forbids
 
@@ -41,7 +41,7 @@ Gaps, contradictions and dead ends from the two runs in [5-walkthrough.md](5-wal
 
 - Where: SKILL.md:6-7, :10-11, :131, :141
 - Evidence: "write a design prompt" and "hand this to a design session" are in the description and under no workflow; line 131 says Write Requirements owns the design prompt, whose Triggers omit both. "PR overview" is under Write PR Description and not in the description. "MUST load before writing any of the five" follows a list of six.
-- Fix: add the two triggers to Write Requirements as entering at step 8, add "PR overview" to the description, and drop the count.
+- Fix: add the two triggers to Write Requirements as entering at step 8 and writing the prompt whatever the feature's size, add "PR overview" to the description, and drop the count.
 
 ### F7: No step writes index.md
 

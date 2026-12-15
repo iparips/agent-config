@@ -49,7 +49,7 @@ No loop and no dead end: every handover names a prompt an earlier step wrote, an
 
 - Every relative link in SKILL.md and references/ resolves. The two `<url>` targets in pr-description-format.md are template text.
 - Every plain-text "SKILL.md § X" pointer names a section that exists.
-- File length: all within 120 lines but SKILL.md at 143, already known, and decisions-file-format.md at 134: F23.
+- File length: all within 120 lines but SKILL.md at 143, already known, and decisions-file-format.md at 125: F23.
 - Skill Input names: code_guidelines and unit_test_guidelines match the AGENTS.global.md rows; work_dir and sdd.work_lifecycle_stages match this repo's AGENTS.md.
 - The build_reviewer default uses the "skill § Workflow" form AGENTS.global.md defines, and code-review has a workflow of that exact name.
 - The default build reviewer takes spec_folder, review_file with a heading, and author's notes, and writes test-coverage.md beside review_file, as Review A Stage and the artefact tree assume.

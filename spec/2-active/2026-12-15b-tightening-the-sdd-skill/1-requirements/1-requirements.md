@@ -16,12 +16,12 @@ The sdd skill grew by one change at a time: stage folders, handovers, then one r
 - Give each duplicated rule one home and point the rest at it: F14 to F22.
 - Define the terms used before their definition, and bring every file within the text-generation skill's limits: F23 to F29.
 - Cut the lines an Opus-class agent would act the same without: F30 to F34.
-- Let the model trim the route. Requirements are always written. After them, the model sizes the feature and suggests skipping any later stage or document that would add nothing, in one line with its reason, then waits for a yes. A build that hits a decision the requirements did not settle stops and writes the design it skipped.
+- Move the spec layout rules out of SKILL.md into artifacts-directory.md, so SKILL.md comes within the file limit: D6.
 
 ## Out of Scope
 
-- The spec-layout move out of SKILL.md, which already answers its 143 lines.
-- The review-noise work in [making stage reviews pay](../../../1-upcoming/2026-12-15-making-stage-reviews-pay/1-index.md). F3 and F4 overlap its recommendations; settle them there or here, not both.
+- The review-noise work in [making stage reviews pay](../../../1-upcoming/2026-12-15-making-stage-reviews-pay/1-index.md). F4's four sentences are added here, and that spec may later turn two into tables.
+- Letting the model skip stages on a small feature, which is [trimming the sdd route](../../2026-12-15c-trimming-the-sdd-route/index.md). It is built after this spec, since both rewrite the same files.
 
 ## References
 
@@ -29,6 +29,9 @@ The sdd skill grew by one change at a time: stage folders, handovers, then one r
 
 - [2-findings-works.md](2-findings-works.md) - open first: the findings that change behaviour
 - [5-walkthrough.md](5-walkthrough.md) - open when checking a fix against the run it belongs to
-- skills/sdd/SKILL.md and skills/sdd/references/ - the files every finding cites, by line at commit a761062
+- [7-decisions.md](7-decisions.md) - open before F1, F2, F4, F17, F18 or F27: the user's answers, and D5 and D6 from the review
+- skills/sdd/SKILL.md and skills/sdd/references/ - the files every finding cites, by line at commit a761062, and decisions-file-format.md at f5a7953
 - skills/code-review/references/self-review-template.md - open when touching F2, F9 or F11: the default build reviewer's contract
 - AGENTS.global.md - open when touching F2 or F9: the Git and Skill Inputs sections
+- skills/manage-skill/SKILL.md - open when touching F28: the canonical section order and the 15-line bar for a reference file
+- [8-review.md](8-review.md) - open when a finding's fix reads oddly: the requirements review changed five of them
