@@ -24,7 +24,8 @@ The sdd skill runs every feature through requirements, design, build and three r
 
 ### Task
 
-- [2-decisions.md](2-decisions.md) - open when asking why the build's review is never skipped
+- [2-acceptance-criteria.md](2-acceptance-criteria.md) - open when checking the built skill by hand
+- [3-decisions.md](3-decisions.md) - open when asking why the build's review is never skipped
 - skills/sdd/references/1-requirements/workflow.md - step 6 sizes the feature today, and is where the suggestion goes
 - skills/sdd/references/3-build/build-workflow.md - steps 2 and 5 assume a design: its build order and departures from it
 - skills/code-review/references/self-review-template.md - the Design delta check compares the code against a design doc
