@@ -2,8 +2,6 @@
 
 The block that starts a build's review session: `3-build/review-prompt.md` in the spec folder. The build's handover passes it to a fresh session titled `Build Review - <spec>`, per ../../SKILL.md § Rules.
 
-The session that writes the build prompt writes this one beside it: the design session at a complex feature's handover, or a simple feature's own session once its build is green. Writing it before the build starts keeps the builder's reading of its own work out of it: the builder only starts it.
-
 It is not [../review-prompt.md](../review-prompt.md). That one briefs a read-only subagent whose findings go back to the author to fix. The review session is reader and fixer at once: it judges the findings, fixes the real ones, records them and reports to the user.
 
 ## Required Structure

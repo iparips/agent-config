@@ -22,9 +22,7 @@ Inside the fence, in this order:
 
 1. Which spec to design, by folder path, and that this is design only. Say it
    writes no production code and changes nothing under the source tree.
-2. Reading order over the spec's own files, and which decisions are settled
-   versus open. A settled decision is implemented, not reopened; an open one is
-   the agent's to close in the design.
+2. Reading order over the spec's own files. Every requirements decision is settled by the handover: the design implements it, and does not reopen it.
 3. The change in a sentence or two, so the agent starts oriented rather than
    inferring it from the requirements.
 4. To load this skill and run its Write Design workflow, which also ends the
@@ -33,8 +31,7 @@ Inside the fence, in this order:
    repo, so the agent drops them rather than inventing content to fill them.
 5. The claims about code worth verifying before trusting, with the date they
    were read.
-6. The decision with teeth: the open one whose answer shapes the design most,
-   and what the design has to say about it either way.
+6. The decision with teeth: the answer that shapes the design most, and what the design has to do about it.
 7. What is in scope but secondary, where the spec has such a part.
 8. Where to plan the unit tests against, by existing test file.
 9. The instruction to report and fix a wrong spec rather than design around it.
@@ -44,8 +41,6 @@ Inside the fence, in this order:
 The same test as the implementation prompt: cut anything the spec already says,
 and keep only what no artefact in the folder is the home for.
 
-- Which decisions are the agent's to close, and which are closed. The decisions
-  file marks a decision open, but not whose turn it is.
 - Which spec claims about code to verify rather than trust, and when they were
   read.
 - Which sections of design-format.md do not apply in this repo. No other

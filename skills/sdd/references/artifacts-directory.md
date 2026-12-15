@@ -23,11 +23,10 @@ Numbered per the text-generation skill's Numbering rules, in the order ../SKILL.
 2026-09-17a-short-slug/
 ├── index.md                      # Links every file; review status table
 ├── 1-requirements/
-│   ├── 1-prompt.md               # Only where requirements were handed to a session
-│   ├── 2-requirements.md
-│   ├── 3-acceptance-criteria.md
-│   ├── 4-decisions.md            # D1, D2, ...
-│   └── 5-review.md
+│   ├── 1-requirements.md
+│   ├── 2-acceptance-criteria.md
+│   ├── 3-decisions.md            # D1, D2, ...
+│   └── 4-review.md
 ├── 2-design/
 │   ├── 1-prompt.md               # Complex features only
 │   ├── 2-design.md

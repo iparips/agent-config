@@ -55,13 +55,14 @@ Recommend its own section: the record should say when a retarget happened.
 State is one of:
 
 - `[open, blocking]` - work cannot start, or starts in the wrong direction
-- `[open]` - wants an answer, but the build proceeds without it
+- `[open]` - wants an answer, but the work can proceed on its recommendation
 - `[resolved YYYY-MM-DD]` - answered, with the answer in the body. The date is the day it was answered, and is never left off: a bare `[resolved]` says nothing of when, and a date written only in the body is missed by a reader scanning the headings
 
-Mark blocking only where a wrong guess means rework. A decision a builder can
-defer is open, not blocking.
+Mark blocking only where a wrong guess means rework. A decision whose recommendation can stand unanswered is open, not blocking.
 
-Close every open decision with a one-line recommendation. An open decision the user leaves unanswered resolves to it, with "Taken by default" in place of who made it.
+Close every open decision with a one-line recommendation. A non-blocking decision the user has not answered stays open while they talk the decisions through. When they say to go on to the stage's review, it resolves to its recommendation, with "Taken by default" in place of who made it. No decision leaves its stage open.
+
+A build has no stop to wait at. A non-blocking decision raised during one takes its recommendation at once, and the build's report flags it.
 
 A resolved decision stays in the file. Add the answer and who made it as the
 first line of the body, leaving the options table beneath:

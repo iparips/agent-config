@@ -13,7 +13,7 @@ Same shape as the test-coverage artefact `<build_reviewer>` writes, minus the `[
 - Inline in the design doc: `### ClassName.methodName`, since the plan is itself
   a `##` section.
 - In a broken-out file: `## ClassName`, then `### methodName` under it.
-- Under each method, in order: a pseudocode block, then a test outline.
+- Under each method, in order: a line naming the test file its tests land in, a pseudocode block, then a test outline.
 
 Pseudocode is the logic the tests assert against, taken from the design, not copied
 code. Keep it to the branches and calls that matter.

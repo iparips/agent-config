@@ -9,7 +9,7 @@ In this order; drop a section only if it genuinely has no content for the story.
 3. Behaviour sequence: one mermaid sequence diagram (see below).
 4. New interfaces: the signature of every class, type and constant the change
    introduces (see below). Drop it only where the change adds none.
-5. Other supporting sections (exception change, helper extraction) as needed.
+5. Other supporting sections as needed: an exception change, a helper extraction, and the replacement text for every doc the change makes stale, such as an architecture page.
 6. Logging: prioritised table of log points (see below).
 7. Unit tests: per [unit-tests-format.md](unit-tests-format.md), which
    also owns when it moves to its own file. Named for its level, since the
@@ -82,6 +82,7 @@ What stays out:
   change touches, never as a bare signature under a file path. A file can hold
   more than one type, and the builder should not open it to learn which one
   gains the method.
+- Where a constructor gains a parameter, every existing construction site, listed under the stub with where its new argument comes from.
 
 ```typescript
 // src/report/scope-files.ts

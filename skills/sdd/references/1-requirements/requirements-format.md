@@ -65,8 +65,8 @@ Cut, however on-topic they look:
 - Adjacent-hop designs: keep the one pinning a contract this story must match,
   drop the rest.
 - Second entries into the same document set: one link in is enough.
-- Background investigations and error-rate baselines, unless a scenario
-  compares against them.
+- Background investigations and error-rate baselines, unless an acceptance
+  check compares against them.
 - Anything whose brief hedges: "open for context" is not a reference.
 
 ## Link Form

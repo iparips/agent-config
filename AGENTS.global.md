@@ -17,8 +17,7 @@
 - Leave finished work in the working tree and say what is ready to commit.
 - Never push, force-push, or merge without being asked.
 - Do not use git worktrees unless asked. Work in the checkout.
-- One standing exception: the sdd skill commits a finished spec folder, and
-  nothing else, before handing a stage to the next session.
+- One standing exception: the sdd skill commits without my asking, at three points and no others. A stage's handover commits the finished spec folder, and nothing else. A build commits each step of its design. A build's review session commits its fixes and the spec files it wrote.
 - No session links in commit messages or PR descriptions. A Claude-Session URL
   is a link into my account that outlives the session and means nothing to
   anyone reading the history. A Co-Authored-By line is fine.

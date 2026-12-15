@@ -8,10 +8,7 @@ whole, so it needs an unambiguous boundary; and the index tells a reader what
 the folder holds, where this tells an agent what to do. One file, two audiences,
 serves neither.
 
-Write it only once neither decisions file carries a blocking decision. A fresh
-session that hits an unmade choice either stops to ask or guesses, and a guess
-is the rework the marker exists to prevent. Non-blocking decisions are fine to
-hand over: name them in the fence so the agent knows they are deliberate.
+Write it only once every decision in both decisions files is resolved. A fresh session that hits an unmade choice either stops to ask or guesses.
 
 ## Required Structure
 
