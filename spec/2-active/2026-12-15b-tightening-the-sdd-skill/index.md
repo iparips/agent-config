@@ -23,12 +23,13 @@ Not ready. Both paper runs reach the end, but three faults make an agent guess o
 
 ## Files
 
-- [1-requirements/1-requirements.md](1-requirements/1-requirements.md) - why the skill changes and what is in scope
+- [1-requirements/1-requirements.md](1-requirements/1-requirements.md) - why the skill changes and what is in scope, including the model suggesting which stages to skip
 - [1-requirements/2-findings-works.md](1-requirements/2-findings-works.md) - F1 to F13: gaps, contradictions and dead ends the two runs hit
 - [1-requirements/3-findings-duplication.md](1-requirements/3-findings-duplication.md) - F14 to F22: rules with two homes, both quoted, and which keeps it
 - [1-requirements/4-findings-clarity.md](1-requirements/4-findings-clarity.md) - F23 to F34: undefined terms, readability, and lines to cut
 - [1-requirements/5-walkthrough.md](1-requirements/5-walkthrough.md) - the simple and complex runs step by step, and the checks that passed
+- [1-requirements/6-decisions.md](1-requirements/6-decisions.md) - D5 open; D1 to D4 resolved; one assumption
 
 ## Not Written Yet
 
-No decisions file and no acceptance criteria: this spec holds the review only. `2-design/` and `3-build/` are empty.
+No acceptance criteria: this spec holds the review and its decisions. `2-design/` and `3-build/` are empty.

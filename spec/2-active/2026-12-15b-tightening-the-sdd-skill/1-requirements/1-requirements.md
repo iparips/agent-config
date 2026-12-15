@@ -16,6 +16,7 @@ The sdd skill grew by one change at a time: stage folders, handovers, then one r
 - Give each duplicated rule one home and point the rest at it: F14 to F22.
 - Define the terms used before their definition, and bring every file within the text-generation skill's limits: F23 to F29.
 - Cut the lines an Opus-class agent would act the same without: F30 to F34.
+- Let the model trim the route. Requirements are always written. After them, the model sizes the feature and suggests skipping any later stage or document that would add nothing, in one line with its reason, then waits for a yes. A build that hits a decision the requirements did not settle stops and writes the design it skipped.
 
 ## Out of Scope
 
