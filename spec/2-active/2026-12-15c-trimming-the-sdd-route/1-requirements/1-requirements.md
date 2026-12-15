@@ -11,8 +11,9 @@ The sdd skill runs every feature through requirements, design, build and three r
 
 ## In Scope
 
-- Requirements are always written.
-- After them, the model sizes the feature and suggests skipping any later stage or document that would add nothing: the design and its stage review, and perhaps the acceptance criteria, which hang on [D2](3-decisions.md). One line naming what to skip and why, then it waits for a yes.
+- Requirements and their acceptance criteria are always written.
+- After the acceptance criteria, at sizing and before the requirements review, the model suggests skipping the design and its stage review where they would add nothing. One line naming what to skip and why, then it waits for a yes.
+- That wait is one more stop the requirements stage is allowed, and SKILL.md's stop rule names it.
 - The build's review always runs. The model never suggests skipping it.
 - The model suggests and the user decides. Nothing is skipped on the model's judgement alone.
 - A build that hits a decision the requirements did not settle, or spreads past one package, stops and writes the design it skipped.
@@ -25,8 +26,8 @@ The sdd skill runs every feature through requirements, design, build and three r
 ### Task
 
 - [2-acceptance-criteria.md](2-acceptance-criteria.md) - open when checking the built skill by hand
-- [3-decisions.md](3-decisions.md) - open when asking why the build's review is never skipped
-- skills/sdd/references/1-requirements/workflow.md - step 5 writes the acceptance criteria and step 6 sizes the feature; where the suggestion goes is D2
+- [3-decisions.md](3-decisions.md) - open when asking why the build's review is never skipped, or why the acceptance criteria are always written
+- skills/sdd/references/1-requirements/workflow.md - step 6 sizes the feature today, and is where the suggestion goes
 - skills/sdd/references/3-build/build-workflow.md - the opening paragraph and steps 2, 3 and 5 assume a design: reading it, its build order, fixing its files, and departures from it
 - skills/code-review/references/self-review-template.md - assumes a design doc in four places: the opening line, coverage against its test plan, the Design delta check, and the findings-only rules
 - skills/code-review/SKILL.md - Self-Review step 5 and its closing rules treat the design doc as the spec

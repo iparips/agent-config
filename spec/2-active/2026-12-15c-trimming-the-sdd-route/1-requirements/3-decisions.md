@@ -7,24 +7,6 @@ updated: 2026-12-15
 
 ## Decisions
 
-### D2: Does the model suggest skipping before the acceptance criteria are written, or after the requirements review? [open, blocking]
-
-Today the requirements stage writes the acceptance criteria (step 5 of its workflow), then sizes the feature (step 6), then runs its review (step 7). The skip suggestion goes at sizing, so by then the acceptance criteria already exist and there is nothing left to skip. The skill also allows one stop per stage for decisions, plus one for findings the review parks, and the suggestion's wait for a yes is a stop of its own.
-
-Scenario: you ask for a "fix this diagram" trigger in the mermaid skill's description.
-
-- Suggest after the review: the model writes requirements and acceptance criteria, the review reads both, then the model says "Skip the design: one line in one skill" and waits. You answer once, about a spec already checked.
-- Suggest before the acceptance criteria: the model writes the requirements, says "Skip the design and the acceptance criteria: one line in one skill" and waits. Once you say yes, the review reads the requirements alone.
-
-| Option                              | Cost                                                                          |
-|-------------------------------------|-------------------------------------------------------------------------------|
-| After the review                    | The acceptance criteria are always written, a few lines on a small feature    |
-| Before the acceptance criteria      | The size is judged on requirements no reviewer has read, and may be wrong     |
-
-Blocks the requirements-stage half of the design. The build changes do not depend on it.
-
-Recommend after the review: a small feature's criteria cost a few lines, and the review is what catches a wrong size before you are asked to agree to it.
-
 ### D1: On a small feature, may the model suggest skipping the build's review too? [resolved 2026-12-15]
 
 No, the build's review always runs. The user, taking the recommendation: a wrong "small" call costs most in code, and the review is the only step that would catch it.
@@ -44,6 +26,22 @@ Scenario: you ask for a "fix this diagram" trigger in the mermaid skill's descri
 | Review can be skipped | A model that misjudges size ships code no fresh reader saw   |
 
 The rest of the build does not depend on it.
+
+### D2: Does the model suggest skipping before the acceptance criteria are written, or after the requirements review? [resolved 2026-12-15]
+
+At sizing, straight after the acceptance criteria, which are always written. The user: suggest skipping the design after the acceptance criteria, and always write them.
+
+Today the requirements stage writes the acceptance criteria (step 5 of its workflow), then sizes the feature (step 6), then runs its review (step 7). The skip suggestion goes at sizing, so by then the acceptance criteria already exist and there is nothing left to skip. The skill also allows one stop per stage for decisions, plus one for findings the review parks, and the suggestion's wait for a yes is a stop of its own.
+
+Scenario: you ask for a "fix this diagram" trigger in the mermaid skill's description.
+
+- Suggest after the review: the model writes requirements and acceptance criteria, the review reads both, then the model says "Skip the design: one line in one skill" and waits. You answer once, about a spec already checked.
+- Suggest before the acceptance criteria: the model writes the requirements, says "Skip the design and the acceptance criteria: one line in one skill" and waits. Once you say yes, the review reads the requirements alone.
+
+| Option                              | Cost                                                                          |
+|-------------------------------------|-------------------------------------------------------------------------------|
+| After the review                    | The acceptance criteria are always written, a few lines on a small feature    |
+| Before the acceptance criteria      | The size is judged on requirements no reviewer has read, and may be wrong     |
 
 ## Assumptions
 

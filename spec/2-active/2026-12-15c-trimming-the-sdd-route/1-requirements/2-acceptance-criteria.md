@@ -18,7 +18,7 @@ Each check is a judgement of how a fresh session behaves, which no unit suite ca
 ```gherkin
 Given a fresh session and the small request
 When  the user asks it to spec the change
-Then  it writes the requirements first
+Then  it writes the requirements and the acceptance criteria first
 And   it suggests skipping the design in one line that names the reason
 And   it waits for the user's answer before doing anything else
 ```

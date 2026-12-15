@@ -7,7 +7,7 @@ updated: 2026-12-15
 
 ## Requirements Review
 
-2026-12-15. The reviewer said not ready. Not ready until D2 is answered.
+2026-12-15. The reviewer said not ready. Ready: the user answered D2 the same day.
 
 ### Req-1: The criteria's small request is already done [fixed]
 
@@ -19,7 +19,7 @@ Fixed: the request is now a "fix this diagram" trigger in the mermaid skill's de
 
 In Scope lets the model suggest skipping the acceptance criteria at sizing, but skills/sdd/references/1-requirements/workflow.md step 5 writes them before step 6 sizes the feature.
 
-Parked: D2.
+Parked: D2, answered: the acceptance criteria are always written, so only the design is offered for skipping.
 
 ### Req-3: References under-name what assumes a design [fixed]
 
@@ -31,7 +31,7 @@ Fixed: References name each, and In Scope says the build review takes the requir
 
 SKILL.md Rules allow one decisions stop per stage plus one for parked findings. In Scope adds a wait without saying where it sits against the requirements review.
 
-Parked: D2, which settles where the stop goes.
+Parked: D2, answered: the stop comes at sizing, before the review, and In Scope names the stop rule's change.
 
 ### Req-5: Criterion 4 assumes a skill counts as a package [fixed]
 
