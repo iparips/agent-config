@@ -1,8 +1,6 @@
 # Unit Tests Format
 
 The design doc's unit tests. One entry per production method the design changes.
-The checks a person runs by hand live in `1-requirements/acceptance-criteria.md`, per
-[../1-requirements/acceptance-criteria-format.md](../1-requirements/acceptance-criteria-format.md).
 
 Same shape as the test-coverage artefact `<build_reviewer>` writes, minus the `[y]`
 `[n]` `[i]` coverage markers. There is no code yet to mark.
@@ -46,13 +44,13 @@ price calculator fails
 
 Inline under the design doc's `## Unit tests` heading is the default.
 
-When the test plan would push the design doc past 120 lines, write it to
+When the test plan would push the design doc past the text-generation skill's file limit, write it to
 `2-design/unit-tests.md` instead, leaving one pointer line under the
 design doc's heading. Do this while authoring the design; it needs no ask.
 
 Once broken out, it stays broken out. Do not fold it back when the design shrinks.
 
-If that file later passes 120 lines itself, split it into a `2-design/unit-tests/` folder with
+If that file later passes the limit itself, split it into a `2-design/unit-tests/` folder with
 numbered sub-files, one per class, per the text-generation skill's Splitting Convention.
 The folder is named unit-tests, never test-coverage: coverage
 is what the build review judges after the code exists, and this artefact is the

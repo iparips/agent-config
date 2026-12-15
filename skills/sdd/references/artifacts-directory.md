@@ -48,7 +48,7 @@ All three stage folders exist from the moment the spec is made, or the requireme
 
 ## A Split File
 
-A file past the text-generation skill's limit splits per its Splitting Convention, as `unit-tests/` has here. The design is the exception ../SKILL.md § Rules names:
+A file past the text-generation skill's limit splits per its Splitting Convention, as `unit-tests/` has here. An artefact named after its own stage is the one exception, the design in the design stage or the requirements in the requirements stage:
 
 ```text
 2-design/
@@ -65,7 +65,7 @@ A file past the text-generation skill's limit splits per its Splitting Conventio
     └── 3-changed-methods.md
 ```
 
-The design split above has no `design/` folder: a folder named after its own stage repeats it. Its topic files sit in the stage folder in the design's place, and the files after them renumber. The requirements split the same way in `1-requirements/`. Monitoring notes get their own file in the build stage rather than bloating the design doc.
+Such an artefact never becomes a folder repeating its stage's name, as `2-design/design/` would, nor several `design-<topic>.md` files side by side. Its topic files sit in the stage folder itself, in the artefact's place: the first keeps the artefact's name, holds what the unsplit file opened with and links the rest, and the stage's later files renumber after them. Monitoring notes get their own file in the build stage rather than bloating the design doc.
 
 ## Sub-specs
 

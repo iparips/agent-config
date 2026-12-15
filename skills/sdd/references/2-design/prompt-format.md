@@ -38,8 +38,7 @@ Inside the fence, in this order:
 
 ## What Only This Prompt Can Say
 
-The same test as the implementation prompt: cut anything the spec already says,
-and keep only what no artefact in the folder is the home for.
+The test in [../3-build/build-prompt-format.md](../3-build/build-prompt-format.md) § It Points, It Does Not Restate holds here too. What survives it:
 
 - Which spec claims about code to verify rather than trust, and when they were
   read.

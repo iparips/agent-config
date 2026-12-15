@@ -1,6 +1,6 @@
 # Review Prompt
 
-The prompt the requirements and design reviews hand their reviewer subagent. A build's review runs in a session of its own, started per [3-build/review-prompt-format.md](3-build/review-prompt-format.md). Substitute the four placeholders and pass the block unchanged: add nothing, since anything the author adds is their own reading of the spec, which is what the reviewer exists to be free of.
+The prompt the requirements and design reviews hand their reviewer subagent. Substitute the four placeholders and pass the block unchanged: add nothing, since anything the author adds is their own reading of the spec, which is what the reviewer exists to be free of.
 
 - `<stage>` - the stage's folder under this skill's references/, which holds its checklist: `1-requirements` or `2-design`, whatever the spec's own stage folder is numbered
 - `<sdd_dir>` - the absolute path of this skill's directory, the one holding SKILL.md

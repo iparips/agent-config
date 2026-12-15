@@ -11,9 +11,7 @@ In this order; drop a section only if it genuinely has no content for the story.
    introduces (see below). Drop it only where the change adds none.
 5. Other supporting sections as needed: an exception change, a helper extraction, and the replacement text for every doc the change makes stale, such as an architecture page.
 6. Logging: prioritised table of log points (see below).
-7. Unit tests: per [unit-tests-format.md](unit-tests-format.md), which
-   also owns when it moves to its own file. Named for its level, since the
-   checks a person runs by hand live in `1-requirements/acceptance-criteria.md`.
+7. Unit tests: per [unit-tests-format.md](unit-tests-format.md), which also owns when it moves to its own file.
 8. Build order: the commits in order, each leaving the suite green on its own. Move it to `2-design/tasks.md` where it would push the doc past the file limit.
 9. Out of scope: bulleted list of things explicitly deferred. A choice the
    design leaves open is not out of scope: it is an open decision, and belongs
@@ -24,14 +22,13 @@ In this order; drop a section only if it genuinely has no content for the story.
 
 Header: `Concern | Today | New`. One row per dimension that changes; cover at
 minimum the outcome, log level, metric, report entries, side effects, and return
-type if it changes. Pad cells so columns align in the source.
+type if it changes.
 
 ## Behaviour Sequence Diagram
 
 One combined sequence diagram under a single H2 heading, never separate as-is
 and to-be diagrams: an outer `alt` carries both, today's behaviour and the
-proposed. Load the mermaid skill before drawing; it owns every styling and
-syntax rule.
+proposed.
 
 Participants:
 
