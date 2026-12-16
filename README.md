@@ -16,7 +16,7 @@ truth; `install` symlinks its contents into each harness.
   is self-documenting: its header block is what `--help` prints.
 - `AGENTS.md` - repo conventions for an agent working here. `CLAUDE.md` links
   to it, since Claude Code reads that name.
-- `spec` - one folder per change, sliced by state into `1-upcoming`,
+- `spec` - one folder per change, sliced by state into `1-ideas`,
   `2-active` and `3-archived`. A spec folder is named for the date work started,
   in every stage, so moving one between stages never renames it.
 - `backup` - stages, commits, and pushes any changed tracked files.

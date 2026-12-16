@@ -20,7 +20,7 @@ The sdd skill grew by one change at a time: stage folders, handovers, then one r
 
 ## Out of Scope
 
-- The review-noise work in [making stage reviews pay](../../../1-upcoming/2026-12-15-making-stage-reviews-pay/1-index.md). F4's four sentences are added here, and that spec may later turn two into tables.
+- The review-noise work in [making stage reviews pay](../../../1-ideas/2026-12-15-idea-making-stage-reviews-pay/1-index.md). F4's four sentences are added here, and that spec may later turn two into tables.
 - Letting the model skip stages on a small feature, which is [trimming the sdd route](../../2026-12-15c-trimming-the-sdd-route/index.md). It is built after this spec, since both rewrite the same files.
 
 ## References

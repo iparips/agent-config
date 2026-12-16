@@ -17,7 +17,7 @@ So a repo cannot tell the skill where its specs live, what lifecycle folders it
 slices them into, or whether it has categories at all. Both of the projects in
 front of us disagree with what the skill assumes.
 
-- This repo and obsidian-tyto slice by state into 1-upcoming, 2-active and
+- This repo and obsidian-tyto slice by state into 1-ideas, 2-active and
   3-archived, with changes sitting directly under a state folder. The skill
   knows nothing about state folders.
 - The notes vault slices by category into Changes, Investigations, Reviews and

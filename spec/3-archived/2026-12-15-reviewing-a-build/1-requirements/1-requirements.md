@@ -49,4 +49,4 @@ Some of the rules are the repo's, not the user's. Which gate runs, what counts a
 
 ### Project
 
-- [making-stage-reviews-pay](../../../1-upcoming/2026-12-15-making-stage-reviews-pay/1-index.md) - open when a change here could pre-empt one of its recommendations
+- [making-stage-reviews-pay](../../../1-ideas/2026-12-15-idea-making-stage-reviews-pay/1-index.md) - open when a change here could pre-empt one of its recommendations

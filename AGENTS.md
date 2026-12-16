@@ -17,7 +17,7 @@ Values a skill resolves rather than hardcodes. A row here beats the same row in 
 | Skill | Variable                  | Value                            |
 | ----- | ------------------------- | -------------------------------- |
 | sdd   | work_dir                  | spec                             |
-| sdd   | sdd.work_lifecycle_stages | 1-upcoming, 2-active, 3-archived |
+| sdd   | sdd.work_lifecycle_stages | 1-ideas, 2-active, 3-archived    |
 
 No categories row, so a spec folder sits directly under a stage. A folder is named for the date work started and keeps that name through every stage, so moving one is a move rather than a rename.
 

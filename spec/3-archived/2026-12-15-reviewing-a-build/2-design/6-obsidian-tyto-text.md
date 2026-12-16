@@ -15,7 +15,7 @@ The table at lines 35 to 38, replaced whole so the columns stay padded:
 | Skill       | Variable                  | Value                                                  |
 | ----------- | ------------------------- | ------------------------------------------------------ |
 | sdd         | work_dir                  | docs/spec                                              |
-| sdd         | sdd.work_lifecycle_stages | 1-upcoming, 2-active, 3-archived                       |
+| sdd         | sdd.work_lifecycle_stages | 1-ideas, 2-active, 3-archived                       |
 | code-review | code-review.review_rules  | AGENTS.md § No Suppression Without The User's Decision |
 ```
 
