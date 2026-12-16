@@ -33,9 +33,9 @@ After the findings:
 
 ## Test coverage
 
-review_file is not the place for coverage. Write it as a file of its own beside review_file, `test-coverage.md`, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
+review_file is not the place for coverage. Write it as a file of its own beside review_file, `review-test-coverage.md`, following the `3-tests.md` spec in [report-template.md](report-template.md) exactly: the affected-class flowchart, one heading per affected production class and changed method, a pseudocode block per method with `[y]` `[n]` `[i]` markers on every branch, the tests that exercise it, and a Gaps callout. That spec owns the shape, including when to split into a folder; do not restate it here.
 
-Its number follows the text-generation skill's Numbering rules for the folder it lands in. When it splits, the folder is `test-coverage/`, and numbering starts on the files inside it.
+Its number follows the text-generation skill's Numbering rules for the folder it lands in. When it splits, the folder is `review-test-coverage/`, and numbering starts on the files inside it.
 
 Two deltas for the self-review case:
 

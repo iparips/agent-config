@@ -42,4 +42,4 @@ When the test plan would push the design doc past the text-generation skill's fi
 
 Once broken out, it stays broken out. Do not fold it back when the design shrinks.
 
-If that file later passes the limit itself, split it into a `2-design/unit-tests/` folder with numbered sub-files, one per class, per the text-generation skill's Splitting Convention. The folder is named unit-tests, never test-coverage: coverage is what the build review judges after the code exists, and this artefact is the plan written before it.
+If that file later passes the limit itself, split it into a `2-design/unit-tests/` folder with numbered sub-files, one per class, per the text-generation skill's Splitting Convention. The folder is named unit-tests, never review-test-coverage: coverage is what the build review judges after the code exists, and this artefact is the plan written before it.

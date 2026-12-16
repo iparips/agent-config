@@ -4,30 +4,15 @@ One file per stage, recording what that stage's review found and what became of 
 
 ## Location
 
-`review.md` in the stage folder it reviews: `1-requirements/review.md`, `2-design/review.md`, `3-build/review.md`. The build's review session writes its findings here too, and the builder its Handoff to Review. No review writes a findings file of its own.
+`review.md` in the stage folder it reviews: `1-requirements/review.md`, `2-design/review.md`, `3-build/review.md`. The build's review session writes its findings here too. No review writes a findings file of its own.
 
-Write the file when its review runs, never before, so a missing file means that stage was never reviewed. The Handoff to Review is the one exception: the builder writes it at handover, so a `3-build/review.md` holding only the Handoff to Review means the review is still owed.
+Write the file when its review runs, never before, so a missing file means that stage was never reviewed. The builder's handover is a file of its own, per [3-build/handoff-to-review-format.md](3-build/handoff-to-review-format.md).
 
 ## Sections
 
 Frontmatter, then one h2 per round, in the order they ran: Requirements Review, Design Review or Build Review. A second round gets its own section, suffixed `(round 2)`.
 
-Each section opens with one line: the date, the verdict the reviewer gave, and whether the stage is now ready. The Build Review section holds what `<build_reviewer>` writes: its findings in the shape below, which it uses in place of its own, then its checks table, open questions and pre-existing defects. It links the test-coverage file the same session writes, which stays a file of its own.
-
-## Handoff to Review
-
-The builder's handover, an h2 above Build Review in `3-build/review.md`. It opens with one line: the date, the base commit the build started from, and the gate command that passed. The base is what the review diffs from, since a build on the main branch has no branch to diff.
-
-Then one bullet per departure from the build spec: what the code does instead, and why. A build that followed it says "No departures."
-
-Then a Findings cleared label line and one bullet per gate, report or repo-rule finding the build hit and fixed: the rule, the site and the fix. A finding fixed before its commit leaves no trace in the history, so this list is the review's only record of it. A build that cleared none says "No findings cleared."
-
-```markdown
-Findings cleared:
-- max-lines-per-function, NoteWriter.applyEdits (src/edit/note-writer.ts): split the diff walk into DiffWalker.walk
-```
-
-The review session passes the Handoff to Review section to `<build_reviewer>`, and reads it before the code.
+Each section opens with one line: the date, the verdict the reviewer gave, and whether the stage is now ready. The Build Review section holds what `<build_reviewer>` writes: its findings in the shape below, which it uses in place of its own, then its checks table, open questions and pre-existing defects. It links `review-test-coverage.md`, which the same session writes and which stays a file of its own.
 
 ## A Finding
 

@@ -19,7 +19,7 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 ## Glossary
 
 - Stage folder - `1-requirements/`, `2-design/` or `3-build/` in a spec folder: every file the stage writes, its prompt and its review included.
-- File names - this skill names a spec's files without their number prefix, and its stage folders as they sit in a spec holding all three, as `2-design/decisions.md`. On disk each carries the number its place in the stage gives it, such as `2-design/5-decisions.md`, or `1-design/5-decisions.md` in a sub-spec with no requirements stage.
+- File names - this skill names a spec's files without their number prefix, and its stage folders as they sit in a spec holding all three, as `2-design/decisions.md`. On disk each carries the number it took when written, the next free one in its stage folder, such as `2-design/5-decisions.md`, or `1-design/5-decisions.md` in a sub-spec with no requirements stage.
 - Decisions file - `decisions.md` in the requirements and design stage folders: every open decision and every assumption that stage raised.
 - Review notes - `review.md` in each stage folder: what that stage's review found and the outcome of each finding. The spec's `index.md` mirrors them in its `## Status` section, per [references/index-format.md](references/index-format.md).
 - Acceptance criteria file - `1-requirements/acceptance-criteria.md`: the key checks a person runs by hand.
@@ -29,7 +29,7 @@ Composed with these, each loaded where a workflow step names it. The skill resta
 - Simple and small feature - two sizes on one scale, [references/feature-size.md](references/feature-size.md). A simple feature's stages run in a single session, all but its build review, pausing only for the user's decisions; a small feature's do too, and skip the design on the user's yes.
 - Blocking - the marker on a decision the work cannot start without; [references/decisions-file-format.md](references/decisions-file-format.md) owns it.
 - Gate - the command a build must pass before it is reviewed; Preflight says where a repo names it.
-- Handoff to Review - the builder's handover section of `3-build/review.md`; [references/review-notes-format.md](references/review-notes-format.md) owns it.
+- Handoff to Review - `3-build/handoff-to-review.md`, the builder's handover to the review session; [references/3-build/handoff-to-review-format.md](references/3-build/handoff-to-review-format.md) owns it.
 - Spec root - the folder a spec folder is created in: `<work_dir>` plus the stage and category levels the repo declares, or `<work_dir>` itself where it declares neither.
 - Build spec - what a build follows and its review checks it against: the design, or the requirements and acceptance criteria where the user agreed to skip the design. Its decisions file is that stage's.
 
@@ -100,7 +100,7 @@ Write `3-build/pr-description.md` (or the user's path) per [pr-description-forma
 
 ## Rules
 
-- Where a spec goes, how to find the one being worked on, what its folder is named, and how its files are laid out, numbered and split: [references/artifacts-directory.md](references/artifacts-directory.md) owns all of it. Read it before creating, moving or renumbering a spec file.
+- Where a spec goes, how to find the one being worked on, what its folder is named, and how its files are laid out, numbered and split: [references/artifacts-directory.md](references/artifacts-directory.md) owns all of it. Read it before creating or moving a spec file.
 - Verify every prerequisite in the repo, never from a tracker, status column, or proposal doc. Done means merged with the consuming version published: check branch state and the pinned dependency version.
 - Every artefact opens with YAML frontmatter carrying `created` and `updated` ISO dates (`YYYY-MM-DD`): both today on first write; later writes preserve `created` and advance `updated`.
 - Decisions reach the user through the stage's `decisions.md`, never inline, each with its recommendation. Stop once per stage, naming the file and the decision numbers without restating them, and record each answer, from the chat or the file, in the file.

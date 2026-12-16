@@ -41,10 +41,10 @@ When a workflow needs the spec folder being worked on and the user gave no path:
 - One folder per feature under the spec root, holding `index.md` and its stage folders, and nothing else at its top level.
 - `index.md` links each file and carries the `## Status` section, per [index-format.md](index-format.md).
 - The text-generation skill's Numbering rules decide which files and folders take a number. This skill adds only the order, and what a spec does when it changes.
-- Stages run requirements, design, build. Within a stage: the prompt, then the stage's artefact, then the files supporting it, then decisions, then the review last.
-- A file that joins a folder takes its logical place, and the entries after it renumber. Repoint every link in the same change, and settle a stage's file set when the stage starts so that renames stay rare.
+- Stages run requirements, design, build. Within a stage, files are numbered in the order they are written: a new file takes the next free number in its stage folder.
+- A file keeps its number for life. Nothing renumbers when a file joins, so no link breaks.
 
-A spec whose stages each hold every file:
+A spec whose stages each hold every file, written in the usual order:
 
 ```text
 2026-09-17a-short-slug/
@@ -64,12 +64,13 @@ A spec whose stages each hold every file:
 └── 3-build/
     ├── 1-prompt.md               # Complex features only
     ├── 2-review-prompt.md        # Starts the build's review session
-    ├── 3-test-coverage.md        # Written by the build's review session
-    ├── 4-pr-description.md
-    └── 5-review.md               # Handoff to Review, then the Build Review
+    ├── 3-handoff-to-review.md    # Written by the builder at handover
+    ├── 4-review.md               # The Build Review
+    ├── 5-review-test-coverage.md # Written by the build's review session
+    └── 6-pr-description.md
 ```
 
-Numbers follow the files a stage holds. A simple feature's design stage with no prompt and the tests inline holds `1-design.md`, `2-decisions.md` and `3-review.md`. At the build's handover its stage holds its prompts and `review.md` carrying the Handoff to Review. The test coverage joins at the review and the PR description later, each renumbering the files after it.
+Numbers follow the files a stage holds. A simple feature's design stage with no prompt and the tests inline holds `1-design.md`, `2-decisions.md` and `3-review.md`. At the build's handover its stage holds its prompts and `handoff-to-review.md`. The review notes and `review-test-coverage.md` join at the review and the PR description later, each taking the next number.
 
 All three stage folders exist from the moment the spec is made, or the requirements and sub-specs folders where it has sub-specs, so a file is never written at the top level and moved later.
 
@@ -92,7 +93,7 @@ A file past the text-generation skill's limit splits per its Splitting Conventio
     └── 3-changed-methods.md
 ```
 
-Such an artefact never becomes a folder repeating its stage's name, as `2-design/design/` would, nor several `design-<topic>.md` files side by side. Its topic files sit in the stage folder itself, in the artefact's place: the first keeps the artefact's name, holds what the unsplit file opened with and links the rest, and the stage's later files renumber after them. Monitoring notes get their own file in the build stage rather than bloating the design doc.
+Such an artefact never becomes a folder repeating its stage's name, as `2-design/design/` would, nor several `design-<topic>.md` files side by side. Its topic files sit in the stage folder itself: the first keeps the artefact's name and number, holds what the unsplit file opened with and links the rest. The other topic files take the next free numbers, like any new file. Monitoring notes get their own file in the build stage rather than bloating the design doc.
 
 ## Sub-specs
 
