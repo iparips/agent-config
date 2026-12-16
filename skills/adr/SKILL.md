@@ -8,6 +8,13 @@ description: >
 
 An ADR records one architectural decision so a reader who knows none of its history can follow why it was made. [references/adr-format.md](references/adr-format.md) owns where a record lives, its name, its heading and its sections.
 
+## Dependencies
+
+Composed with these, each loaded where a workflow step names it. The skill restates none of their rules.
+
+- text-generation - the prose, and the 120-line file limit a record stays within.
+- mermaid - every diagram, rendering with mmdc included.
+
 ## Glossary
 
 - Record - one ADR file in `<adr_dir>`.
@@ -34,5 +41,4 @@ Read [references/adr-workflow.md](references/adr-workflow.md) before the first s
 
 ## Rules
 
-- The text-generation skill owns the prose and the 120-line file limit, and the mermaid skill owns every diagram, rendering included. This skill restates neither.
 - A record follows the format file's sections in its order. Where the decision does not fit them, say so once, as a one-line proposal, and wait for direction.

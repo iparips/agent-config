@@ -18,6 +18,12 @@ description: >
 
 A skill is a reusable instruction set the agent loads for a task category. Authored skills live in a version-controlled config repo and are symlinked into each agent harness, so one copy serves Claude Code, Rovo, and Codex alike.
 
+## Dependencies
+
+Composed with these, each loaded where a workflow step names it. The skill restates none of their rules.
+
+- text-generation - the Formatting section every written or edited skill is reviewed against.
+
 ## Glossary
 
 - Skills root - the `skills/` directory of an agent config repo. There are two: a work root and a personal root. Resolve them as described under Rules; never hardcode from memory.

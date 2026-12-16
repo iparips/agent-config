@@ -5,8 +5,9 @@ The shape of one record: where it lives, its name, its heading, its status and i
 ## Name And Heading
 
 - A record lives in `<adr_dir>`, resolved per the SKILL.md Preflight.
-- Its file name follows the sdd skill's spec folder naming, in its references/artifacts-directory.md, with `.md` added: `YYYY-MM-DD-<slug>.md`.
-- The date is the day the record is written. Records that share a date take `a`, `b`, `c` after it, in the order they were written. Lettering an earlier record means updating every link to it, the index's included.
+- Its file name is `YYYY-MM-DD-<slug>.md`, dated the day the record is written. The slug is a few lowercase hyphenated words naming the decision.
+- Records that share a date take `a`, `b`, `c` after it, in the order they were written: `2026-12-16a-<slug>.md`, `2026-12-16b-<slug>.md`. A lone record takes none, so the second record of a day letters the first, and every link to it is updated, the index's included.
+- The file name carries no number: the number lives in the heading.
 - The heading is `# ADR <n>: <Title>`, where n is one more than the highest number among the headings in `<adr_dir>`, or 1 for the first record.
 
 ## Skeleton

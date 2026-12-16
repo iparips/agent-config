@@ -40,6 +40,12 @@ description: >
 
 One or two sentences of orienting context. What does this skill operate on?
 
+## Dependencies
+
+Composed with these, each loaded where a workflow step names it. The skill restates none of their rules.
+
+- <skill-name> - what this skill relies on it for.
+
 ## Glossary
 
 Key terms the reader needs before reading the workflows. One bullet per term.
@@ -66,6 +72,7 @@ List only if the skill is restricted to a specific tool subset, and list only
 MCP tool names or capability classes. Never harness tool names.
 ```
 
+- Never skip Dependencies if the skill relies on another skill. List each one it loads or cites, with what it relies on it for.
 - Never skip Glossary if any workflow step uses a term that needs definition.
 - Trigger phrases in the frontmatter description must match the triggers listed inside the workflow sections.
 - Write trigger phrases specific enough that no two workflows could both match. If two workflows overlap, tighten the triggers rather than adding a routing layer on top.

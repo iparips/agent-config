@@ -14,6 +14,12 @@ Three rules carry most of the weight, detailed in the sections below: no theme a
 
 Syntax-level failures live in [references/parser-pitfalls.md](references/parser-pitfalls.md). Load it when a diagram will not parse or render, or before using punctuation the safe defaults below do not cover. Do not load it for a routine diagram.
 
+## Dependencies
+
+Composed with these, each loaded where a workflow step names it. The skill restates none of their rules.
+
+- text-generation - the system-suffix rule every participant, node, subgraph and class follows, and the reasoning behind it.
+
 ## Verify
 
 After writing or editing a diagram, render the file it lives in with `mmdc`, the Mermaid CLI, which is installed globally:

@@ -14,6 +14,12 @@ description: >
 
 Conventions an agent will not pick by default, ordered by when you need them: choosing cases, then structure, then mocking, then assertions. Every rule holds in any language; the mechanics live in the references.
 
+## Dependencies
+
+Composed with these, each loaded where a workflow step names it. The skill restates none of their rules.
+
+- code-generation - the shape of the code under test and of the test code itself.
+
 ## Workflows
 
 ### Writing Tests
