@@ -62,7 +62,7 @@ Status
 Problem Statement
 - Explain the mechanism, not only the symptom: what exactly goes wrong, and why.
 - Give measurements where they exist, with what produced them, such as the engine or the machine.
-- Write for a reader who knows none of the history: no "the bug from last week", no unexplained term.
+- Write for a cold reader, per the text-generation skill's Writing For A Cold Reader section.
 
 Option Selection Criteria
 - A numbered list, so options and the preferred option cite a criterion by its number.

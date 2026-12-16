@@ -22,6 +22,17 @@ Holds for every chat reply and every written artefact, with no drift after many 
 - Prose under a table or diagram adds a new claim, never a restated cell.
 - Documents reflect the current state, not the editing history: no "earlier drafts had X", "corrected April 2026", or narrating a shift in understanding.
 
+## Writing For A Cold Reader
+
+Write every reply and artefact for a reader who knows the domain but was not in this session: they have not read its code, its earlier turns or the documents it opened. A user returning after a break counts. The writer's context leaks in through the habits below, so check each one before sending.
+
+- Every "the" names a thing the reader can identify. "The gate", "the move" and "the earlier spec" fail unless the text has already said which one.
+- A term coined or given a special sense during the session is defined where it first appears, or replaced with plain words.
+- A question names its subject in full: who acts, on what, and where. "Which checks must a change pass?" fails when two repos could run them.
+- Show the concrete thing before the abstraction: the file, the command, the quoted message, then the category it belongs to.
+- No back-references the text does not resolve: "as discussed", "the earlier X", "today" and "now" each say what they point at.
+- Reread the text as if it were the only thing the reader has, and fix every place that leans on something said elsewhere.
+
 ## Chat Replies
 
 - Lead with the answer. Everything after the first sentence supports it.
