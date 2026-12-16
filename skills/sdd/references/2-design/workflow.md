@@ -9,4 +9,4 @@ The steps of ../../SKILL.md § Write Design. Read first: [design-format.md](desi
 5. Bring `index.md` up to date: link every file the stage wrote, and mark `2-design/prompt.md` as spent where the spec has one.
 6. Run Review Design.
 7. Size a simple feature again, since the design now shows which packages and interfaces change. A complex one stays complex.
-8. Simple: run Build in this session. Complex: hand over per Rules, writing both build prompts per Write Implementation Prompt.
+8. Simple: run Build in this session. Complex, or a request for the build prompts alone: write `3-build/prompt.md` per [../3-build/build-prompt-format.md](../3-build/build-prompt-format.md) and `3-build/review-prompt.md` per [../3-build/review-prompt-format.md](../3-build/review-prompt-format.md), then hand over per ../../SKILL.md § Rules. Re-check the spec's claims about code before naming which to verify: a claim you can confirm now is not worth the agent's time; one that rests on a signature or a construction site is.

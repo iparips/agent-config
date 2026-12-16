@@ -1,4 +1,4 @@
-# Implementation Prompt Format
+# Build Prompt Format
 
 The block handed to a fresh agent that will build the feature. It is `3-build/prompt.md` in the spec folder.
 

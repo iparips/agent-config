@@ -1,6 +1,6 @@
 # Review A Stage
 
-The steps shared by ../SKILL.md § Review Requirements, Review Design and Review Build. What each review checks is in its own section there. A stage's author never runs its review, since they read what they meant, not what is written.
+The steps of ../SKILL.md § Review A Stage, shared by every stage's review. What each review checks is in its own section below. A stage's author never runs its review, since they read what they meant, not what is written.
 
 1. Read [review-notes-format.md](review-notes-format.md), which owns the shape every finding is written in, then run the reviewer.
    - Requirements or design: start a reviewer in a subagent with [review-prompt.md](review-prompt.md), its placeholders filled and nothing else added.
@@ -9,7 +9,21 @@ The steps shared by ../SKILL.md § Review Requirements, Review Design and Review
 2. Verify each finding before acting on it, since a reviewer's mistakes come back as confident as its findings. Fix the real ones, in the spec or, for a build, the code. Park any that only the user can settle as a blocking decision in the stage's `decisions.md`, or, for a build, its build spec's decisions file.
 3. One round is the review. Do not run the reviewer again unless the user asks. Where a fix changed the spec's shape enough to want a second read, recommend one in the report and say why.
 4. For a build, run the repo's gate after the last fix. A fix that breaks it is not done.
-5. Record each finding's outcome in the stage folder's `review.md` and the status table in `index.md`, per the review notes format. Every finding ends fixed, rejected or parked; none is left open.
+5. Record each finding's outcome in the stage folder's `review.md` and the review table in `index.md`, per [index-format.md](index-format.md) § Status. Every finding ends fixed, rejected or parked; none is left open.
 6. For a build, commit the fixes and the spec files this session wrote, in one commit, so the report leaves a clean checkout.
 7. Report the verdict, what the review found, and what you fixed, rejected or parked; for a build, also the checks in `1-requirements/acceptance-criteria.md` left for the user. Do not end a stage without this report.
 8. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
+
+## What Each Review Checks
+
+### Review Requirements
+
+Checks the requirements against the story and [requirements-format.md](1-requirements/requirements-format.md), and the acceptance criteria against [their format](1-requirements/acceptance-criteria-format.md). It also checks that the scope leaves no reading open, no decision is blocking, and every file follows the text-generation skill. A subagent runs [the checklist](1-requirements/review-checklist.md).
+
+### Review Design
+
+Checks that a fresh session could build from the spec files alone: every new interface, construction site, test and build step named, no decision blocking, and every file following the text-generation skill. A subagent runs [the checklist](2-design/review-checklist.md).
+
+### Review Build
+
+Checks the code and tests against the user's `<code_guidelines>` and `<unit_test_guidelines>`, and the repo's `<repo_review_rules>` on top. It also checks that no quality-check ignore went in without a user decision, and that each quality-check fix resolves its finding rather than only quieting the check. `<build_reviewer>` runs these, as the default reviewer's Rules, Repo rules, Suppressions and Line moves checks, and writes its report per the code-review skill. It runs in a session of its own.

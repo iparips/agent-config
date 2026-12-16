@@ -1,31 +1,32 @@
 # Artifacts Directory
 
-The tree a repo produces when its `## Skill Inputs` table sets `sdd.work_lifecycle_stages` to `1-upcoming, 2-active, 3-archived` and sets no categories. A repo that sets neither row gets spec folders directly under `<work_dir>`.
+The tree a repo produces when its `## Skill Inputs` table sets `sdd.work_lifecycle_stages` to `1-ideas, 2-active, 3-archived` and sets no categories. A repo that sets neither row gets spec folders directly under `<work_dir>`.
 
 ```text
 <work_dir>/
-├── 1-upcoming/                       # Ideas for the future, only when the user says so
-│   └── 2026-12-03-short-slug/        # Contents per Inside A Spec Folder below
+├── 1-ideas/                          # Ideas for the future, only when the user says so
+│   └── 2026-12-03-idea-short-slug/
 ├── 2-active/                         # Specs in flight
 │   ├── 2026-09-17a-short-slug/
 │   └── 2026-09-17b-other-slug/
 └── 3-archived/                       # Shipped or abandoned
-    └── 2026-08-06-short-slug/
+    ├── 2026-08-06-short-slug/        # A shipped or dropped spec
+    └── 2026-07-30-idea-short-slug/   # A dropped idea
 ```
 
 ## Where A Spec Goes
 
 - A new spec goes into the second stage in `sdd.work_lifecycle_stages`, `2-active` above, since a request to spec something is for now.
-- The first stage, `1-upcoming`, is the ideas stage, and the user may call it "ideas" rather than by its folder name. A new idea, which the user names as one for the future, goes there.
-- A spec the user parks goes there too, however far its documents got.
+- The first stage, `1-ideas`, holds what the user names as an idea for the future, per [idea-format.md](idea-format.md), and any spec they park, however far its documents got.
 - Where the row lists a single stage, use it.
-- Moving a spec between stages is the user's call, never a side effect of writing to it.
+- Moving a spec between stages is the user's call, never a side effect of writing to it. The move rewrites the state line in its `index.md`, per [index-format.md](index-format.md) § Status.
 
 A spec folder's name:
 
 - `YYYY-MM-DD-<slug>`, dated from when work started.
 - A second spec begun the same day takes a letter, `2026-09-17a-`, `2026-09-17b-`; a lone one takes none.
 - Never number one, since shipping order is unknown when the folder is made. Cite a spec by its name.
+- An idea takes `idea-` before its slug, `2026-12-03-idea-short-slug`, and keeps it when archived, so archived ideas stand apart from archived specs. Promoting an idea to a spec drops the prefix.
 
 ## Finding The Spec Being Worked On
 
@@ -38,7 +39,7 @@ When a workflow needs the spec folder being worked on and the user gave no path:
 ## Inside A Spec Folder
 
 - One folder per feature under the spec root, holding `index.md` and its stage folders, and nothing else at its top level.
-- `index.md` links each file with a one-line description and carries the review status table.
+- `index.md` links each file and carries the `## Status` section, per [index-format.md](index-format.md).
 - The text-generation skill's Numbering rules decide which files and folders take a number. This skill adds only the order, and what a spec does when it changes.
 - Stages run requirements, design, build. Within a stage: the prompt, then the stage's artefact, then the files supporting it, then decisions, then the review last.
 - A file that joins a folder takes its logical place, and the entries after it renumber. Repoint every link in the same change, and settle a stage's file set when the stage starts so that renames stay rare.
@@ -47,7 +48,7 @@ A spec whose stages each hold every file:
 
 ```text
 2026-09-17a-short-slug/
-├── index.md                      # Links every file; review status table
+├── index.md                      # Status; links every file
 ├── 1-requirements/
 │   ├── 1-requirements.md
 │   ├── 2-acceptance-criteria.md

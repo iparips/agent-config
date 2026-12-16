@@ -2,7 +2,7 @@
 
 Whether a spec's requirements are ready for a design written from the spec files and nothing else.
 
-Read by the reviewer that ../../SKILL.md § Review Requirements starts in a subagent.
+Read by the reviewer that ../review-workflow.md § Review Requirements starts in a subagent.
 
 ## Checks
 

@@ -54,16 +54,4 @@ A review that found nothing still gets its section, with the verdict line and "N
 
 ## Showing It In The Index
 
-Whether each stage was reviewed must be plain from the spec's `index.md`, without opening this file. The index carries a status table directly under its title, updated whenever a review runs or a finding changes outcome:
-
-```markdown
-| Stage        | Reviewed   | Findings                       |
-| ------------ | ---------- | ------------------------------ |
-| Requirements | 2026-12-10 | 4: 3 fixed, 1 parked (D7)      |
-| Design       | no         |                                |
-| Build        | no         |                                |
-```
-
-Every stage gets a row from the moment the spec is created, so a `no` shows what is still owed. The index links each review file like any other.
-
-A design the user agreed to skip reads `skipped` under Reviewed, with the reason under Findings, so it never reads as owed. No other stage is skipped.
+Whether each stage was reviewed must be plain from the spec's `index.md`, without opening this file. Update its review table, per [index-format.md](index-format.md) § Status, whenever a review runs or a finding changes outcome.
