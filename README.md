@@ -50,6 +50,7 @@ no-op when nothing changed.
 
 | Skill            | Purpose                                                                                        |
 | ---------------- | ---------------------------------------------------------------------------------------------- |
+| adr              | Architecture Decision Records: problem, selection criteria, options and the preferred one.     |
 | code-generation  | Rules for writing or editing production/test code: size limits, structure, editing discipline. |
 | code-review      | PR-walkthrough review of a branch, plus a lighter self-review workflow.                        |
 | code-unit-tests  | JUnit test conventions: branch coverage, structure, mocking, AssertJ assertions.               |
@@ -57,6 +58,7 @@ no-op when nothing changed.
 | investigate-code | Focused code investigation: call chains, data flow, ownership, findings report.                |
 | manage-skill     | Creates, updates, or publishes authored skills; audits the skills tree for drift.              |
 | mermaid          | Mermaid diagram conventions for local and wiki rendering.                                      |
+| sdd              | Spec Driven Development: ideas, requirements, design, build, reviews and PR description.       |
 | text-generation  | Markdown writing rules: sentence/paragraph length, structure, formatting.                      |
 
 Each skill's `SKILL.md` states when it must load, so check there for full
