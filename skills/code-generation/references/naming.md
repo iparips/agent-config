@@ -30,7 +30,7 @@ Could a reader hold two instances with equal fields and swap them? If yes, the p
 - Start every method name with a verb. A noun or a participle reads as data.
 - Complete the sentence in the method name rather than letting the argument finish it. Read the name alone, with no call site in front of you.
 - Name a method for every effect it has, and split a function named for one of the things it returns. A what-comment is a signal to rename, not to keep the comment.
-- Prefix get when the method fetches or derives a value, and build when it constructs one that did not exist before the call. That covers every factory method, private helpers included: this.buildHarnessTools(), not this.harnessTools().
+- Prefix get when the method fetches or derives a value, and build when it constructs one that did not exist before the call. That covers every method that constructs, private helpers and static factories included: this.buildHarnessTools(), not this.harnessTools(). Never name one of, or with an of in it: NoteChoiceService.build(...) over NoteChoiceService.of(...), buildFromHistory over ofHistory.
 - Name a checking service's one method for the checking: check, resolve, permits. One that returns a reason or null is named for the reason: findRefusalReason.
 
 | Was                | Now                                     | What was wrong   |
@@ -45,7 +45,7 @@ Could a reader hold two instances with equal fields and swap them? If yes, the p
 ### Exceptions
 
 - A new method in an existing family takes that family's shape, even against these rules. declaresArgument(key) stays because stringsArgument and booleanArgument set the shape; has(name) becomes includesNameRead because both sibling repositories name their query includes.
-- A static factory on the type it returns names the state it produces rather than taking build: Outcome.success, ToolCallOutcome.refused, UserQuestionService.unanswered. Where a file already uses the other shape, add to it rather than mixing both.
+- A static factory for one state of an outcome names the state rather than taking build: Outcome.success, ToolCallOutcome.refused.
 
 ## Locals, fields and parameters
 

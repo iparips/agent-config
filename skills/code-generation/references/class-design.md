@@ -42,7 +42,7 @@ Model with Evans' tactical building blocks, and pick the building block before w
 - Declare a named type for data the codebase builds, and construct it through that type. An ad hoc literal that happens to match states the shape twice.
 - To change a value, add a method on its type that returns a new instance. Do not copy its fields at the call site.
 - Bundle parameters that always travel together into a value. A five-argument signature is kept in order by every caller; a value is kept in order once.
-- Pass data, not collaborators. Only a factory takes a repository or a service; everything else takes the values its caller read. The test is whether the callee can be exercised without a fake.
+- Pass data, not collaborators. A service takes the collaborators it works with through its constructor. A method takes values its caller has already read, so it can be exercised without a fake. The exception is a build method or a static factory, which may take a repository or service to pass on to what it constructs, but never reads from it.
 - A value object never exposes a service. If a value seems to need one, the caller holds the service and passes the value in.
 - Reach for a callback parameter only where the caller genuinely varies the behaviour. A closure wrapping one repository method is a collaborator injected in disguise.
 
