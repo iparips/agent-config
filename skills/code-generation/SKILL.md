@@ -1,27 +1,38 @@
 ---
 name: code-generation
 description: >
-  Opinionated rules for writing and editing production or test code. MUST load before generating any
-  new class, method, or test, AND before modifying any file that already exists. Owns size limits,
-  function and file shape, package layout, class-splitting signals, naming tests, return shapes,
-  where state may change, the DDD blocks that map code to the business rule in English, and
-  the rule that the unchanged path stays unchanged when editing. Triggers: "generate a new class",
-  "write a new method", "create a new service", "scaffold a new test", "edit existing code", "modify
-  this class", "write a
-  new file", "add a Java/Kotlin/etc source file", any task that writes to or modifies a source file.
-  The rules are language-independent; read references/typescript.md for a TypeScript or React task.
-  Composes with the language and framework skills the repo provides.
+  Opinionated rules for writing and editing production or test code. MUST load before generating any new class, method, or test, AND before modifying any file
+  that already exists. Owns size limits, function and file shape, package layout, class-splitting signals, naming tests, return shapes, where state may change,
+  the DDD building blocks that map code to the business rule in English, and the rule that the unchanged path stays unchanged when editing. Triggers: "generate a new
+  class", "write a new method", "create a new service", "scaffold a new test", "edit existing code", "modify this class", "write a new file", "add a
+  Java/Kotlin/etc source file", any task that writes to or modifies a source file. The rules are language-independent. Composes with
+  the language and framework skills the repo provides.
 ---
 
 # Code Generation
 
-Strict subset: only what an agent would not pick by default. Every rule holds in any language; mechanics that differ by language live in the references. Repo conventions belong in that repo's docs, not here.
+Strict subset: only what an agent would not pick by default. Every rule holds in any language. Repo conventions belong in that repo's docs, not here.
+
+Each topic has one owner: this file, or the reference the Before Writing Code table names. A reference holds all the rules on its topic, not extra detail on rules stated here.
 
 ## Glossary
 
 - Tidy-up: any change to the existing path that is not strictly required by the new behaviour. Example: hoisting an if to an early return, inverting a boolean, renaming a local.
 
 ## Workflows
+
+### Before Writing Code
+
+Triggers: any task that will write or edit a source file.
+
+Read each reference whose condition the task meets, before writing the code it governs. Where the task grows to meet another condition, read that one then.
+
+| Read                                                     | Before                                                                          |
+|----------------------------------------------------------|---------------------------------------------------------------------------------|
+| [references/naming.md](references/naming.md)             | Naming or renaming a type, method, field or local                               |
+| [references/class-design.md](references/class-design.md) | Writing or splitting a class, changing what a call returns, or adding state     |
+| [references/packages.md](references/packages.md)         | Adding, moving or splitting a file or folder                                    |
+| [references/typescript.md](references/typescript.md)     | Writing any TypeScript or React, after the references above that the task meets |
 
 ### Completing a Rename
 
@@ -52,18 +63,19 @@ Triggers: any task that wrote or edited a source file.
 
 A limit with no checkpoint does not bite. Before reporting done:
 
-1. List every file, function and package over the size limits, and propose the split.
-2. Read each new or renamed class name as a reader who has not opened the file. Does it say it acts, or that it holds?
-3. Check each constructor parameter is used by more than one method. One that is not marks a class to extract.
-4. Apply the deletion test to every comment you wrote, and count the ones over two lines.
+1. Check the change against the Before Writing Code table. Read any reference whose condition was met and that you have not read, then fix what it catches.
+2. List every file, function and package over the size limits, and propose the split.
+3. Read each new or renamed class name as a reader who has not opened the file. Does it say it acts, or that it holds?
+4. Check each constructor parameter is used by more than one method. One that is not marks a class to extract.
+5. Apply the deletion test to every comment you wrote, and count the ones over two lines.
 
 ## Rules
 
-### Size limits and package layout
+### Size limits
 
 - Files: max 120 lines of code, excluding imports and doc comments. Declaration-only files (schemas, config, constants) are exempt.
 - Functions and methods: max 20 lines. Count branches too: a switch with 16 cases is a candidate at any length.
-- Packages: max 10 files, one purpose per directory.
+- Packages: max 10 files, not counting a file that only declares what the package exposes.
 
 ### Functions and files
 
@@ -74,74 +86,17 @@ A limit with no checkpoint does not bite. Before reporting done:
 - Prefer pure functions, and map or forEach over for and while loops. Hold state only where it expresses a class's intent.
 - End every file with a newline.
 
-- Group by subdomain first, then by building block inside it. One subdomain small enough to read at once groups by kind; several subdomains group by subdomain, and a subdomain that outgrows the file limit gains models, services and repositories folders inside its own folder. [references/packages.md](references/packages.md) has the three stages and when each applies.
-- Never let a kind folder separate a value object from its only reader. That is the failure a models folder invites, and the reason the middle stage groups by subdomain rather than reaching for kind early.
-- Keep at the package root only what spans the sub-packages, and write down the placement test for any boundary two folders could claim.
-- Name a package after the service that owns it, and let that service be the package's entry point. A package with no single owner keeps a plural name rather than gaining a facade whose only behaviour is delegation.
-- A value read by more than one package belongs to neither, but move it out only where it sits in a cycle or where an entry point would shut its readers out. Absent both, the dependency already points one way and a package of its own buys a boundary with nothing behind it. Read by one package, it stays beside its reader whatever folder it sits in.
-- Repositories never live in a models folder. The test is a mutable collection surviving across calls, not the presence of methods: a value object may answer questions about itself.
-- Construction that crosses a package boundary belongs in one wiring package, which owns no behaviour and is the only place allowed to reach another package's interior. [references/packages.md](references/packages.md) covers what that package holds.
-
 ### Splitting a class
 
-Line count is a symptom. These signals say where the seam is; [references/splitting.md](references/splitting.md) walks one class through all five.
+Line count is a symptom. These signals say where the seam is:
 
 - Methods that all take the same object as a parameter belong on a class built around that object.
-- Methods sharing a name prefix are a class the code has not written yet.
+- Methods sharing a name prefix are a class the code has not written yet. Drop the prefix once the class carries it.
 - A dependency used by one method leaves with that method.
-- Collaborators serving disjoint sets of methods mark two classes; each half then holds only what it uses.
+- Collaborators serving disjoint sets of methods mark two classes; each half then holds only what it uses. If both halves still take the same collaborators, the seam was wrong.
 - Static builders and collaborator-holding methods go in separate classes.
 
-### Blocks and state
-
-Model with Evans' tactical building blocks, and pick the block before writing the class. Value object is the default for data: immutable, compared by its values, no identity. [references/blocks.md](references/blocks.md) maps each block to the part of speech it plays, so a reader can say the design aloud.
-
-Code is a legible statement of the business rule. Before writing a class, say the rule in one English sentence, then check the classes are its nouns and the methods its verbs. A rule you cannot say aloud from the names is one the next reader reconstructs from bodies.
-
-Before naming a new shape, grep the repo for the shape it resembles and take that name. A pattern already in the codebase under one word does not get a second.
-
-- Repository means state held across calls, not durability; a Set or a field qualifies. The suffix says neither the scope nor whether the holder can supply what it was never given, so state both in the package or a comment.
-- A value object never exposes a service. If a value seems to need one, the caller holds the service and passes the value in.
-- A service never holds the state it operates on, or says why in a comment.
-- State changes go through a repository, never by writing at whatever holds it. One writer per fact is what makes the change findable.
-- No method mutates a parameter it was passed. Return the value and let the caller place it: resolve() over resolveInto(state).
-- Split state by how long it lives, and give each lifetime its own repository. A live handle held across requests goes stale silently; the key it was resolved from fails loudly.
-- Bundle parameters that always travel together into a value. A five-argument signature is kept in order by every caller; a value is kept in order once.
-- Build a result through named static factories that set paired fields together: Outcome.refused(reason) sets result and refusal at once, where a literal lets one call site set the pair inconsistently.
-- Pass data, not collaborators. A class that is not a factory takes values its caller read off its repositories, never the repository or service itself: the caller reads both lists and hands them over, so the callee can be checked without a fake.
-- Reach for a callback parameter only where the caller genuinely varies the behaviour. A closure wrapping one repository method is a collaborator injected in disguise, and the data it would have fetched is the honest parameter.
-
-### Naming
-
-The name alone should answer "does this do something, or is this some data". Judge it as a reader who has not opened the file; having just written the class is not evidence. [references/naming.md](references/naming.md) holds the swappability test, the factory and local rules, and the before-and-after tables.
-
-- Name a service with an agent noun or a block name: NoteEditor, SkillRepository. When no verb fits, split it before suffixing Service, and take the suffix only for what is left.
-- Name a value object as a plain noun with no verb: ResolvedNote, EditOperation. A plain noun promises an immutable, swappable value, so a mutable, consulted or spent thing takes a shape name: ...Repository, ...Controller, ...Counter.
-- Name a value for what it holds, not for who produced it, and name its methods for their reader: NoteOpenedByCommand over CommandEffect, descriptionForModel and descriptionForUser over describe.
-- Qualify a generic domain word with its host system once the type leaves its package. Use one word for one concept across the codebase: Result or Outcome, not both.
-- Name a method for every effect it has, and split a function named for one of the things it returns. A what-comment is a signal to rename, not to keep the comment.
-- Start every method name with a verb. A noun or a participle reads as data: buildSchemaDeclaringSkills over declaringSkills, findUnknownSkills over unknownSkills.
-- Prefix get when the method fetches or derives a value, and build when it constructs one. Reserve build for a value that did not exist before the call.
-- Complete the sentence in the method name rather than letting the argument finish it: getSkillNamesNotInSession over namesMissingFrom. Read the name alone, with no call site in front of you.
-- A new method in an existing family takes that family's shape, even against these rules: stringsArgument and booleanArgument make declaresArgument right, and two sibling repositories naming a query includes make has wrong.
-- Suffix Fn on anything whose value is a function: a function type alias, a constructor parameter or field holding a callback, and a plain parameter taking one. runFn, nowFn, askFn and readSettingsFn read as calls where run, now, ask and readSettings read as a value the class holds. A collection of callbacks keeps its plural name, since the field is a list rather than a function; an on-prefixed event prop is already unambiguous and takes no suffix, so React's onChange and onSelect stay as they are.
-
-### What a call returns
-
-- Give a call with more than one non-trivial outcome a union of named states, one class per state, a narrowing predicate and an exhaustive switch. TargetResolved, NoNoteBound and ResolutionFailed replaced a wrapper around a nullable, where a success holding null had meant an unbound session.
-- Treat a nullable wrapper, a boolean paired with an out-parameter, or a comment explaining what null means as the signal to look. If the meaning needs a sentence, it belongs in a type.
-- Let each state carry only what it has. A failure carries the path it could not reach; a keep-going carries nothing.
-- Collapse the states where a caller genuinely does not care, in one named method rather than at each call site.
-- Do not reach for a union when the states are two and one carries nothing. A plain nullable with a one-line comment is enough.
-- Name the union for the call that produces it, ending Outcome or Resolution, and name each state as the fact it asserts: SkillDeclarationOutcome over SkillDeclarationVerdict, SkillsNotReadThisSession over DeclarationInvalid. One word for the concept across the codebase, so a third word for the same shape is a new concept the reader has to learn.
-- Include the narrowing predicate only where a caller reaches a state's own fields through it. A predicate no production caller uses is shape copied without its reason; the accessor collapsing the states is what most callers want.
-
-### Where a call lands
-
-- Route a call to the class that holds what it needs. A pass-through layer wraps an argument for the next layer to unwrap.
-- Let a tool report and its owner react. A result travels back for the dispatcher to act on; the tool does not reach for the dispatcher's state.
-- Keep a call and the record or log that must follow it inside one method. Two methods that must be called in order are a worse coupling than one parameter.
-- Log only at the top level. Lower levels return an Outcome, success or failure with any errors it carries, and the entry point logs it.
+A split moves each body byte for byte. It is not a cut at line 120, and it carries no renames: those are their own commits, or they hide which change broke a test.
 
 ### Comments
 
@@ -156,6 +111,11 @@ The name alone should answer "does this do something, or is this some data". Jud
 
 ### Existing files
 
-The unchanged path stays unchanged. Add the new path beside it. Preserve comment text, names, formatting and structure on the existing path even when they look improvable. Renames and tidy-ups are their own PR. After every edit, re-read the changed lines and revert any not required by the change.
+The unchanged path stays unchanged. Add the new path beside it. These rules win on the existing path; the framework skills win on the new path.
 
-This section wins on the existing path; the framework skills win on the new path. [references/existing-files.md](references/existing-files.md) holds the full list and the byte-for-byte test.
+- Preserve comment text, names, formatting and structure on the existing path even when they look improvable.
+- Adding a branch to the existing path is fine. Inverting one is not.
+- Code extracted from the existing path keeps its body byte for byte: copy it, add the signature and any return the language needs, and stop. Turning `if (items.size() > 0) { save(items); }` into an early return on `items.isEmpty()` is a tidy-up.
+- Do not reorder imports beyond what the formatter does.
+- Renames and tidy-ups are their own PR, linked from this one's description.
+- After every edit, re-read the changed lines and revert any not required by the change.
