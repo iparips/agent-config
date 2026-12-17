@@ -10,6 +10,9 @@ truth; `install` symlinks its contents into each harness.
   `references/` or `scripts/` subfolder.
 - `AGENTS.global.md` - global agent memory (personality, formatting rules).
   Linked into each harness's memory file.
+- `AGENTS.local.md` - private, machine-specific Skill Inputs, such as paths into
+  a notes vault. Git-ignored; `install --memory` links it to
+  `~/.agents/AGENTS.local.md` when it exists.
 - `install` - symlinks skills, memory, harness config and scripts into
   `~/.claude`, `~/.rovo`, `~/.codex` and `~/.local/bin`.
 - `scripts/` - executables a person runs, linked into `~/.local/bin`. Each one
@@ -29,7 +32,7 @@ skills, memory, harness config, scripts, or all four.
 ```
 ./install --all                # everything, default targets
 ./install --skills             # skills only
-./install --memory             # AGENTS.global.md + CLAUDE.md link
+./install --memory             # AGENTS.global.md, AGENTS.local.md + CLAUDE.md link
 ./install --harness            # hook scripts + settings merge
 ./install --scripts            # scripts/ -> ~/.local/bin
 ./install --dry-run --all      # preview changes

@@ -44,6 +44,9 @@ notes_root="$(dirname "$here")"
 tree_label="${NOTES_TREE_LABEL:-$(basename "$tree_root")}"
 source_dir="${NOTES_SKILLS_DIR:-$here/skills}"
 global_memory="${NOTES_GLOBAL_MEMORY:-$here/AGENTS.global.md}"
+# Private, machine-specific Skill Inputs: git-ignored, so absent on a fresh clone.
+local_memory="${NOTES_LOCAL_MEMORY:-$here/AGENTS.local.md}"
+local_memory_target="$HOME/.agents/AGENTS.local.md"
 project_memory="$tree_root/AGENTS.md"
 scripts_source="${NOTES_SCRIPTS_DIR:-$here/scripts}"
 # ~/.local/bin rather than /usr/local/bin: no sudo, and it is the conventional
@@ -113,6 +116,7 @@ Four components, each installable on its own:
                                               ~/.rovo/AGENTS.md,
                                               ~/.codex/AGENTS.md
              AGENTS.md                     -> <tree>/CLAUDE.md (relative link)
+             AGENTS.local.md, if present   -> ~/.agents/AGENTS.local.md
   --harness  each *.sh in the hooks source -> ~/.claude/hooks
              settings fragments            -> ~/.claude/settings.json (merged)
   --scripts  each executable in scripts/   -> ~/.local/bin
@@ -153,6 +157,8 @@ Environment overrides:
                         settings when that exists). Empty means no merge stage.
   NOTES_GLOBAL_MEMORY   Canonical global memory file (default: AGENTS.global.md
                         next to this script).
+  NOTES_LOCAL_MEMORY    Machine-specific Skill Inputs file, linked only when it
+                        exists (default: AGENTS.local.md next to this script).
   NOTES_TREE_ROOT       Tree being installed. Its AGENTS.md is the project memory,
                         and its CLAUDE.md the link (default: this script's own dir).
   NOTES_TREE_LABEL      Name for this tree in the log (default: NOTES_TREE_ROOT's
@@ -483,6 +489,14 @@ install_memory() {
   if [ "$aborted" -eq 0 ]; then
     log "[memory] project: CLAUDE.md -> $(basename "$project_memory")"
     link_one "$project_memory" "$tree_root/CLAUDE.md" "CLAUDE.md" "$(basename "$project_memory")"
+    tally "$LINK_OUTCOME"
+  fi
+
+  # Absent is normal: only a machine with private inputs keeps one.
+  if [ "$aborted" -eq 0 ] && [ -e "$local_memory" ]; then
+    log "[memory] local: $(basename "$local_memory")"
+    [ -d "$(dirname "$local_memory_target")" ] || run mkdir -p "$(dirname "$local_memory_target")"
+    link_one "$local_memory" "$local_memory_target" "${local_memory_target/#$HOME/~}"
     tally "$LINK_OUTCOME"
   fi
 

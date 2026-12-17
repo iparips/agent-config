@@ -38,13 +38,14 @@
 
 Values a skill resolves rather than hardcodes. Each skill declares its inputs in its Preflight table, with Holds, Read by, Required and Default columns; this section owns how every skill resolves them.
 
-- Read the `## Skill Inputs` tables in the repo's AGENTS.md and in this file. A row matches when its Skill column names the skill or its Variable column is the variable name. Expand `~`. Multi-value rows carry `key=value` pairs.
+- Read the `## Skill Inputs` tables in the repo's AGENTS.md, in `~/.agents/AGENTS.local.md` where this machine has one, and in this file. A row matches when its Skill column names the skill or its Variable column is the variable name. Expand `~`. Multi-value rows carry `key=value` pairs.
 - A value that names a skill ends in `skill`, as `code-generation skill`, and one naming a skill's workflow adds `§ <Workflow>`, as `code-review skill § Self-Review My Own Branch`. Any other value is a path from the repo root, or a literal.
-- A repo row beats a row here, so a repo that disagrees with the usual shape is believed.
+- A repo row beats a local row, and a local row beats a row here, so a repo that disagrees with the usual shape is believed.
+- A value that is private or differs by machine, such as a path into my notes vault, goes in `~/.agents/AGENTS.local.md`, never here: this file is public. That file holds one `## Skill Inputs` table and no rules. It sits git-ignored at the root of agent-config, and the installer links it into `~/.agents/`.
 - An optional input with no row takes the skill's default, said once.
 - A required input with no row stops the workflow at the first step that needs it, not before, with this ask:
 
-> "I need `<variable>`: <its Holds cell>. Please add a `<skill>` / `<variable>` row to the `## Skill Inputs` table in the repo's AGENTS.md, or in your user-level one, or tell me the value now and I'll add it."
+> "I need `<variable>`: <its Holds cell>. Please add a `<skill>` / `<variable>` row to the `## Skill Inputs` table in the repo's AGENTS.md, in your user-level one, or in `~/.agents/AGENTS.local.md` for a private or machine-specific value, or tell me the value now and I'll add it."
 
 | Skill            | Variable             | Value                 |
 |------------------|----------------------|-----------------------|
