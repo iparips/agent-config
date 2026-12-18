@@ -10,9 +10,10 @@ The steps of ../SKILL.md § Review A Stage, shared by every stage's review. What
 3. One round is the review. Do not run the reviewer again unless the user asks. Where a fix changed the spec's shape enough to want a second read, recommend one in the report and say why.
 4. For a build, run the repo's gate after the last fix. A fix that breaks it is not done.
 5. Record each finding's outcome in the stage folder's `review.md` and the review table in `index.md`, per [index-format.md](index-format.md) § Status. Every finding ends fixed, rejected or parked; none is left open.
-6. For a build, commit the fixes and the spec files this session wrote, in one commit, so the report leaves a clean checkout.
-7. Report the verdict, what the review found, and what you fixed, rejected or parked; for a build, also the checks in `1-requirements/acceptance-criteria.md` left for the user. Do not end a stage without this report.
-8. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
+6. For a build, write `3-build/pr-description.md` per [3-build/pr-description-format.md](3-build/pr-description-format.md), then commit the fixes and the spec files this session wrote, in one commit, so the report leaves a clean checkout.
+7. For a build the review found ready, push the feature's branch and open a pull request against the default branch, its title and body taken from `3-build/pr-description.md`. Where a finding is parked, push nothing: the pull request waits for the user's answer. Where the repo's host has no command to open one, push the branch and say so.
+8. Report the verdict, what the review found, and what you fixed, rejected or parked; for a build, also the pull request's link and the checks in `1-requirements/acceptance-criteria.md` left for the user. Do not end a stage without this report.
+9. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
 
 ## What Each Review Checks
 
