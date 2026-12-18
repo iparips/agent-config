@@ -13,6 +13,7 @@
 
 - Push a feature branch freely. Never push the default branch, force-push, or merge without being asked.
 - Do not use git worktrees unless asked. Work in the checkout, on the branch it is on, unless a skill says to branch.
+- A change without a spec goes on the current branch, the default branch included. Do not branch for it.
 - No session links in commit messages or PR descriptions. A Claude-Session URL
   is a link into my account that outlives the session and means nothing to
   anyone reading the history. A Co-Authored-By line is fine.
