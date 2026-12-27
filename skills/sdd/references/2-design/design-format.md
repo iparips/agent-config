@@ -8,12 +8,13 @@ In this order; drop a section only if it genuinely has no content for the story.
 2. Behaviour change: a comparison table (see below).
 3. Behaviour sequence: one mermaid sequence diagram (see below).
 4. New interfaces: the signature of every class, type and constant the change introduces (see below). Drop it only where the change adds none.
-5. Other supporting sections as needed: an exception change, a helper extraction, and the replacement text for every doc the change makes stale, such as an architecture page.
-6. Logging: prioritised table of log points (see below).
-7. Unit tests: per [unit-tests-format.md](unit-tests-format.md), which also owns when it moves to its own file.
-8. Build order: the commits in order, each leaving the suite green on its own. Move it to `2-design/tasks.md` where it would push the doc past the file limit.
-9. Out of scope: bulleted list of things explicitly deferred. A choice the design leaves open is not out of scope: it is an open decision, and belongs in `2-design/decisions.md` per [../decisions-file-format.md](../decisions-file-format.md).
-10. References: requirements link, investigation links, and exact source file paths with line numbers for every site the design touches - today's line, not "around line 100".
+5. Wireframes: a link to the pictures of every view the change alters, per [wireframes-format.md](wireframes-format.md), which also says when a design has none.
+6. Other supporting sections as needed: an exception change, a helper extraction, and the replacement text for every doc the change makes stale, such as an architecture page.
+7. Logging: prioritised table of log points (see below).
+8. Unit tests: per [unit-tests-format.md](unit-tests-format.md), which also owns when it moves to its own file.
+9. Build order: the commits in order, each leaving the suite green on its own. Move it to `2-design/tasks.md` where it would push the doc past the file limit.
+10. Out of scope: bulleted list of things explicitly deferred. A choice the design leaves open is not out of scope: it is an open decision, and belongs in `2-design/decisions.md` per [../decisions-file-format.md](../decisions-file-format.md).
+11. References: requirements link, investigation links, and exact source file paths with line numbers for every site the design touches - today's line, not "around line 100".
 
 ## Behaviour Change Table
 

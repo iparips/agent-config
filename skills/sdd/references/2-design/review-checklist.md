@@ -13,6 +13,7 @@ Read by the reviewer that ../review-workflow.md § Review Design starts in a sub
 - Every test helper or fake the plan relies on works in the suite's real environment: its runner, its DOM shim, its mocks. Run a scratch test where that is in doubt.
 - Every method mentioned, in any file, names its class: ScopeFiles.isInScope, never isInScope. Signatures on an existing class sit in a stub of that class, not under a bare file path.
 - Every file:line in the References still points at the code named. A line number that has drifted sends the builder to the wrong site.
+- A design that changes a screen has wireframes per [wireframes-format.md](wireframes-format.md): every view it alters is drawn, and each label, count and key matches the text.
 - The build order is stated, in the design or in `tasks.md`, with each commit green on its own.
 - Every doc the change makes stale, such as an architecture page, carries its replacement text in the design.
 - Every file sits in its stage folder, none at the spec's top level but `index.md`.
