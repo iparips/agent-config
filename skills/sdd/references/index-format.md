@@ -32,4 +32,5 @@ One line, rewritten whenever the folder moves between lifecycle stages:
 - Every stage gets a row from the moment the spec is created, so a `no` shows what is still owed.
 - A review updates its row whenever it runs or a finding changes outcome, per [review-notes-format.md](review-notes-format.md). The index links each review file like any other.
 - A design the user agreed to skip reads `skipped` under Reviewed, with the reason under Findings, so it never reads as owed. No other stage is skipped.
-- A spec with sub-specs reads `per sub-spec` under Reviewed for the stages its sub-specs hold, and each sub-spec's own index carries their rows.
+- A project's index has a table of its own, per [project/project-format.md](project/project-format.md) § The Index.
+- An older spec with sub-specs reads `per sub-spec` under Reviewed for the stages its sub-specs hold, and each sub-spec's own index carries their rows.

@@ -3,7 +3,7 @@
 The steps of ../SKILL.md § Review A Stage, shared by every stage's review. What each review checks is in its own section below. A stage's author never runs its review, since they read what they meant, not what is written.
 
 1. Read [review-notes-format.md](review-notes-format.md), which owns the shape every finding is written in, then run the reviewer.
-   - Requirements or design: start a reviewer in a subagent with [review-prompt.md](review-prompt.md), its placeholders filled and nothing else added.
+   - Project, requirements or design: start a reviewer in a subagent with [review-prompt.md](review-prompt.md), its placeholders filled and nothing else added.
    - Build, where this session wrote it: hand over per ../SKILL.md § Rules, and stop here.
    - Build, in its review session: run the `<build_reviewer>` workflow, passing the spec folder as its spec_folder and `3-build/review.md` under a Build Review heading as its review_file, with the review notes' finding shape as the one that file defines. It writes the findings and `3-build/review-test-coverage.md`, and reads `3-build/handoff-to-review.md` before the code.
 2. Verify each finding before acting on it, since a reviewer's mistakes come back as confident as its findings. Fix the real ones, in the spec or, for a build, the code. Park any that only the user can settle as a blocking decision in the stage's `decisions.md`, or, for a build, its build spec's decisions file.
@@ -16,6 +16,10 @@ The steps of ../SKILL.md § Review A Stage, shared by every stage's review. What
 9. Once the fixes are in, the stage is ready unless a finding is parked for the user or a fix could not be made. Then the stage stops at the report: no next stage and no handover until the user settles what is left.
 
 ## What Each Review Checks
+
+### Review Project
+
+Runs once per section with a cold review: requirements with the motivation, architecture, and work sequence. A subagent runs [the checklist](project/review-checklist.md), with the section's folder as its spec folder. The notes go in that section's own `review.md`, its findings numbered Proj-1 on across the project. The user reviews the section after the fixes, per [project/workflow.md](project/workflow.md) § The Review Points.
 
 ### Review Requirements
 

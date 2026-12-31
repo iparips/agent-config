@@ -72,7 +72,7 @@ A spec whose stages each hold every file, written in the usual order:
 
 Numbers follow the files a stage holds. A simple feature's design stage with no prompt and the tests inline holds `1-design.md`, `2-decisions.md` and `3-review.md`. At the build's handover its stage holds its prompts and `handoff-to-review.md`. The review notes and `review-test-coverage.md` join at the review and the PR description later, each taking the next number.
 
-All three stage folders exist from the moment the spec is made, or the requirements and sub-specs folders where it has sub-specs, so a file is never written at the top level and moved later.
+All three stage folders exist from the moment the spec is made, so a file is never written at the top level and moved later.
 
 ## A Split File
 
@@ -95,26 +95,11 @@ A file past the text-generation skill's limit splits per its Splitting Conventio
 
 Such an artefact never becomes a folder repeating its stage's name, as `2-design/design/` would, nor several `design-<topic>.md` files side by side. Its topic files sit in the stage folder itself: the first keeps the artefact's name and number, holds what the unsplit file opened with and links the rest. The other topic files take the next free numbers, like any new file. Monitoring notes get their own file in the build stage rather than bloating the design doc.
 
-## Sub-specs
+## Projects
 
-- One feature per spec. A feature that grows sub-features keeps `1-requirements/` and replaces its design and build folders with `2-sub-specs/`, each sub-spec a folder with its own `index.md` and the stage folders it needs.
-- Sub-specs are numbered in the order planned when the spec splits, and keep those numbers if they ship in another order.
-- A sub-spec numbers only the stage folders it has: one holding design and build has `1-design/` and `2-build/`.
+A large feature, per [feature-size.md](feature-size.md), is a project: sections for the whole of it, then a spec folder per feature under `6-features/`. [project/project-format.md](project/project-format.md) owns that layout. When looking for the spec being worked on, a project counts as its features, not as one spec.
 
-```text
-2026-09-17a-short-slug/
-├── index.md
-├── 1-requirements/
-└── 2-sub-specs/
-    ├── 1-report-setup/           # In the order planned at the split
-    │   ├── index.md
-    │   ├── 1-design/
-    │   └── 2-build/
-    └── 2-engine/
-        ├── index.md
-        ├── 1-design/
-        └── 2-build/
-```
+An older spec split into `2-sub-specs/` stays valid as it is. Write no new ones, and offer to turn it into a project when work on it resumes.
 
 ## Categories
 

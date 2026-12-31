@@ -61,7 +61,7 @@ no-op when nothing changed.
 | investigate-code | Focused code investigation: call chains, data flow, ownership, findings report.                |
 | manage-skill     | Creates, updates, or publishes authored skills; audits the skills tree for drift.              |
 | mermaid          | Mermaid diagram conventions for local and wiki rendering.                                      |
-| sdd              | Spec Driven Development: ideas, requirements, design, build, reviews and PR description.       |
+| sdd              | Spec Driven Development: ideas, projects, requirements, design, build, reviews, PR text.       |
 | text-generation  | Markdown writing rules: sentence/paragraph length, structure, formatting.                      |
 
 Each skill's `SKILL.md` states when it must load, so check there for full

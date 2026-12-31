@@ -1,5 +1,17 @@
 # Feature Size
 
+## Is It A Project
+
+Size this first. Any one of these makes a feature a project, laid out per [project/project-format.md](project/project-format.md):
+
+- It splits into three or more parts that could each be built, reviewed and used without the next.
+- Its requirements would pass the text-generation skill's file limit, or cover screens or systems with no behaviour in common.
+- Parts of it could be built side by side.
+
+Each feature of a project is then sized on the scale below. A doubtful project is a project only where the user agrees: its sections cost a stage of their own.
+
+## Small, Simple Or Complex
+
 One scale, read at two thresholds. A package is the unit a repo builds and releases on its own; in a repo of skills, one skill. Any doubt rounds up: a doubtful small is simple, a doubtful simple is complex.
 
 | Test                               | Simple                               | Small                                                              |
