@@ -35,6 +35,7 @@ This review covers the project as a whole, since it is the last.
 
 - The first release gives the whole flow end to end. Walk through it with only those features built, and name the first step that fails.
 - Every arrow in the dependency graph points from a feature to one it uses and names what it uses, and none is missing. The legend says so. The key sits directly under the graph, covers every box, and holds no rule, edge case or reason. Look for a feature that uses data, a setting or a screen that a later one adds.
-- The chains and streams agree with the graph. Two streams side by side share no dependency and do not rewrite the same code: check the paths they would touch.
+- The table of parallel sessions agrees with the graph. No feature shares a round with one whose code it needs, or whose code it rewrites: check the paths they would touch. An arrow between two in the same round is explained under the table.
 - Every acceptance check can pass once the feature it waits for is built.
 - The index has a row per section and per feature, and links every file.
+- Its Outstanding Decisions lists exactly the decisions whose headings say open, and each link lands on one. Search the whole project for `[open`.

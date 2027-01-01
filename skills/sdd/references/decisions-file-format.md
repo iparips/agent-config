@@ -67,6 +67,8 @@ Close every open decision with a one-line recommendation. A non-blocking decisio
 
 A build has no stop to wait at. A non-blocking decision raised during one takes its recommendation at once, and the build's report flags it.
 
+In a project, settling a decision also takes its row out of Outstanding Decisions in the project's `index.md`, in the same edit, whether the user answered in the chat or in the file. Raising one adds a row.
+
 A resolved decision stays in the file. Add the answer and who made it as an h3 Decision first under the h2, leaving the rest beneath:
 
 ```markdown

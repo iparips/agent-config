@@ -84,9 +84,8 @@ Draw them as Mermaid flowcharts, not its C4 syntax. Then the data that features 
 - A dependency graph: one node per feature, an arrow from each feature to those it uses, labelled with what it uses. Arrows go from left to right, so what is built first is on the right. Mark the ones built.
 - Its legend, per the mermaid skill, also reads one arrow out: "Queue points to Publishing, so Publishing has to be built first".
 - The key to the graph, directly under it in the same file and never split from it: a table of Feature, Input and Output, one row per feature in build order, each cell a list as `- one<br>- two`. It is read in a minute: one to three bullets a list, a few words each, naming pages, buttons and results. Rules, edge cases and reasons stay in the feature's requirements.
-- Dependency chains, longest first, as a numbered list such as "Connecting, Groups, Publishing, Queue". The longest one sets how soon the project can be done.
-- Streams: a table of stream, its features in order, and what it waits for. Two features go in different streams only when neither needs the other and they do not rewrite the same code.
-- How many streams can run at once, and the point where they have to meet.
+- Streams, as a table of parallel build sessions: a column per round, left to right in time, a row per session, and a last row, "What the user can do by the end", for each round. Two features share a round only when neither needs the other's code to be built and tested, and they do not rewrite the same code. A feature needed only once both are in use does not hold the other back.
+- How many sessions are recommended, and why not one fewer or one more. Name the longest chain of features that have to follow each other, since it sets the fewest rounds.
 
 A dependency names what is needed, such as "the History needs the saved time zone". One that cannot be named is only a preference for an order, and is written as one.
 
@@ -117,3 +116,4 @@ A decision goes in the section it changes, and one that concerns a single featur
 - Agreed is the day the user agreed to the section. The motivation is agreed with the requirements.
 - Features are in the order of the work sequence. A date is when that stage was reviewed.
 - Each feature's own index carries its full review table.
+- An h2 Outstanding Decisions, above the links to the sections, gathers every open decision of the sections and the features, blocking first: a table of Decision, linked to its heading, Blocking, Holds up and Recommended. With none open, it says so. Its lead-in tells whoever settles or raises a decision to update it in the same edit. A question put to the user only in chat is written as a decision first.
