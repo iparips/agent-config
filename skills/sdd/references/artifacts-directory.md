@@ -28,7 +28,7 @@ A spec folder's name:
 - A second spec begun the same day takes a letter, `2026-09-17a-`, `2026-09-17b-`; a lone one takes none.
 - Never number one, since shipping order is unknown when the folder is made. Cite a spec by its name.
 - An idea takes `idea-` before its slug, `2026-12-03-idea-short-slug`, and keeps it when archived, so archived ideas stand apart from archived specs. Promoting an idea to a spec drops the prefix.
-- A project takes `proj-` in the same place, `2026-09-18-proj-large-slug`, or `2026-09-18b-proj-large-slug` with a day's letter, and keeps it when archived. Promoting an idea to a project swaps `idea-` for `proj-`. The feature folders inside it take no prefix.
+- A project takes `proj-` in the same place, `2026-09-18-proj-large-slug`, or `2026-09-18b-proj-large-slug` with a day's letter, and keeps it when archived. Promoting an idea to a project swaps `idea-` for `proj-`. The work item folders inside it take no prefix.
 
 ## Finding The Spec Being Worked On
 
@@ -99,7 +99,7 @@ Such an artefact never becomes a folder repeating its stage's name, as `2-design
 
 ## Projects
 
-A large feature, per [feature-size.md](feature-size.md), is a project: sections for the whole of it, then a spec folder per feature under `6-features/`. [project/project-format.md](project/project-format.md) owns that layout. When looking for the spec being worked on, a project counts as its features, not as one spec.
+A large feature, per [feature-size.md](feature-size.md), is a project: sections for the whole of it, then a spec folder per work item under `6-work-items/`. [project/project-format.md](project/project-format.md) owns that layout. When looking for the spec being worked on, a project counts as its features, not as one spec.
 
 An older spec split into `2-sub-specs/` stays valid as it is. Write no new ones, and offer to turn it into a project when work on it resumes.
 

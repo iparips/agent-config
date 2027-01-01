@@ -19,7 +19,7 @@ The steps of ../SKILL.md § Review A Stage, shared by every stage's review. What
 
 ### Review Project
 
-Runs once per section with a cold review: requirements with the motivation, architecture, and work sequence. A subagent runs [the checklist](project/review-checklist.md), with the section's folder as its spec folder. The notes go in that section's own `review.md`, its findings numbered Proj-1 on across the project. The user reviews the section after the fixes, per [project/workflow.md](project/workflow.md) § The Review Points.
+Runs once per section with a cold review: requirements with the motivation, architecture, and delivery plan. A subagent runs [the checklist](project/review-checklist.md), with the section's folder as its spec folder. The notes go in that section's own `review.md`, its findings numbered Proj-1 on across the project. The user reviews the section after the fixes, per [project/workflow.md](project/workflow.md) § The Review Points.
 
 ### Review Requirements
 
