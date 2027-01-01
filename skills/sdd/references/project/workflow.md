@@ -46,7 +46,7 @@ A feature runs Write Requirements, Write Design and Build as a spec of its own, 
 For a spec that outgrew its folder, or one split into sub-specs. Do it only on the user's yes, with nothing uncommitted in the folder.
 
 1. Propose the feature map and the work sequence first, and which file moves where.
-2. Move files with the version control's own move, in a commit that changes nothing but paths and links. Features keep the numbers they had.
+2. Rename the folder to take `proj-`, keeping its date and letter, and move files with the version control's own move, in a commit that changes nothing but paths and links. Features keep the numbers they had.
 3. In a second commit, divide the requirements: what two or more features need goes to the sections, the rest to its feature. Nothing is dropped without saying so.
 4. Decisions already made keep their D numbers, wherever they move. New ones in a section take P numbers.
 5. Repoint every link, prompts and docs included, and search for the old paths in plain text.

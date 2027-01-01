@@ -8,7 +8,8 @@ The tree a repo produces when its `## Skill Inputs` table sets `sdd.work_lifecyc
 │   └── 2026-12-03-idea-short-slug/
 ├── 2-active/                         # Specs in flight
 │   ├── 2026-09-17a-short-slug/
-│   └── 2026-09-17b-other-slug/
+│   ├── 2026-09-17b-other-slug/
+│   └── 2026-09-18-proj-large-slug/   # A project
 └── 3-archived/                       # Shipped or abandoned
     ├── 2026-08-06-short-slug/        # A shipped or dropped spec
     └── 2026-07-30-idea-short-slug/   # A dropped idea
@@ -27,6 +28,7 @@ A spec folder's name:
 - A second spec begun the same day takes a letter, `2026-09-17a-`, `2026-09-17b-`; a lone one takes none.
 - Never number one, since shipping order is unknown when the folder is made. Cite a spec by its name.
 - An idea takes `idea-` before its slug, `2026-12-03-idea-short-slug`, and keeps it when archived, so archived ideas stand apart from archived specs. Promoting an idea to a spec drops the prefix.
+- A project takes `proj-` in the same place, `2026-09-18-proj-large-slug`, or `2026-09-18b-proj-large-slug` with a day's letter, and keeps it when archived. Promoting an idea to a project swaps `idea-` for `proj-`. The feature folders inside it take no prefix.
 
 ## Finding The Spec Being Worked On
 

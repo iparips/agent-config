@@ -5,7 +5,7 @@ The folder a large feature gets: what holds for the whole of it, then one ordina
 ## The Tree
 
 ```text
-2026-09-17a-short-slug/
+2026-09-18-proj-large-slug/
 ├── index.md                      # Status of every section and feature
 ├── 1-motivation/
 │   └── 1-motivation.md
@@ -19,8 +19,10 @@ The folder a large feature gets: what holds for the whole of it, then one ordina
 │   ├── 1-index.md
 │   └── 2-<view>.svg
 ├── 4-architecture/
-│   ├── 1-architecture.md
-│   └── 2-<system>-facts.md       # What an outside system does, checked
+│   ├── 1-architecture.md         # The systems diagram; links the next two
+│   ├── 2-containers.md
+│   ├── 3-components.md
+│   └── 4-<system>-facts.md       # What an outside system does, checked
 ├── 5-work-sequence/
 │   └── 1-work-sequence.md
 └── 6-features/
@@ -33,7 +35,7 @@ The folder a large feature gets: what holds for the whole of it, then one ordina
         └── index.md              # Not started: its index alone
 ```
 
-- The project folder is named and placed as a spec folder is, per [../artifacts-directory.md](../artifacts-directory.md).
+- The project folder is placed as a spec folder is, and named with `proj-` before its slug, per [../artifacts-directory.md](../artifacts-directory.md) § Where A Spec Goes.
 - A section's main file is `1-`, even while it is alone, since decisions and reviews join it. Other files take the next free number.
 - A project whose features change no screen has no wireframes. The section folders after it then move up a number.
 - A feature folder is numbered in the order first planned, and keeps its number when the order changes. The work sequence holds the order.
@@ -68,7 +70,13 @@ The whole flow across features, per [../2-design/wireframes-format.md](../2-desi
 
 ### Architecture
 
-High level: one diagram of the parts and what each is responsible for, marked built or not. Then the data that features share, and which feature adds each part. Classes and signatures belong to a feature's design.
+High level: three C4 diagrams, each opening up a box of the one before, with every box marked built or not:
+
+1. Systems: the product, its users and the outside systems. Every box and arrow names its technology.
+2. Containers: each program and data store inside the product, with its technology.
+3. Components: the key packages inside the main program, and what each is responsible for. Not every package.
+
+Draw them as Mermaid flowcharts, not its C4 syntax. Then the data that features share, and which feature adds each part. Classes and signatures belong to a feature's design.
 
 ### Work Sequence
 

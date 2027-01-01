@@ -26,6 +26,7 @@ Read by the reviewer that ../review-workflow.md § Review Project starts in a su
 - Every wireframe shows only what the requirements ask for.
 - Data that features share has one owner, and says which feature adds it.
 - What is marked built is built. Check it in the repo.
+- The systems, containers and components diagrams agree: a system or store in one is not missing from the next, and the technologies named are the ones the repo uses.
 
 ## Work Sequence
 
