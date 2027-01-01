@@ -26,6 +26,7 @@ Read by the reviewer that ../review-workflow.md § Review Project starts in a su
 - Every wireframe shows only what the requirements ask for.
 - Data that features share has one owner, and says which feature adds it.
 - What is marked built is built. Check it in the repo.
+- Every diagram has its own legend for its arrows and for each colour it uses.
 - The systems, containers and components diagrams agree: a system or store in one is not missing from the next, and the technologies named are the ones the repo uses.
 
 ## Work Sequence
@@ -33,7 +34,7 @@ Read by the reviewer that ../review-workflow.md § Review Project starts in a su
 This review covers the project as a whole, since it is the last.
 
 - The first release gives the whole flow end to end. Walk through it with only those features built, and name the first step that fails.
-- Every arrow in the dependency graph names what is needed, and none is missing. Look for a feature that uses data, a setting or a screen that a later one adds.
+- Every arrow in the dependency graph points from a feature to one it uses and names what it uses, and none is missing. The legend says so. The key sits directly under the graph, covers every box, and holds no rule, edge case or reason. Look for a feature that uses data, a setting or a screen that a later one adds.
 - The chains and streams agree with the graph. Two streams side by side share no dependency and do not rewrite the same code: check the paths they would touch.
 - Every acceptance check can pass once the feature it waits for is built.
 - The index has a row per section and per feature, and links every file.

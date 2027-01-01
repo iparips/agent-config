@@ -64,7 +64,7 @@ Target: Mermaid editor, Obsidian, markdown preview.
 
 ### Style
 
-- Use `flowchart LR`
+- Use `flowchart LR`, so that arrows go from left to right, in a dependency or build-order graph too
 - Subgraphs with quoted titles
 - Nodes with quoted labels
 - `<br/>` for multi-line content
@@ -78,14 +78,17 @@ Target: Mermaid editor, Obsidian, markdown preview.
 
 - Capitalise all words in box headings, subgraph titles, and node headings
 
-### Arrow Semantics Legend
+### Legend
 
-Always add a one-line legend directly beneath the diagram stating what the arrows mean. The same arrow can mean a uses-relationship or data flow.
+Every flowchart arrow is a uses-relationship, and every flowchart has a legend directly beneath it saying so, and saying what each colour means. A reader moving between diagrams never has to work out what an arrow means.
 
-- Pick one meaning per diagram. Do not mix uses-arrows and data-flow arrows in the same diagram.
-- Uses-relationship: arrow points from client to supplier (the caller to the thing it calls or reads). Legend: `Arrows: uses-relationship (client to supplier).`
-- Data flow: arrow points in the direction data moves. Legend: `Arrows: data flow (direction data moves).`
-- Place the legend as plain text on the line immediately after the closing fence, before any longer notes.
+- The arrow points from client to supplier: from the one that calls, reads or needs, to the one it calls, reads or needs. Legend: `Arrows: uses-relationship (client to supplier).`
+- This holds for a dependency or build-order graph too. The later piece points to the earlier one it needs.
+- Data flow is not an arrow direction. Put what moves in the arrow's label.
+- The one exception is a format file that defines another meaning for a diagram where nothing uses anything, such as the path a reader took. Its legend names that meaning.
+- A second line names every colour the diagram uses, and no other: `Colours: Green: built. Blue: designed, not built.` A diagram with no colours of its own has no such line.
+- Each diagram carries its own legend, even where several share one. Never link to a colour key elsewhere.
+- Place the legend as plain text immediately after the closing fence, before any longer notes.
 
 ## Modelling Rules
 
@@ -141,7 +144,7 @@ Do not use per-class white fill to solve background contrast.
 
 ### Colour coding by category
 
-When nodes carry a category, define one `classDef` per category and assign with a `class` line. State the colour-to-category mapping in a legend under the diagram, because colour alone does not carry meaning. `classDef` works in flowcharts, not in mindmaps.
+When nodes carry a category, define one `classDef` per category and assign with a `class` line. The mapping goes in the [legend](#legend), because colour alone does not carry meaning. `classDef` works in flowcharts, not in mindmaps.
 
 ### Fallback hammer - when a renderer still mangles contrast
 

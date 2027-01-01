@@ -81,7 +81,9 @@ Draw them as Mermaid flowcharts, not its C4 syntax. Then the data that features 
 ### Work Sequence
 
 - First release: the fewest features that give the user the whole flow end to end, however plain. They come first, and the rest are enhancements to them.
-- A dependency graph: one node per feature, an arrow from each feature to those that need it. Mark the ones built.
+- A dependency graph: one node per feature, an arrow from each feature to those it uses, labelled with what it uses. Arrows go from left to right, so what is built first is on the right. Mark the ones built.
+- Its legend, per the mermaid skill, also reads one arrow out: "Queue points to Publishing, so Publishing has to be built first".
+- The key to the graph, directly under it in the same file and never split from it: a table of Feature, Input and Output, one row per feature in build order, each cell a list as `- one<br>- two`. It is read in a minute: one to three bullets a list, a few words each, naming pages, buttons and results. Rules, edge cases and reasons stay in the feature's requirements.
 - Dependency chains, longest first, as a numbered list such as "Connecting, Groups, Publishing, Queue". The longest one sets how soon the project can be done.
 - Streams: a table of stream, its features in order, and what it waits for. Two features go in different streams only when neither needs the other and they do not rewrite the same code.
 - How many streams can run at once, and the point where they have to meet.
