@@ -51,6 +51,7 @@ Run every row. Most are diff-driven and mechanical, which is why they catch what
 | Spec delta        | Each decision in the design doc, or each change the requirements ask for where there is no design doc, against the code that implements it           |
 | Unrequested edits | Every changed line against what the spec actually needs                                                                                              |
 | New branch tests  | Each new branch against the test files in the same diff, per the coverage artefact                                                                   |
+| Comments          | Each comment in a changed file, or about changed code, against the code it describes, per the Comments rule in [SKILL.md](../SKILL.md)               |
 | Leftovers         | TODOs, debug logging, local-only paths, story numbers in comments                                                                                    |
 | Rules             | Every changed file against the code_guidelines and unit_test_guidelines Skill Inputs                                                                 |
 | Repo rules        | Each rule in the repo_review_rules doc, run against the diff and the final tree                                                                      |
@@ -65,7 +66,7 @@ Run every row. Most are diff-driven and mechanical, which is why they catch what
 - Order findings worst first, and number them so they can be quoted in a reply.
 - Every finding names a file, a line, and a fix. One without a fix is an open question and belongs in that section instead.
 - Record every check in the table, including passes and non-applicable rows. A silently skipped check reads as a pass.
-- Never raise a finding against a line the change did not touch. Pre-existing defects go in the Pre-existing section, named and left alone.
+- Never raise a finding against a line the change did not touch. The one exception is a comment the change made false. Pre-existing defects go in the Pre-existing section, named and left alone.
 - If the findings list is empty, say so in one line and keep the checks table. An empty table is the only real failure state.
 - A fix that only moves lines is a finding: a function split into parts always called in sequence, a body moved to a helper with one caller and no name worth reading, a file split by line count rather than by job. Name what the fix should have made easier to read.
 - A finding fixed before its commit leaves no trace, so the handoff to review is the only list of them. Check each listed site, then look for the shapes above, and any function or file within a few lines of its limit, wherever the diff has them, listed or not.

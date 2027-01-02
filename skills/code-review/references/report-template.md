@@ -111,4 +111,4 @@ Can someone troubleshoot this code path from logs alone? Judge the resulting sta
 ## 7-open-questions.md
 
 - Bulleted list. Each item is one thing to confirm before merge.
-- Items: ordering changes, dropped annotations, package-move fallout, test-wiring parity, anything the equivalence check left open. Spec compliance has its own section (file 2) and is not repeated here.
+- Items: comments that are not true of the code, with file and line, ordering changes, dropped annotations, package-move fallout, test-wiring parity, anything the equivalence check left open. Spec compliance has its own section (file 2) and is not repeated here.

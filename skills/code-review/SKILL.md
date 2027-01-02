@@ -65,8 +65,9 @@ Triggers: "review a PR", "review this branch", "review this commit", "review thi
 3. Decide whether the change is a refactor (behaviour-preserving restructure). The template's folder shape says which sections that drops.
 4. Load text-generation before writing any file, and mermaid before drawing any diagram.
 5. Gather evidence: the commit diff, the old and new call paths, the changed test files, and the issue/story for spec compliance.
-6. Generate the d3 collaborator call-graph as `<report_dir>/diagrams/call-graph.html`, following [call-graph-template.md](references/call-graph-template.md).
-7. Write the files per the template.
+6. Check the comments, per the Comments rule below. A false one goes in the open questions file.
+7. Generate the d3 collaborator call-graph as `<report_dir>/diagrams/call-graph.html`, following [call-graph-template.md](references/call-graph-template.md).
+8. Write the files per the template.
 
 ### Self-Review My Own Branch
 
@@ -85,5 +86,6 @@ Triggers: "self-review", "review my own branch", "review my own changes", "revie
 
 - In Produce a Review, report_dir is mandatory. Stop and ask if it has not been provided. Self-Review ignores it and writes to review_file instead.
 - Trace the old path from the parent commit's source and the new one from HEAD, reading method bodies rather than the diff alone. Every diagram and the call graph show every collaborator on the path, not only the ones the change touched.
+- Comments: check that every comment in a changed file, and every one elsewhere that describes changed code, is true of the code as it stands. Read the code it describes, not the comment alone. Cover doc comments, externals headers, whose list is traced through every class downstream, and package diagrams, whose classes and arrows are checked against the imports and calls. A comment the change made false is a finding even where its own line did not change.
 - Produce a Review fetches the issue with `issues.fetch_command` for spec compliance. Self-Review never fetches it, because spec_folder holds the spec.
 - Produce a Review is a walkthrough and does not produce line-level rule violations; load the guidelines there only for a rule-by-rule check the user asks for. Self-Review is the opposite: findings only, no narrative, every changed file checked against both guidelines.
