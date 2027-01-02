@@ -1,6 +1,6 @@
 # Class Design
 
-Which building block a class is, where state lives, what a call returns, and which class a call belongs on.
+Which building block a class is, where state lives, which externals it reaches, what a call returns, and which class a call belongs on.
 
 ## Pick the building block
 
@@ -36,6 +36,25 @@ Model with Evans' tactical building blocks, and pick the building block before w
 - State changes go through a repository, never by writing at whatever holds it. One writer per fact is what makes the change findable.
 - Split state by how long it lives, and give each lifetime its own repository. A live handle held across requests goes stale silently; the key it was resolved from fails loudly.
 - No method mutates a parameter it was passed. Return the value and let the caller place it: resolve() over resolveInto(state).
+
+## Externals
+
+An external is anything outside the process that the code reads or writes: an API, a database, the file system, a queue, browser storage. A class that reaches one, itself or through any class downstream of it, opens with a header:
+
+```text
+/**
+ * Cancels an order that has not shipped, and refunds what was paid.
+ *
+ * Externals:
+ * - Orders database: reads, writes
+ * - Payments API: writes
+ */
+```
+
+- One sentence says the class's job. The list names every external it reaches, directly or downstream, and whether it reads or writes each.
+- Name the external itself, not the class that wraps it.
+- A change that adds or removes an external updates the header of every class upstream of it too.
+- Add the header to an existing class only when the change touches that class or its externals.
 
 ## Data
 

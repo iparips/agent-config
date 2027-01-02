@@ -25,7 +25,7 @@ The rule covers data the codebase builds itself. These are not that, and take an
 
 TypeScript has no package-private, so an index.ts does that job for a package that is a whole:
 
-- It holds named re-exports only, listing what outsiders may use. Never export *, which exposes a part without anyone deciding to.
+- Below the package's diagram, it holds named re-exports only, listing what outsiders may use. Never export *, which exposes a part without anyone deciding to.
 - Code outside the package imports from its index. Code inside imports the file directly, never its own package's index.
 - A subfolder's index is for its parent package. The parent's index re-exports by name what outsiders may use, so each package has one way in.
 - A collection has nothing to hide, so it needs no index: import its files by path.

@@ -27,12 +27,12 @@ Triggers: any task that will write or edit a source file.
 
 Read each reference whose condition the task meets, before writing the code it governs. Where the task grows to meet another condition, read that one then.
 
-| Read                                                     | Before                                                                          |
-|----------------------------------------------------------|---------------------------------------------------------------------------------|
-| [references/naming.md](references/naming.md)             | Naming or renaming a type, method, field or local                               |
-| [references/class-design.md](references/class-design.md) | Writing or splitting a class, changing what a call returns, or adding state     |
-| [references/packages.md](references/packages.md)         | Adding, moving or splitting a file or folder                                    |
-| [references/typescript.md](references/typescript.md)     | Writing any TypeScript or React, after the references above that the task meets |
+| Read                                                     | Before                                                                           |
+|----------------------------------------------------------|----------------------------------------------------------------------------------|
+| [references/naming.md](references/naming.md)             | Naming or renaming a type, method, field or local                                |
+| [references/class-design.md](references/class-design.md) | Writing or splitting a class, changing its externals or returns, or adding state |
+| [references/packages.md](references/packages.md)         | Adding, moving or splitting a file or folder                                     |
+| [references/typescript.md](references/typescript.md)     | Writing any TypeScript or React, after the references above that the task meets  |
 
 ### Completing a Rename
 
@@ -68,6 +68,7 @@ A limit with no checkpoint does not bite. Before reporting done:
 3. Read each new or renamed class name as a reader who has not opened the file. Does it say it acts, or that it holds?
 4. Check each constructor parameter is used by more than one method. One that is not marks a class to extract.
 5. Apply the deletion test to every comment you wrote, and count the ones over two lines.
+6. Check that each externals header and package diagram the change touches still matches the code.
 
 ## Rules
 
@@ -101,9 +102,9 @@ A split moves each body byte for byte. It is not a cut at line 120, and it carri
 ### Comments
 
 - Default to no comment. Add one only for what the code cannot say: why a decision was made, a non-obvious constraint.
-- Two lines is the ceiling. Past that, either the reasoning belongs in the design doc or the code needs the rename the comment is compensating for.
+- Two lines is the ceiling, except for an externals header and a package diagram. Past that, either the reasoning belongs in the design doc or the code needs the rename the comment is compensating for.
 - Apply the deletion test before keeping one: cut it, reread the code, and keep it only if something a reader needs is now missing. A comment that survives because it reads well is one that restates the code.
-- Every class does not get a header. A class whose name and methods say what it is takes none; write one only where the reason for its existence is not visible from its members.
+- A class that reaches an external, itself or downstream, always gets a header, per [references/class-design.md](references/class-design.md) § Externals. Any other class whose name and methods say what it is takes none; write one only where the reason for its existence is not visible from its members.
 - A why comment states a verified fact. A guard built on an unverified claim about the platform is a hypothesis to probe first, and showing the fact usually beats refusing the action.
 - No comment that restates the name, signature, or the line below it. No ceremonial doc comments that echo parameter names. No story numbers.
 - Name each state of a union and each factory well enough to need no comment. The reason the union exists earns one line; the individual states do not.

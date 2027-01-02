@@ -1,6 +1,6 @@
 # Packages
 
-What a package holds, which folder a file goes in, how a folder tree grows, and where construction across packages lives.
+What a package holds, how its index draws it, which folder a file goes in, how a folder tree grows, and where construction across packages lives.
 
 ## One whole, or one kind
 
@@ -16,6 +16,24 @@ A package is one of two shapes, never a mix. Opening the folder then shows at on
 - A collection's files do not build on each other. Once one is the entry to the others, it is a whole: move it and its parts out.
 - Where outsiders use several unrelated services from one folder, it holds several wholes. Give each its own folder rather than adding a facade whose only behaviour is delegation.
 - Expose a whole's entry, the values it takes and returns, and any part the wiring package constructs. Hide the rest by whatever means the language has.
+
+## The diagram in the index
+
+The file that declares what a package exposes, such as index.ts or package-info.java, opens with a comment holding an ASCII diagram of the package's key classes:
+
+```text
+OrderCanceller --> CancellationChecker
+      |
+      +----------> OrderRepository --> [Orders database]
+      |
+      +----------> RefundSender -----> [Payments API]
+```
+
+- An arrow means uses, from client to supplier. Square brackets mark an external.
+- Draw the entry and the classes that do the work. Leave out models, helpers and tests.
+- Show a class of another package only where a key class uses it, as Package.Class.
+- A change to the key classes or how they relate updates the diagram. An index the change does not touch gains none.
+- A package with no such file, as a collection may have, needs no diagram.
 
 ## The three stages
 
